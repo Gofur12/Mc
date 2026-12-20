@@ -1,0 +1,28 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "lyricszymu:ttf/kaushan.ttf",
+      "size": 9.25,
+      "oversample": 3.0,
+      "shift": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "ttf",
+      "file": "lyricszymu:ttf/arabic.ttf",
+      "size": 9.25,
+      "oversample": 3.0,
+      "shift": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

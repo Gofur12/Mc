@@ -1,0 +1,32 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "lyricszymu:ttf/lyricszymu_script.ttf",
+      "size": 16.0,
+      "oversample": 2.0,
+      "shift": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "type": "ttf",
+      "file": "lyricszymu:ttf/arabic.ttf",
+      "size": 16.0,
+      "oversample": 2.0,
+      "shift": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/default"
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/unifont"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+package net.sourceforge.jaad.mp4.boxes.impl;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+import net.sourceforge.jaad.mp4.MP4InputStream;
+import net.sourceforge.jaad.mp4.boxes.FullBox;
+
+public class ChapterBox extends FullBox {
+   private final Map<Long, String> chapters = new HashMap<>();
+
+   public ChapterBox() {
+      super("Chapter Box");
+   }
+
+   @Override
+   public void decode(MP4InputStream in) throws IOException {
+      super.decode(in);
+      in.skipBytes(4L);
+      int count = in.readByte();
+
+      for (int i = 0; i < count; i++) {
+         long timestamp = in.readBytes(8);
+         int len = in.readByte();
+         String name = in.readString(len);
+         this.chapters.put(timestamp, name);
+      }
+   }
+
+   public Map<Long, String> getChapters() {
+      return this.chapters;
+   }
+}

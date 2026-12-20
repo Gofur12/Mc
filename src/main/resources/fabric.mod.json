@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "lyricszymu",
+  "version": "1.6",
+  "name": "Lyrics Zymu",
+  "description": "Lyrics Zymu by EBYmc - Futuristic Slate & Gold Edition. Real-time single-line synced lyrics & smooth floating tablet UI.",
+  "authors": [
+    "EBYmc"
+  ],
+  "contact": {
+    "homepage": "https://discord.gg/LyricsZymu"
+  },
+  "license": "ARR",
+  "icon": "assets/lyricszymu/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "Dev.lyricszymu.LyricsZymuClient"
+    ],
+    "modmenu": [
+      "Dev.lyricszymu.compat.ModMenuEntry"
+    ]
+  },
+  "mixins": [
+    "lyricszymu.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/LyricsZymu"
+      }
+    }
+  },
+  "accessWidener": "lyricszymu.accesswidener"
+}

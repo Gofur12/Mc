@@ -1,0 +1,13 @@
+{
+  "_info": "LyricsZymu Mobile Bridge for Zalith Launcher / Android",
+  "httpPort": 8765,
+  "pollIntervalMs": 1000,
+  "bridgeUrls": [
+    "http://127.0.0.1:3000/api/bridge/state",
+    "http://ais-dev-ynapkpbf4bbauzlgusqtku-992816074588.asia-southeast1.run.app/api/bridge/state?room=default"
+  ],
+  "watchFiles": [
+    "/storage/emulated/0/LyricsZymu/now_playing.json",
+    "/sdcard/LyricsZymu/now_playing.json"
+  ]
+}

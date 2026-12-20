@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "Dev.lyricszymu.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FontTextureMixin",
+    "GameRendererAccessor",
+    "GameRendererMixin",
+    "GuiHotbarMixin",
+    "ZymuHudRenderMixin",
+    "LevelRendererMixin",
+    "PackRepositoryMixin",
+    "PostChainAccessor",
+    "PostPassAccessor",
+    "PressableWidgetMixin",
+    "SliderWidgetMixin",
+    "TitleScreenMixin",
+    "GameMenuScreenMixin",
+    "ZymuScreenMixin",
+    "ZymuEntryListMixin",
+    "ZymuScrollableMixin",
+    "ZymuSubListLayoutMixin",
+    "ZymuWorldEntryMixin",
+    "ZymuServerEntryMixin",
+    "ZymuLanServerEntryMixin",
+    "ZymuServerListMixin",
+    "ZymuTextFieldMixin",
+    "ZymuOptionEntryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
