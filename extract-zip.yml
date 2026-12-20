@@ -1,0 +1,87 @@
+name: Extract zip ke repo
+
+on:
+  # Otomatis: setiap kali ada file .zip baru di folder upload/
+  push:
+    paths:
+      - "upload/*.zip"
+  # Manual: dari tab Actions
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: "Path zip di repo (kosongkan = pakai zip pertama di upload/ atau root)"
+        required: false
+        default: ""
+      clean_src:
+        description: "Hapus folder src/ lama sebelum ekstrak?"
+        type: boolean
+        default: true
+      delete_zip:
+        description: "Hapus file zip setelah diekstrak?"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extract-zip
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tentukan file zip
+        run: |
+          Z="${{ inputs.zip_path }}"
+          if [ -z "$Z" ]; then
+            Z=$(ls -1t upload/*.zip *.zip 2>/dev/null | head -n1 || true)
+          fi
+          if [ -z "$Z" ] || [ ! -f "$Z" ]; then
+            echo "::error::Tidak ada file zip. Upload ke upload/nama.zip lalu jalankan lagi."
+            exit 1
+          fi
+          echo "Memakai: $Z"
+          echo "ZIP=$Z" >> "$GITHUB_ENV"
+
+      - name: Ekstrak ke folder sementara
+        run: |
+          rm -rf /tmp/ex && mkdir /tmp/ex
+          unzip -q "$ZIP" -d /tmp/ex
+          rm -rf /tmp/ex/__MACOSX
+          n=$(ls -A /tmp/ex | wc -l)
+          if [ "$n" -eq 1 ] && [ -d "/tmp/ex/$(ls -A /tmp/ex)" ]; then
+            echo "SRC=/tmp/ex/$(ls -A /tmp/ex)" >> "$GITHUB_ENV"
+          else
+            echo "SRC=/tmp/ex" >> "$GITHUB_ENV"
+          fi
+
+      - name: Salin ke root repo
+        run: |
+          CLEAN="${{ inputs.clean_src }}"
+          # untuk trigger push, clean_src kosong -> anggap true
+          if [ -z "$CLEAN" ] || [ "$CLEAN" = "true" ]; then rm -rf src; fi
+          rsync -a --exclude='.git' --exclude='.github' "$SRC"/ ./
+          if [ -d "$SRC/.github" ]; then
+            echo "::warning::Folder .github di dalam zip dilewati (token tidak boleh ubah workflow). Upload manual jika perlu."
+          fi
+
+      - name: Hapus zip
+        run: |
+          DEL="${{ inputs.delete_zip }}"
+          if [ -z "$DEL" ] || [ "$DEL" = "true" ]; then git rm -f --quiet "$ZIP" 2>/dev/null || rm -f "$ZIP"; fi
+
+      - name: Commit dan push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+          else
+            git commit -m "Ekstrak $ZIP"
+            git push
+          fi
