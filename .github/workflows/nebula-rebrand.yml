@@ -50,6 +50,8 @@ jobs:
             echo "No migration changes detected."
           else
             git commit -m "Refactor all module identity to Nebula"
+            git fetch origin "${{ github.ref_name }}"
+            git rebase "origin/${{ github.ref_name }}"
             git push origin HEAD:${{ github.ref_name }}
           fi
 
