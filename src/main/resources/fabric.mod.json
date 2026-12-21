@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "id": "lyricszymu",
   "version": "1.6",
-  "name": "Lyrics Zymu",
-  "description": "Lyrics Zymu by EBYmc - Futuristic Slate & Gold Edition. Real-time single-line synced lyrics & smooth floating tablet UI.",
+  "name": "Nebula",
+  "description": "Nebula music hub, synchronized lyrics, and dynamic HUD integration.",
   "authors": [
     "EBYmc"
   ],
   "contact": {
-    "homepage": "https://discord.gg/LyricsZymu"
+    "homepage": "https://github.com/Gofur12/nebula"
   },
   "license": "ARR",
   "icon": "assets/lyricszymu/icon.png",
