@@ -15,7 +15,7 @@ helper_target = JAVA_ROOT / "Dev/lyricszymu/gui/NebulaTitleScreenRenderer.java"
 if not helper_target.exists():
     try:
         helper_source = subprocess.check_output([
-            "git", "show", "main:src/main/java/Dev/lyricszymu/gui/ZymuTitleScreenRenderer.java"
+            "git", "show", "origin/main:src/main/java/Dev/lyricszymu/gui/ZymuTitleScreenRenderer.java"
         ], text=True)
         helper_target.parent.mkdir(parents=True, exist_ok=True)
         helper_target.write_text(helper_source, encoding="utf-8")
