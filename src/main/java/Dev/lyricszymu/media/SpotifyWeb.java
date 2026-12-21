@@ -470,7 +470,7 @@ public final class SpotifyWeb {
             String var2 = pendingVerifier;
             busy = true;
             uiMessage = "Menghubungkan akun Spotify...";
-            EXEC.execute(() -> lambda$completeFromCallbackUrl$3(var10, (String)var2, var1));
+            EXEC.execute(() -> finishCallbackLogin(var10, (String)var2, var1));
          }
       }
    }
@@ -1649,7 +1649,7 @@ public final class SpotifyWeb {
       return var1;
    }
 
-   private static void lambda$completeFromCallbackUrl$3(String var0, String var1, Runnable var2) {
+   private static void finishCallbackLogin(String var0, String var1, Runnable var2) {
       try {
          exchangeCode(var0, var1);
          uiMessage = "Spotify terhubung! Memuat library...";
