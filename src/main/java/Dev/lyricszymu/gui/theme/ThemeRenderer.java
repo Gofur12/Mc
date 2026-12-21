@@ -570,6 +570,8 @@ public final class ThemeRenderer {
    }
 
    public static int getAccent() {
+      int nebulaAccent = NebulaThemeBridge.accent(0);
+      if (nebulaAccent != 0) return nebulaAccent;
       if (isGlassTheme()) {
          ensureReGlassCache();
          return cAccentPrimary;
@@ -579,6 +581,8 @@ public final class ThemeRenderer {
    }
 
    public static int getAccentSecondary() {
+      int nebulaAccent2 = NebulaThemeBridge.accent2(0);
+      if (nebulaAccent2 != 0) return nebulaAccent2;
       if (isGlassTheme()) {
          ensureReGlassCache();
          return cAccentSecondary;
@@ -588,6 +592,8 @@ public final class ThemeRenderer {
    }
 
    public static int getPanelBg() {
+      int nebulaBg = NebulaThemeBridge.bgTop(0);
+      if (nebulaBg != 0) return nebulaBg;
       if (isGlassTheme()) {
          ensureReGlassCache();
          return cPanelTop;
@@ -597,6 +603,8 @@ public final class ThemeRenderer {
    }
 
    public static int getPanelBgBottom() {
+      int nebulaBg = NebulaThemeBridge.bgBottom(0);
+      if (nebulaBg != 0) return nebulaBg;
       if (isGlassTheme()) {
          ensureReGlassCache();
          return cPanelBot;
@@ -642,6 +650,8 @@ public final class ThemeRenderer {
    }
 
    public static int getTextPrimary() {
+      int nebulaText = NebulaThemeBridge.text(0);
+      if (nebulaText != 0) return nebulaText;
       if (isGlassTheme()) {
          ensureReGlassCache();
          return cTextPrimary;
@@ -651,6 +661,8 @@ public final class ThemeRenderer {
    }
 
    public static int getTextMuted() {
+      int nebulaText = NebulaThemeBridge.textDim(0);
+      if (nebulaText != 0) return nebulaText;
       if (isGlassTheme()) {
          ensureReGlassCache();
          return cTextMuted;
