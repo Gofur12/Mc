@@ -123,6 +123,19 @@ public final class ConfigManager {
          }
       }
 
+      String[][] legacyBadgeKeys = new String[][]{
+         { "lz" + "CornerBadge", "nebulaBadgeEnabled" },
+         { "lz" + "BadgeCorner", "nebulaBadgeCorner" },
+         { "lz" + "BadgeX", "nebulaBadgeX" },
+         { "lz" + "BadgeY", "nebulaBadgeY" }
+      };
+      for (String[] alias : legacyBadgeKeys) {
+         if (var2.has(alias[0])) {
+            if (!var2.has(alias[1])) var2.add(alias[1], var2.get(alias[0]));
+            var2.remove(alias[0]);
+         }
+      }
+
       for (Entry var12 : new ArrayList<Entry>(var2.entrySet())) {
          if (isColor((String)var12.getKey())
             && ((JsonElement)var12.getValue()).isJsonPrimitive()
@@ -348,20 +361,20 @@ public final class ConfigManager {
                   var2.extraHudScale = 1.0F;
                }
 
-               if (!var1.has("lzCornerBadge")) {
-                  var2.lzCornerBadge = true;
+               if (!var1.has("nebulaBadgeEnabled")) {
+                  var2.nebulaBadgeEnabled = true;
                }
 
                if (!var1.has("nebulaHubMorphAnim")) {
                   var2.nebulaHubMorphAnim = true;
                }
 
-               if (!var1.has("lzBadgeX")) {
-                  var2.lzBadgeX = -1.0F;
+               if (!var1.has("nebulaBadgeX")) {
+                  var2.nebulaBadgeX = -1.0F;
                }
 
-               if (!var1.has("lzBadgeY")) {
-                  var2.lzBadgeY = -1.0F;
+               if (!var1.has("nebulaBadgeY")) {
+                  var2.nebulaBadgeY = -1.0F;
                }
 
                if (!var1.has("extraHubUiFrame") || var2.extraHubUiFrame == null) {
@@ -519,8 +532,8 @@ public final class ConfigManager {
             "songChime",
             "mediaKeys",
             "hideInScreenshots",
-            "lzCornerBadge",
-            "lzBadgeCorner",
+            "nebulaBadgeEnabled",
+            "nebulaBadgeCorner",
             "nebulaHubMorphAnim"
          }
       );
@@ -624,8 +637,8 @@ public final class ConfigManager {
          new String[]{
             "extraHudUiFrame",
             "extraHudScale",
-            "lzBadgeX",
-            "lzBadgeY"
+            "nebulaBadgeX",
+            "nebulaBadgeY"
          }
       );
    }

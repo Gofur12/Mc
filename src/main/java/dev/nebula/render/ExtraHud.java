@@ -37,7 +37,7 @@ import net.minecraft.class_9779;
 
 public final class ExtraHud {
    public static final int PLAYER = 2;
-   public static final int LZ_BADGE = 9;
+   public static final int NEBULA_BADGE = 9;
    static final float[][] BOX = new float[3][4];
    private static float barAnim;
    private static final float[] EQ;
@@ -180,7 +180,7 @@ public final class ExtraHud {
       NebulaConfig var3 = ConfigManager.get();
       if (var3.enabled && var2.field_1687 != null && var2.field_1724 != null && !var2.field_1690.field_1842 && !Hud.hideForScreenshot) {
          boolean var4 = chatOpen();
-         if (!var3.hudPlayer && !var3.lzCornerBadge) {
+         if (!var3.hudPlayer && !var3.nebulaBadgeEnabled) {
             NebulaBadge.BOX[2] = 0.0F;
             NebulaBadge.BOX[3] = 0.0F;
          } else {
@@ -193,7 +193,7 @@ public final class ExtraHud {
                   player(var0, var3, var4, var12, var14);
                }
 
-               if (var3.lzCornerBadge) {
+               if (var3.nebulaBadgeEnabled) {
                   NebulaBadge.render(var0, var3, false, var12, var14);
                } else {
                   NebulaBadge.BOX[2] = 0.0F;
@@ -253,7 +253,7 @@ public final class ExtraHud {
    static boolean on(NebulaConfig var0, int var1) {
       return switch (var1) {
          case 2 -> var0.hudPlayer;
-         case 9 -> var0.lzCornerBadge;
+         case 9 -> var0.nebulaBadgeEnabled;
          default -> false;
       };
    }
@@ -652,8 +652,8 @@ public final class ExtraHud {
       float var13 = (float)Math.max(0.0, Math.min(1.0, var10 / var6));
       NebulaConfig var14 = ConfigManager.get();
       if (dragging == 9) {
-         var14.lzBadgeX = var12;
-         var14.lzBadgeY = var13;
+         var14.nebulaBadgeX = var12;
+         var14.nebulaBadgeY = var13;
       } else {
          var14.playerX = var12;
          var14.playerY = var13;
@@ -702,8 +702,8 @@ public final class ExtraHud {
       var0.playerY = var1.playerY;
       var0.playerScale = var1.playerScale;
       var0.extraHudScale = var1.extraHudScale;
-      var0.lzBadgeX = var1.lzBadgeX;
-      var0.lzBadgeY = var1.lzBadgeY;
+      var0.nebulaBadgeX = var1.nebulaBadgeX;
+      var0.nebulaBadgeY = var1.nebulaBadgeY;
    }
 
    public static void init() {

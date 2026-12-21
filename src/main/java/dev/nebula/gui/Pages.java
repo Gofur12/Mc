@@ -602,23 +602,23 @@ final class Pages {
    private static void display(List<Ui.Widget> var0, NebulaHubScreen var1) {
       var0.add(new Ui.Section("nebula.ui.display.menu"));
       Ui.Card var3 = new Ui.Card()
-         .add(new Ui.Toggle("nebula.opt.lz_corner_badge", "nebula.opt.lz_corner_badge.desc", () -> c().lzCornerBadge, var1x -> {
-            c().lzCornerBadge = var1x;
+         .add(new Ui.Toggle("nebula.opt.lz_corner_badge", "nebula.opt.lz_corner_badge.desc", () -> c().nebulaBadgeEnabled, var1x -> {
+            c().nebulaBadgeEnabled = var1x;
             ConfigManager.save();
             var1.rebuildSoon();
          }));
-      if (c().lzCornerBadge) {
+      if (c().nebulaBadgeEnabled) {
          var3.add(
             new Ui.Choice(
                "nebula.opt.lz_badge_corner",
                "nebula.opt.lz_badge_corner.desc",
                new String[]{"nebula.corner.top_left", "nebula.corner.top_right", "nebula.corner.bottom_left", "nebula.corner.bottom_right"},
-               () -> c().lzBadgeCorner != null ? c().lzBadgeCorner.ordinal() : 0,
+               () -> c().nebulaBadgeCorner != null ? c().nebulaBadgeCorner.ordinal() : 0,
                var0x -> {
-                  NebulaConfig.LzBadgeCorner[] var1x = NebulaConfig.LzBadgeCorner.values();
-                  c().lzBadgeCorner = var1x[Math.max(0, Math.min(var1x.length - 1, var0x))];
-                  c().lzBadgeX = -1.0F;
-                  c().lzBadgeY = -1.0F;
+                  NebulaConfig.NebulaBadgeCorner[] var1x = NebulaConfig.NebulaBadgeCorner.values();
+                  c().nebulaBadgeCorner = var1x[Math.max(0, Math.min(var1x.length - 1, var0x))];
+                  c().nebulaBadgeX = -1.0F;
+                  c().nebulaBadgeY = -1.0F;
                   ConfigManager.save();
                }
             )

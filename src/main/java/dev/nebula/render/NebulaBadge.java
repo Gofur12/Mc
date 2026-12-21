@@ -33,7 +33,7 @@ public final class NebulaBadge {
    }
 
    public static void render(class_332 var0, NebulaConfig var1, boolean var2, double var3, double var5) {
-      if (var0 != null && var1 != null && var1.lzCornerBadge) {
+      if (var0 != null && var1 != null && var1.nebulaBadgeEnabled) {
          class_310 var7 = class_310.method_1551();
          if (!var2 && var7 != null && var7.field_1755 instanceof NebulaHubScreen) {
             computeAnchorRect(var1, var0.method_51421(), var0.method_51443(), TEMP_RECT);
@@ -69,7 +69,7 @@ public final class NebulaBadge {
 
    public static void renderPauseOverlay(class_332 var0, int var1, int var2) {
       NebulaConfig var3 = ConfigManager.get();
-      if (var0 != null && var3 != null && var3.enabled && var3.lzCornerBadge && !Hud.hideForScreenshot) {
+      if (var0 != null && var3 != null && var3.enabled && var3.nebulaBadgeEnabled && !Hud.hideForScreenshot) {
          class_310 var4 = class_310.method_1551();
          if (var4 != null && var4.field_1687 != null && var4.field_1755 instanceof class_433) {
             Anim.frame();
@@ -87,7 +87,7 @@ public final class NebulaBadge {
       }
 
       NebulaConfig var5 = ConfigManager.get();
-      if (var5 != null && var5.enabled && var5.lzCornerBadge) {
+      if (var5 != null && var5.enabled && var5.nebulaBadgeEnabled) {
          class_310 var6 = class_310.method_1551();
          if (var6 == null || var6.field_1755 instanceof HudEditorScreen || var6.field_1755 instanceof NebulaHubScreen) {
             return false;
@@ -116,7 +116,7 @@ public final class NebulaBadge {
 
    public static void getMorphAnchor(int var0, int var1, float[] var2) {
       NebulaConfig var3 = ConfigManager.get();
-      if (BOX[2] > 1.0F && BOX[3] > 1.0F && var3 != null && var3.lzCornerBadge) {
+      if (BOX[2] > 1.0F && BOX[3] > 1.0F && var3 != null && var3.nebulaBadgeEnabled) {
          var2[0] = BOX[0];
          var2[1] = BOX[1];
          var2[2] = BOX[2];
@@ -264,16 +264,16 @@ public final class NebulaBadge {
       float var12 = ExtraHud.rad(var11 == UiTheme.TERMINAL ? 2.8F * var4 : var10 * 0.5F);
       float var13 = Math.max(40.0F, var1);
       float var14 = Math.max(40.0F, var2);
-      if (var0 != null && var0.lzBadgeX >= 0.0F && var0.lzBadgeY >= 0.0F) {
-         float var21 = Math.max(2.0F, Math.min(var13 - var9 - 2.0F, var0.lzBadgeX * var13));
-         float var22 = Math.max(2.0F, Math.min(var14 - var10 - 2.0F, var0.lzBadgeY * var14));
+      if (var0 != null && var0.nebulaBadgeX >= 0.0F && var0.nebulaBadgeY >= 0.0F) {
+         float var21 = Math.max(2.0F, Math.min(var13 - var9 - 2.0F, var0.nebulaBadgeX * var13));
+         float var22 = Math.max(2.0F, Math.min(var14 - var10 - 2.0F, var0.nebulaBadgeY * var14));
          var3[0] = var21;
          var3[1] = var22;
          var3[2] = var9;
          var3[3] = var10;
          var3[4] = var12;
       } else {
-         NebulaConfig.LzBadgeCorner var15 = var0 != null && var0.lzBadgeCorner != null ? var0.lzBadgeCorner : NebulaConfig.LzBadgeCorner.TOP_LEFT;
+         NebulaConfig.NebulaBadgeCorner var15 = var0 != null && var0.nebulaBadgeCorner != null ? var0.nebulaBadgeCorner : NebulaConfig.NebulaBadgeCorner.TOP_LEFT;
          float var16;
          float var17;
          switch (var15) {
@@ -297,7 +297,7 @@ public final class NebulaBadge {
          if (TopBar.lastW > 1.0F
             && TopBar.lastH > 1.0F
             && overlaps(var16, var17, var9, var10, TopBar.lastX - 4.0F, TopBar.lastY - 2.0F, TopBar.lastW + 8.0F, TopBar.lastH + 6.0F)
-            && (var15 == NebulaConfig.LzBadgeCorner.TOP_LEFT || var15 == NebulaConfig.LzBadgeCorner.TOP_RIGHT)) {
+            && (var15 == NebulaConfig.NebulaBadgeCorner.TOP_LEFT || var15 == NebulaConfig.NebulaBadgeCorner.TOP_RIGHT)) {
             var17 = Math.min(var14 - var10 - 4.0F, TopBar.lastY + TopBar.lastH + 4.0F);
          }
 
@@ -308,14 +308,14 @@ public final class NebulaBadge {
                   && !(var19[3] <= 1.0F)
                   && (var18 != 2 || var0.hudPlayer)
                   && overlaps(var16, var17, var9, var10, var19[0] - 2.0F, var19[1] - 2.0F, var19[2] + 4.0F, var19[3] + 4.0F)) {
-                  if (var15 == NebulaConfig.LzBadgeCorner.TOP_LEFT) {
+                  if (var15 == NebulaConfig.NebulaBadgeCorner.TOP_LEFT) {
                      float var20 = var19[0] + var19[2] + 5.0F;
                      if (var20 + var9 < var13 * 0.42F) {
                         var16 = var20;
                      } else {
                         var17 = var19[1] + var19[3] + 4.0F;
                      }
-                  } else if (var15 == NebulaConfig.LzBadgeCorner.TOP_RIGHT) {
+                  } else if (var15 == NebulaConfig.NebulaBadgeCorner.TOP_RIGHT) {
                      float var23 = var19[0] - var9 - 5.0F;
                      if (var23 > var13 * 0.58F) {
                         var16 = var23;

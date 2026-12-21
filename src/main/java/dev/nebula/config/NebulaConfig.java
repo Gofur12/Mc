@@ -103,11 +103,11 @@ public class NebulaConfig {
    public float playerY = -1.0F;
    public float playerScale = 1.0F;
    public float extraHudScale = 1.0F;
-   public boolean lzCornerBadge = true;
-   public NebulaConfig.LzBadgeCorner lzBadgeCorner = NebulaConfig.LzBadgeCorner.TOP_LEFT;
+   public boolean nebulaBadgeEnabled = true;
+   public NebulaConfig.NebulaBadgeCorner nebulaBadgeCorner = NebulaConfig.NebulaBadgeCorner.TOP_LEFT;
    public boolean nebulaHubMorphAnim = true;
-   public float lzBadgeX = -1.0F;
-   public float lzBadgeY = -1.0F;
+   public float nebulaBadgeX = -1.0F;
+   public float nebulaBadgeY = -1.0F;
    public int hudColorMode = 0;
    public boolean hudRound = true;
    public NebulaConfig.UiFrameTheme extraHubUiFrame = NebulaConfig.UiFrameTheme.DEFAULT;
@@ -182,7 +182,7 @@ public class NebulaConfig {
       SPARKLE_DRIFT;
    }
 
-   public enum LzBadgeCorner {
+   public enum NebulaBadgeCorner {
       TOP_LEFT,
       TOP_RIGHT,
       BOTTOM_LEFT,
