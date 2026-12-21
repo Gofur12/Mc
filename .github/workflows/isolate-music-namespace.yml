@@ -1,0 +1,44 @@
+name: Isolate Music Hub namespace
+
+on:
+  push:
+    branches:
+      - nebula-full-rebrand
+    paths:
+      - 'tools/isolate_music_namespace.py'
+      - '.github/workflows/isolate-music-namespace.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  relocate-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: nebula-full-rebrand
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Relocate source and resource namespaces
+        run: python tools/isolate_music_namespace.py
+      - name: Verify isolated source compiles
+        run: chmod +x ./gradlew && ./gradlew build
+      - name: Commit namespace migration
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Isolate Music Hub source and resource namespaces"
+            git push origin nebula-full-rebrand
+          else
+            echo "Namespace migration already applied."
+          fi
