@@ -81,6 +81,8 @@ text_suffixes = {
 for path in list(ROOT.rglob("*")):
     if not path.is_file() or ".git" in path.parts:
         continue
+    if ".github" in path.parts and "workflows" in path.parts:
+        continue  # Workflow files are maintained separately; GITHUB_TOKEN lacks workflow write scope.
     if path.suffix.lower() not in text_suffixes:
         continue
     try:
