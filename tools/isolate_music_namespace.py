@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Relocate the Music Hub source and resource namespaces away from Nebula core.
 
-This migration is intentionally idempotent and is verified by the branch build.
+This migration is intentionally idempotent, isolated, and verified by the branch build.
 """
 from pathlib import Path
 import shutil
