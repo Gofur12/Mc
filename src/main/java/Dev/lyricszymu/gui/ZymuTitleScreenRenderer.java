@@ -1,6 +1,6 @@
 package Dev.lyricszymu.gui;
 
-import Dev.lyricszymu.LyricsZymu;
+import Dev.lyricszymu.Nebula;
 import Dev.lyricszymu.config.ConfigManager;
 import Dev.lyricszymu.config.LZConfig;
 import Dev.lyricszymu.gui.theme.FoxCollabArt;
@@ -49,7 +49,7 @@ import net.minecraft.class_4185.class_4241;
 
 public final class ZymuTitleScreenRenderer {
    private static final float INTRO_DURATION_MS = 400.0F;
-   private static final String[] DOCK_TITLES = new String[]{"Zymu Hub", "Music Player", "HUD Editor", "Themes"};
+   private static final String[] DOCK_TITLES = new String[]{"Nebula Hub", "Music Player", "HUD Editor", "Themes"};
    private static final String[] DOCK_SUBS = new String[]{"Pemutar, Playlist & Lirik", "Native, Spotify & YT Music", "Atur Tata Letak HUD", ""};
    private static final String[] DOCK_ICONS = new String[]{"music", "music", "move", "themes"};
    private static final String[] CHANNEL_LABELS = new String[]{"YT Music", "Spotify", "Lokal"};
@@ -103,7 +103,7 @@ public final class ZymuTitleScreenRenderer {
    private static final long[] splitLineStartMs = new long[12];
    private static int splitLineHitCount = 0;
    private static final int DOT_TILE_PX = 144;
-   private static final class_2960 DOT_GRID_TEX_ID = LyricsZymu.id("dynamic/title_dot_grid");
+   private static final class_2960 DOT_GRID_TEX_ID = Nebula.id("dynamic/title_dot_grid");
    private static boolean dotGridTexReady;
    private static boolean dotGridTexFailed;
    private static String cachedBgLabel = "";
@@ -599,9 +599,9 @@ public final class ZymuTitleScreenRenderer {
          }
 
          if (var7 == UiTheme.FOX_GLASS) {
-            float var8 = FoxCollabArt.measureCollabBadgeW("LyricsZymu × Ozy");
+            float var8 = FoxCollabArt.measureCollabBadgeW("Nebula × Ozy");
             if (!isAmbientSplitViewActive() || L.dynPillX > var8 + 22.0F) {
-               FoxCollabArt.drawCollabBadge(var1, 12.0F, 10.0F, 15.0F, "LyricsZymu × Ozy", stagger(40L));
+               FoxCollabArt.drawCollabBadge(var1, 12.0F, 10.0F, 15.0F, "Nebula × Ozy", stagger(40L));
             }
          }
       }
@@ -620,7 +620,7 @@ public final class ZymuTitleScreenRenderer {
          drawLeftDock(var1, var2, var3, var7, false);
          drawRightPlayerAndSearch(var1, var2, var3, var7);
          if (var7 == UiTheme.FOX_GLASS) {
-            FoxCollabArt.drawCollabBadge(var1, 12.0F, 10.0F, 15.0F, "LyricsZymu × Ozy", stagger(40L));
+            FoxCollabArt.drawCollabBadge(var1, 12.0F, 10.0F, 15.0F, "Nebula × Ozy", stagger(40L));
          }
       }
    }
@@ -645,10 +645,10 @@ public final class ZymuTitleScreenRenderer {
 
          String var12 = resolveZymuFont();
          if (!Gfx.isUltraPerf()) {
-            Gfx.textCentered(var0, "LYRICSZYMU", var12, var8 + 1.0F, var9 + 1.2F, var7, Col.alpha(ThemeRenderer.getAccent(), var5 * 0.07F));
+            Gfx.textCentered(var0, "NEBULA", var12, var8 + 1.0F, var9 + 1.2F, var7, Col.alpha(ThemeRenderer.getAccent(), var5 * 0.07F));
          }
 
-         Gfx.textCentered(var0, "LYRICSZYMU", var12, var8, var9, var7, Col.alpha(ThemeRenderer.getTextPrimary(), var5 * 0.11F));
+         Gfx.textCentered(var0, "NEBULA", var12, var8, var9, var7, Col.alpha(ThemeRenderer.getTextPrimary(), var5 * 0.11F));
          float var11 = stagger(80L) * var4;
          if (var11 > 0.01F) {
             Gfx.textCentered(var0, "MOBILE EDITION  •  by EBYmc", Ui.F, var8, var9 + var7 + 5.0F, 6.8F, Col.alpha(ThemeRenderer.getTextMuted(), var11 * 0.34F));
@@ -1999,7 +1999,7 @@ public final class ZymuTitleScreenRenderer {
             if (var18 > 0.02F) {
                float var28 = var7 + 27.0F;
                float var29 = Math.max(20.0F, var7 + var9 - var28 - 8.0F);
-               Gfx.text(var0, Gfx.ellipsize("LyricsZymu", Ui.FB, 7.6F, var29), Ui.FB, var28, var24 + 1.5F, 7.6F, Col.alpha(var13, var5 * var18));
+               Gfx.text(var0, Gfx.ellipsize("Nebula", Ui.FB, 7.6F, var29), Ui.FB, var28, var24 + 1.5F, 7.6F, Col.alpha(var13, var5 * var18));
                if (L.sbHdrH >= 20.0F) {
                   Gfx.text(var0, Gfx.ellipsize("v1.6 Mobile", Ui.F, 5.4F, var29), Ui.F, var28, var24 + 11.2F, 5.4F, Col.alpha(var14, var5 * var18));
                }
@@ -2959,7 +2959,7 @@ public final class ZymuTitleScreenRenderer {
             searchFocused = false;
             if (sidebarExpandT >= 0.45F && isPointInRect(var1, var3, L.dcHitX, L.dcHitY, L.dcW, L.dcH)) {
                UiSounds.play(UiSounds.CLICK, 1.1F);
-               class_156.method_668().method_670("https://discord.gg/LyricsZymu");
+               class_156.method_668().method_670("https://github.com/Gofur12/nebula");
                return true;
             }
 
@@ -3096,7 +3096,7 @@ public final class ZymuTitleScreenRenderer {
 
             if (isPointInRect(var1, var3, L.dcHitX, L.dcY, L.dcW, L.dcH)) {
                UiSounds.play(UiSounds.CLICK, 1.1F);
-               class_156.method_668().method_670("https://discord.gg/LyricsZymu");
+               class_156.method_668().method_670("https://github.com/Gofur12/nebula");
                return true;
             }
 
@@ -3135,7 +3135,7 @@ public final class ZymuTitleScreenRenderer {
       if (var1 == 0) {
          UiSounds.play(UiSounds.CLICK, 1.1F);
          if (var2 != null) {
-            var2.method_1507(new LyricsZymuScreen(var0));
+            var2.method_1507(new NebulaScreen(var0));
          }
       } else if (var1 == 1) {
          UiSounds.play(UiSounds.CLICK, 1.1F);
