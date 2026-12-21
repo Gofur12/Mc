@@ -28,10 +28,13 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
       - name: Relocate source and resource namespaces
         run: python tools/isolate_music_namespace.py
       - name: Verify isolated source compiles
-        run: chmod +x ./gradlew && ./gradlew build
+        run: |
+          if [ -x ./gradlew ]; then ./gradlew build --stacktrace; else gradle build --stacktrace; fi
       - name: Commit namespace migration
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
