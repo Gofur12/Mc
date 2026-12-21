@@ -108,9 +108,6 @@ final class Pages {
          case STYLE:
             style(var3, var1);
             break;
-         case DISPLAY:
-            display(var3, var1);
-            break;
          case EXTRA:
             extra(var3, var1);
             break;
@@ -179,19 +176,6 @@ final class Pages {
 
       var0.add(
          var3.add(new Ui.Slider("nebula.opt.scale", 0.4, 2.5, 0.05, () -> c().lyricsScale, var0x -> c().lyricsScale = (float)var0x, Pages::mult))
-            .add(new Ui.Toggle("nebula.opt.top_bar", "nebula.opt.top_bar.desc", () -> c().showTopBar || c().showTopbarIsland, var0x -> {
-               c().showTopBar = var0x;
-               c().showTopbarIsland = var0x;
-            }))
-            .add(
-               new Ui.Choice(
-                  "nebula.opt.top_bar_shape",
-                  "nebula.opt.top_bar_shape.desc",
-                  new String[]{"nebula.topbar.shape.island", "nebula.topbar.shape.notch"},
-                  () -> c().topBarShape.ordinal(),
-                  var0x -> c().topBarShape = NebulaConfig.TopBarShape.values()[var0x]
-               )
-            )
             .add(new Ui.Toggle("nebula.opt.chroma", "nebula.opt.chroma.desc", () -> c().chroma, var0x -> c().chroma = var0x))
             .add(
                new Ui.Choice(
@@ -227,6 +211,19 @@ final class Pages {
          StickerPulseLyrics.clear();
          SparkleDriftLyrics.clear();
       })).add(styleSelector(var1, true)));
+      var0.add(new Ui.Section("nebula.section.top_bar"));
+      var0.add(new Ui.Card()
+         .add(new Ui.Toggle("nebula.opt.top_bar", "nebula.opt.top_bar.desc", () -> c().showTopBar || c().showTopbarIsland, var0x -> {
+            c().showTopBar = var0x;
+            c().showTopbarIsland = var0x;
+         }))
+         .add(new Ui.Choice(
+            "nebula.opt.top_bar_shape",
+            "nebula.opt.top_bar_shape.desc",
+            new String[]{"nebula.topbar.shape.island", "nebula.topbar.shape.notch"},
+            () -> c().topBarShape.ordinal(),
+            var0x -> c().topBarShape = NebulaConfig.TopBarShape.values()[var0x]
+         )));
       var0.add(new Ui.Section("nebula.section.size"));
       Ui.Card var2 = new Ui.Card()
          .add(
@@ -597,124 +594,6 @@ final class Pages {
       }
 
       return var1;
-   }
-
-   private static void display(List<Ui.Widget> var0, NebulaHubScreen var1) {
-      var0.add(new Ui.Section("nebula.ui.display.menu"));
-      Ui.Card var3 = new Ui.Card()
-         .add(new Ui.Toggle("nebula.opt.lz_corner_badge", "nebula.opt.lz_corner_badge.desc", () -> c().nebulaBadgeEnabled, var1x -> {
-            c().nebulaBadgeEnabled = var1x;
-            ConfigManager.save();
-            var1.rebuildSoon();
-         }));
-      if (c().nebulaBadgeEnabled) {
-         var3.add(
-            new Ui.Choice(
-               "nebula.opt.lz_badge_corner",
-               "nebula.opt.lz_badge_corner.desc",
-               new String[]{"nebula.corner.top_left", "nebula.corner.top_right", "nebula.corner.bottom_left", "nebula.corner.bottom_right"},
-               () -> c().nebulaBadgeCorner != null ? c().nebulaBadgeCorner.ordinal() : 0,
-               var0x -> {
-                  NebulaConfig.NebulaBadgeCorner[] var1x = NebulaConfig.NebulaBadgeCorner.values();
-                  c().nebulaBadgeCorner = var1x[Math.max(0, Math.min(var1x.length - 1, var0x))];
-                  c().nebulaBadgeX = -1.0F;
-                  c().nebulaBadgeY = -1.0F;
-                  ConfigManager.save();
-               }
-            )
-         );
-      }
-
-      var3.add(new Ui.Toggle("nebula.opt.nebula_morph_anim", "nebula.opt.nebula_morph_anim.desc", () -> c().nebulaHubMorphAnim, var0x -> {
-            c().nebulaHubMorphAnim = var0x;
-            ConfigManager.save();
-         }))
-         .add(
-            new Ui.Toggle(
-               "nebula.opt.global_vanilla_theme",
-               "nebula.opt.global_vanilla_theme.desc",
-               () -> c().enableGlobalVanillaTheme,
-               var0x -> c().enableGlobalVanillaTheme = var0x
-            )
-         )
-         .add(
-            new Ui.Choice(
-               "nebula.opt.code_lyrics_bg",
-               "nebula.opt.code_lyrics_bg.desc",
-               new String[]{"nebula.code_lyrics.auto", "nebula.code_lyrics.always", "nebula.code_lyrics.off", "nebula.code_lyrics.ambient"},
-               () -> c().codeLyricsBg != null ? c().codeLyricsBg.ordinal() : 0,
-               var0x -> {
-                  NebulaConfig.CodeLyricsBgMode var1x = NebulaConfig.CodeLyricsBgMode.values()[var0x];
-                  c().codeLyricsBg = var1x;
-                  if (var1x != NebulaConfig.CodeLyricsBgMode.OFF) {
-                     NebulaTitleScreenRenderer.setUseNebulaBackground(true);
-                  }
-
-                  ConfigManager.save();
-               }
-            )
-         )
-         .add(new Ui.Toggle("nebula.opt.fox_tail_visualizer", "nebula.opt.fox_tail_visualizer.desc", () -> c().foxTailVisualizer, var0x -> {
-            c().foxTailVisualizer = var0x;
-            ConfigManager.save();
-         }))
-         .add(
-            new Ui.Button(
-               "nebula.opt.hud_move_2d",
-               "nebula.opt.hud_move_2d.desc",
-               () -> Ui.tr("nebula.button.open"),
-               "move",
-               true,
-               () -> class_310.method_1551().method_1507(new HudEditorScreen(var1))
-            )
-         );
-      var0.add(var3);
-      var0.add(new Ui.Section("nebula.section.top_bar"));
-      String[] var4 = Fonts.UI.stream().map(var0x -> "nebula.uifont." + var0x.id()).toArray(String[]::new);
-      var0.add(
-         new Ui.Card()
-            .add(new Ui.Toggle("nebula.opt.top_bar", "nebula.opt.top_bar.desc", () -> c().showTopBar || c().showTopbarIsland, var0x -> {
-               c().showTopBar = var0x;
-               c().showTopbarIsland = var0x;
-            }))
-            .add(
-               new Ui.Choice(
-                  "nebula.opt.top_bar_shape",
-                  "nebula.opt.top_bar_shape.desc",
-                  new String[]{"nebula.topbar.shape.island", "nebula.topbar.shape.notch"},
-                  () -> c().topBarShape.ordinal(),
-                  var0x -> c().topBarShape = NebulaConfig.TopBarShape.values()[var0x]
-               )
-            )
-            .add(new Ui.Toggle("nebula.opt.custom_hotbar", "nebula.opt.custom_hotbar.desc", () -> c().customHotbar, var0x -> c().customHotbar = var0x))
-            .add(
-               new Ui.Choice(
-                  "nebula.opt.top_bar_style",
-                  "nebula.opt.top_bar_style.desc",
-                  new String[]{"nebula.topbar.karaoke", "nebula.topbar.simple"},
-                  () -> c().topBarStyle.ordinal(),
-                  var0x -> c().topBarStyle = NebulaConfig.TopBarStyle.values()[var0x]
-               )
-            )
-            .add(new Ui.Slider("nebula.opt.top_bar_scale", 0.6, 1.8, 0.05, () -> c().topBarScale, var0x -> c().topBarScale = (float)var0x, Pages::mult))
-            .add(new Ui.Toggle("nebula.opt.clock", null, () -> c().clock, var0x -> c().clock = var0x))
-            .add(new Ui.Toggle("nebula.opt.ping", null, () -> c().ping, var0x -> c().ping = var0x))
-            .add(new Ui.Toggle("nebula.opt.fps", null, () -> c().fps, var0x -> c().fps = var0x))
-      );
-      var0.add(new Ui.Section("nebula.section.behaviour"));
-      var0.add(
-         new Ui.Card()
-            .add(
-               new Ui.Toggle(
-                  "nebula.opt.only_playing", "nebula.opt.only_playing.desc", () -> c().showOnlyWhenPlaying, var0x -> c().showOnlyWhenPlaying = var0x
-               )
-            )
-            .add(
-               new Ui.Toggle("nebula.opt.hide_paused", "nebula.opt.hide_paused.desc", () -> c().hideWhenStopped, var0x -> c().hideWhenStopped = var0x)
-            )
-            .add(new Ui.Toggle("nebula.opt.dim_idle", "nebula.opt.dim_idle.desc", () -> c().dimWhenIdle, var0x -> c().dimWhenIdle = var0x))
-            .add(new Ui.Toggle("nebula.opt.song_chime", "nebula.opt.song_chime.desc", () -> c().songChime, var0x -> c().songChime = var0x))
-      );
    }
 
    private static int indexOf(List<Fonts.LyricFont> var0, String var1) {
