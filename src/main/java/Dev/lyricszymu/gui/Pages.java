@@ -101,9 +101,6 @@ final class Pages {
    static List<Ui.Widget> build(LyricsZymuScreen.Tab var0, LyricsZymuScreen var1, boolean var2) {
       ArrayList var3 = new ArrayList();
       switch (var0) {
-         case PRESETS:
-            presets(var3, var1);
-            break;
          case NOW:
             now(var3, var2, var1);
             break;
