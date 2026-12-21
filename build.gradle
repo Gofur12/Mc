@@ -4,7 +4,7 @@ plugins {
 
 version = project.mod_version
 group = 'dev.nebula'
-base { archivesName = 'Nebula-Lyrics-Hub' }
+base { archivesName = 'Nebula' }
 
 repositories {
     maven { url = 'https://maven.terraformersmc.com/' }
@@ -23,7 +23,7 @@ dependencies {
 }
 
 loom {
-    accessWidenerPath = file('src/main/resources/lyricszymu.accesswidener')
+    accessWidenerPath = file('src/main/resources/lyricsnebula.accesswidener')
 }
 
 processResources {

@@ -17,7 +17,7 @@ Modul musik dan lirik untuk Nebula Client. Repository ini menjadi sumber build m
 - Pemilih tema lokal dan halaman preset tema dihapus.
 
 ## Kompatibilitas internal
-Nama mod ID `lyricszymu`, package lama, dan folder resource lama masih dipertahankan sebagai namespace kompatibilitas untuk mencegah resource ID, font, shader, serta mixin menjadi rusak. Nama yang terlihat di UI, HUD, metadata, dan artefak build menggunakan branding Nebula.
+Nama mod ID `lyricsnebula`, package lama, dan folder resource lama masih dipertahankan sebagai namespace kompatibilitas untuk mencegah resource ID, font, shader, serta mixin menjadi rusak. Nama yang terlihat di UI, HUD, metadata, dan artefak build menggunakan branding Nebula.
 
 ## Build dan rilis
 Workflow **Build jar** membangun modul dengan Java 21 dan Fabric 1.21.11, lalu menerbitkan release bergulir:

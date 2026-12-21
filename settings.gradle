@@ -4,4 +4,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'lyricszymu'
+rootProject.name = 'lyricsnebula'
