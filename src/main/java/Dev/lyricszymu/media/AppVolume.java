@@ -190,7 +190,7 @@ public final class AppVolume {
          Pointer var3 = null;
          Pointer var4 = null;
          Pointer var5 = null;
-         ArrayList var6 = new ArrayList();
+         ArrayList<Pointer> var6 = new ArrayList<>();
 
          try {
             PointerByReference var7 = new PointerByReference();
