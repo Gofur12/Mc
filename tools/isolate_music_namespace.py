@@ -26,6 +26,8 @@ move_dir(JAVA / "net/sourceforge/jaad", JAVA / "dev/nebulamusic/lib/jaad")
 # Relocate assets and decoder data so copying src/ cannot overwrite Nebula core.
 move_dir(RES / "assets/nebula", RES / "assets/nebulamusic")
 move_dir(RES / "javazoom", RES / "dev/nebulamusic/lib/javazoom")
+move_dir(RES / "nebula.mixins.json", RES / "nebulamusic.mixins.json")
+move_dir(RES / "nebula.accesswidener", RES / "nebulamusic.accesswidener")
 
 # Fabric requires this exact name inside the built JAR, but the source filename
 # must remain unique when this src/ tree is copied into the Nebula project.
