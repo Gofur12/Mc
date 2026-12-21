@@ -3,8 +3,8 @@ plugins {
 }
 
 version = project.mod_version
-group = 'dev.nebula'
-base { archivesName = 'Nebula' }
+group = 'dev.nebulamusic'
+base { archivesName = 'NebulaMusicHub' }
 
 repositories {
     maven { url = 'https://maven.terraformersmc.com/' }
@@ -23,12 +23,13 @@ dependencies {
 }
 
 loom {
-    accessWidenerPath = file('src/main/resources/nebula.accesswidener')
+    accessWidenerPath = file('src/main/resources/nebulamusic.accesswidener')
 }
 
 processResources {
     inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') { expand 'version': project.version }
+    filesMatching('nebulamusic.mod.json') { expand 'version': project.version }
+    rename 'nebulamusic.mod.json', 'fabric.mod.json'
 }
 
 tasks.withType(JavaCompile).configureEach {

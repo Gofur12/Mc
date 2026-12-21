@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.nebulamusic.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FontTextureMixin",
+    "GameRendererAccessor",
+    "GameRendererMixin",
+    "GuiHotbarMixin",
+    "NebulaHudRenderMixin",
+    "LevelRendererMixin",
+    "PackRepositoryMixin",
+    "PostChainAccessor",
+    "PostPassAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

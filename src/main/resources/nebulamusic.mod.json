@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "nebulamusic",
+  "version": "1.6",
+  "name": "Nebula",
+  "description": "Nebula music hub, synchronized lyrics, and dynamic HUD integration.",
+  "authors": [
+    "EBYmc"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Gofur12/nebula"
+  },
+  "license": "ARR",
+  "icon": "assets/nebulamusic/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.nebulamusic.NebulaClient"
+    ]
+  },
+  "mixins": [
+    "nebulamusic.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "accessWidener": "nebulamusic.accesswidener"
+}
