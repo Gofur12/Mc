@@ -1,6 +1,7 @@
 name: Isolate Music Hub namespace
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - nebula-full-rebrand
