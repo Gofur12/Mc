@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.util.wav;
+package dev.nebulamusicmusic.lib.jaad.util.wav;
 
 import java.io.File;
 import java.io.IOException;

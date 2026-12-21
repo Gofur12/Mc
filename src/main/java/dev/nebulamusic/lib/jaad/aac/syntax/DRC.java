@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 public class DRC {
    private static final int MAX_NBR_BANDS = 7;

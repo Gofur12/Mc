@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.sbr;
+package dev.nebulamusicmusic.lib.jaad.aac.sbr;
 
 class SynthesisFilterbank32 extends SynthesisFilterbank {
    private static final float[][] qmf32_pre_twiddle = new float[][]{

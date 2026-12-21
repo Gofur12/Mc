@@ -1,9 +1,9 @@
-package dev.nebulamusic.gui.theme;
+package dev.nebulamusicmusic.gui.theme;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.render.Gfx;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.render.Gfx;
+import dev.nebulamusicmusic.util.Col;
 import net.minecraft.class_2561;
 import net.minecraft.class_310;
 import net.minecraft.class_327;
@@ -100,7 +100,7 @@ public final class NebulaVanillaThemeRenderer {
       }
 
       String var2 = var1.getName();
-      boolean var3 = var2.startsWith("dev.nebulamusic.")
+      boolean var3 = var2.startsWith("dev.nebulamusicmusic.")
          || var2.startsWith("me.jellysquid.")
          || var2.startsWith("net.caffeinemc.")
          || var2.startsWith("me.flashyreese.")
@@ -119,7 +119,7 @@ public final class NebulaVanillaThemeRenderer {
       }
 
       String var1 = var0.getName();
-      boolean var2 = var1.startsWith("dev.nebulamusic.")
+      boolean var2 = var1.startsWith("dev.nebulamusicmusic.")
          || var1.startsWith("me.jellysquid.")
          || var1.startsWith("net.caffeinemc.")
          || var1.startsWith("me.flashyreese.")

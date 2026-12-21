@@ -1,7 +1,7 @@
-package dev.nebulamusic.gui;
+package dev.nebulamusicmusic.gui;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.config.ConfigManager;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.config.ConfigManager;
 import net.minecraft.class_1109;
 import net.minecraft.class_310;
 import net.minecraft.class_3414;

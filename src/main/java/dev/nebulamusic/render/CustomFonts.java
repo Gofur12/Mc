@@ -1,7 +1,7 @@
-package dev.nebulamusic.render;
+package dev.nebulamusicmusic.render;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.config.ConfigManager;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.config.ConfigManager;
 import java.awt.Font;
 import java.awt.font.FontRenderContext;
 import java.awt.geom.Rectangle2D;
@@ -79,7 +79,7 @@ public final class CustomFonts {
 
       try {
          deleteTree(var1);
-         Path var3 = var1.resolve("assets/nebulamusic/font");
+         Path var3 = var1.resolve("assets/nebulamusicmusic/font");
          Path var4 = var3.resolve("custom");
          Files.createDirectories(var4);
          Files.writeString(

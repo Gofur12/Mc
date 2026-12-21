@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac;
+package dev.nebulamusicmusic.lib.jaad.aac;
 
 public enum Speaker {
    FL("Front Left"),

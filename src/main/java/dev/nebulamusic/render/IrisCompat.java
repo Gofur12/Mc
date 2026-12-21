@@ -1,4 +1,4 @@
-package dev.nebulamusic.render;
+package dev.nebulamusicmusic.render;
 
 import java.lang.reflect.Method;
 import net.fabricmc.loader.api.FabricLoader;

@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.decoder;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder;
 
 public class BitstreamException extends JavaLayerException implements BitstreamErrors {
    private int errorcode = 256;

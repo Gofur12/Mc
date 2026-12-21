@@ -1,6 +1,6 @@
-package dev.nebulamusic.render;
+package dev.nebulamusicmusic.render;
 
-import dev.nebulamusic.Nebula;
+import dev.nebulamusicmusic.Nebula;
 import net.minecraft.class_12249;
 import net.minecraft.class_2960;
 import net.minecraft.class_4588;

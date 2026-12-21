@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4.api;
+package dev.nebulamusicmusic.lib.jaad.mp4.api;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -10,19 +10,19 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.logging.Level;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.Box;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.ChunkOffsetBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.DataEntryUrlBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.DataReferenceBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.DecodingTimeToSampleBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.ESDBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.MediaHeaderBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.SampleSizeBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.SampleToChunkBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.TrackHeaderBox;
-import dev.nebulamusic.lib.jaad.mp4.od.DecoderSpecificInfo;
-import dev.nebulamusic.lib.jaad.mp4.od.Descriptor;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.Box;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.ChunkOffsetBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.DataEntryUrlBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.DataReferenceBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.DecodingTimeToSampleBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.ESDBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.MediaHeaderBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.SampleSizeBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.SampleToChunkBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.TrackHeaderBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.od.DecoderSpecificInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.od.Descriptor;
 
 public abstract class Track {
    private final MP4InputStream in;

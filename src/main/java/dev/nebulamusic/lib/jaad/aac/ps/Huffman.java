@@ -1,6 +1,6 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
 
 interface Huffman {
    int[][] f_huff_iid_def = new int[][]{

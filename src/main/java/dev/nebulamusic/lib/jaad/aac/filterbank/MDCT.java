@@ -1,6 +1,6 @@
-package dev.nebulamusic.lib.jaad.aac.filterbank;
+package dev.nebulamusicmusic.lib.jaad.aac.filterbank;
 
-import dev.nebulamusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
 
 class MDCT implements MDCTTables {
    private final int N;

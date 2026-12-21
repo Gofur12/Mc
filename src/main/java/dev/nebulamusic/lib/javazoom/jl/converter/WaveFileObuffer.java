@@ -1,6 +1,6 @@
-package dev.nebulamusic.lib.javazoom.jl.converter;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.converter;
 
-import dev.nebulamusic.lib.javazoom.jl.decoder.Obuffer;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Obuffer;
 
 public class WaveFileObuffer extends Obuffer {
    private short[] buffer;

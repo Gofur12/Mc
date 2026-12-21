@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
 interface PSTables extends PSConstants {
    int[] nr_iid_par_tab = new int[]{10, 20, 34, 10, 20, 34, 0, 0};

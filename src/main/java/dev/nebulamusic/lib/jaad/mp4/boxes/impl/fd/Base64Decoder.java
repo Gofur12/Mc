@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl.fd;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.fd;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

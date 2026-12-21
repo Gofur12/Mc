@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl.samplegroupentries;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.samplegroupentries;
 
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
 
 public class AudioSampleGroupEntry extends SampleGroupDescriptionEntry {
    public AudioSampleGroupEntry() {

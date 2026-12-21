@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.aac.gain;
+package dev.nebulamusicmusic.lib.jaad.aac.gain;
 
-import dev.nebulamusic.lib.jaad.aac.AACException;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICSInfo;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICSInfo;
 
 class IMDCT implements GCConstants, IMDCTTables, Windows {
    private static final float[][] LONG_WINDOWS = new float[][]{SINE_256, KBD_256};

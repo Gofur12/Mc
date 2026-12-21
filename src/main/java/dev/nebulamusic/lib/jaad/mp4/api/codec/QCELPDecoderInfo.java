@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.mp4.api.codec;
+package dev.nebulamusicmusic.lib.jaad.mp4.api.codec;
 
-import dev.nebulamusic.lib.jaad.mp4.api.DecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.QCELPSpecificBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.DecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.QCELPSpecificBox;
 
 public class QCELPDecoderInfo extends DecoderInfo {
    private QCELPSpecificBox box;

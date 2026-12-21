@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.gain;
+package dev.nebulamusicmusic.lib.jaad.aac.gain;
 
 class IPQF implements GCConstants, PQFTables {
    private final float[] buf = new float[4];

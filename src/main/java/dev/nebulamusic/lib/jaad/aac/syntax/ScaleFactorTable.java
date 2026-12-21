@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 interface ScaleFactorTable {
    float[] SCALEFACTOR_TABLE = new float[]{

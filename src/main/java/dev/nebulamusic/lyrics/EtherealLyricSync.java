@@ -1,4 +1,4 @@
-package dev.nebulamusic.lyrics;
+package dev.nebulamusicmusic.lyrics;
 
 import java.util.ArrayList;
 import java.util.List;

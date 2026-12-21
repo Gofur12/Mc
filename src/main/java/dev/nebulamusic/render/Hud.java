@@ -1,11 +1,11 @@
-package dev.nebulamusic.render;
+package dev.nebulamusicmusic.render;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.gui.UiSounds;
-import dev.nebulamusic.lyrics.Lyrics;
-import dev.nebulamusic.media.MediaManager;
-import dev.nebulamusic.util.Anim;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.gui.UiSounds;
+import dev.nebulamusicmusic.lyrics.Lyrics;
+import dev.nebulamusicmusic.media.MediaManager;
+import dev.nebulamusicmusic.util.Anim;
 import net.minecraft.class_310;
 import net.minecraft.class_332;
 import net.minecraft.class_408;

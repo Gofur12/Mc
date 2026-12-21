@@ -1,12 +1,12 @@
-package dev.nebulamusic.gui;
+package dev.nebulamusicmusic.gui;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.gui.theme.ThemeRenderer;
-import dev.nebulamusic.render.Gfx;
-import dev.nebulamusic.render.Themes;
-import dev.nebulamusic.util.Anim;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.gui.theme.ThemeRenderer;
+import dev.nebulamusicmusic.render.Gfx;
+import dev.nebulamusicmusic.render.Themes;
+import dev.nebulamusicmusic.util.Anim;
+import dev.nebulamusicmusic.util.Col;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.player.advanced;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.advanced;
 
 public class PlaybackEvent {
    public static int STOPPED = 1;

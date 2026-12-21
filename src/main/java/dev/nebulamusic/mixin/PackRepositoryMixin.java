@@ -1,6 +1,6 @@
-package dev.nebulamusic.mixin;
+package dev.nebulamusicmusic.mixin;
 
-import dev.nebulamusic.render.CustomFonts;
+import dev.nebulamusicmusic.render.CustomFonts;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import net.minecraft.class_1065;

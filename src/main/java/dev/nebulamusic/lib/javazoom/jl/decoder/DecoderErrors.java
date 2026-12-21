@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.decoder;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder;
 
 public interface DecoderErrors extends JavaLayerErrors {
    int UNKNOWN_ERROR = 512;

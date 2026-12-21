@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.spi.javasound;
+package dev.nebulamusicmusic.lib.jaad.spi.javasound;
 
 import java.io.BufferedInputStream;
 import java.io.EOFException;
@@ -20,19 +20,19 @@ import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.sound.sampled.AudioFormat.Encoding;
 import javax.sound.sampled.spi.AudioFileReader;
-import dev.nebulamusic.lib.jaad.SampleBuffer;
-import dev.nebulamusic.lib.jaad.aac.Decoder;
-import dev.nebulamusic.lib.jaad.aac.DecoderConfig;
-import dev.nebulamusic.lib.jaad.adts.ADTSDemultiplexer;
-import dev.nebulamusic.lib.jaad.mp4.MP4Container;
-import dev.nebulamusic.lib.jaad.mp4.MP4Exception;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.api.AudioTrack;
-import dev.nebulamusic.lib.jaad.mp4.api.Frame;
-import dev.nebulamusic.lib.jaad.mp4.api.MetaData;
-import dev.nebulamusic.lib.jaad.mp4.api.Movie;
-import dev.nebulamusic.lib.jaad.mp4.api.Track;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.SampleBuffer;
+import dev.nebulamusicmusic.lib.jaad.aac.Decoder;
+import dev.nebulamusicmusic.lib.jaad.aac.DecoderConfig;
+import dev.nebulamusicmusic.lib.jaad.adts.ADTSDemultiplexer;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4Container;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4Exception;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.AudioTrack;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Frame;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.MetaData;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Movie;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Track;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public class AACAudioFileReader extends AudioFileReader {
    private static AACAudioInputStream decodeAACAudioInputStream(InputStream in, Map<String, Object> fileProperties, Map<String, Object> formatProperties) throws IOException {

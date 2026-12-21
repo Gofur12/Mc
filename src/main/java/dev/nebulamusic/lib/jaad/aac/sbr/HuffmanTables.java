@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.sbr;
+package dev.nebulamusicmusic.lib.jaad.aac.sbr;
 
 interface HuffmanTables {
    int[][] T_HUFFMAN_ENV_1_5DB = new int[][]{

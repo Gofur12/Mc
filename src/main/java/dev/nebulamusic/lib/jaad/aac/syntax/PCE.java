@@ -1,12 +1,12 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 import java.util.List;
 import java.util.logging.Logger;
-import dev.nebulamusic.lib.jaad.aac.AudioDecoderInfo;
-import dev.nebulamusic.lib.jaad.aac.ChannelConfiguration;
-import dev.nebulamusic.lib.jaad.aac.DecoderConfig;
-import dev.nebulamusic.lib.jaad.aac.Profile;
-import dev.nebulamusic.lib.jaad.aac.SampleFrequency;
+import dev.nebulamusicmusic.lib.jaad.aac.AudioDecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.aac.ChannelConfiguration;
+import dev.nebulamusicmusic.lib.jaad.aac.DecoderConfig;
+import dev.nebulamusicmusic.lib.jaad.aac.Profile;
+import dev.nebulamusicmusic.lib.jaad.aac.SampleFrequency;
 
 public class PCE implements Element, AudioDecoderInfo {
    static final Logger LOGGER = Logger.getLogger("jaad.aac.syntax.PCE");

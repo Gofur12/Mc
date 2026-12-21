@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.sbr;
+package dev.nebulamusicmusic.lib.jaad.aac.sbr;
 
 class SynthesisFilterbank64 extends SynthesisFilterbank {
    SynthesisFilterbank64() {

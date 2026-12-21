@@ -1,9 +1,9 @@
-package dev.nebulamusic.gui;
+package dev.nebulamusicmusic.gui;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.gui.theme.ThemeRenderer;
-import dev.nebulamusic.render.Gfx;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.gui.theme.ThemeRenderer;
+import dev.nebulamusicmusic.render.Gfx;
+import dev.nebulamusicmusic.util.Col;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.class_10799;

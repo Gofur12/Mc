@@ -1,4 +1,4 @@
-package dev.nebulamusic.media;
+package dev.nebulamusicmusic.media;
 
 import java.util.ArrayList;
 import java.util.HashSet;

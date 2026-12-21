@@ -1,4 +1,4 @@
-package dev.nebulamusic.util;
+package dev.nebulamusicmusic.util;
 
 public final class Col {
    private Col() {

@@ -1,11 +1,11 @@
-package dev.nebulamusic.lib.javazoom.jl.player.advanced;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.advanced;
 
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
 
 public class jlap {
    public static void main(String[] args) {
@@ -31,7 +31,7 @@ public class jlap {
    public void showUsage() {
       System.out.println("Usage: jla <filename>");
       System.out.println("");
-      System.out.println(" e.g. : java dev.nebulamusic.lib.javazoom.jl.player.advanced.jlap localfile.mp3");
+      System.out.println(" e.g. : java dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.advanced.jlap localfile.mp3");
    }
 
    public static AdvancedPlayer playMp3(File mp3, PlaybackListener listener) throws IOException, JavaLayerException {

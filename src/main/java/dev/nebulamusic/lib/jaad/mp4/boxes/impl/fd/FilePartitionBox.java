@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl.fd;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.fd;
 
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.FullBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.FullBox;
 
 public class FilePartitionBox extends FullBox {
    private int itemID;

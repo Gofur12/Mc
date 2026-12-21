@@ -1,11 +1,11 @@
-package dev.nebulamusic.render;
+package dev.nebulamusicmusic.render;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.mixin.PostChainAccessor;
-import dev.nebulamusic.mixin.PostPassAccessor;
-import dev.nebulamusic.util.Anim;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.mixin.PostChainAccessor;
+import dev.nebulamusicmusic.mixin.PostPassAccessor;
+import dev.nebulamusicmusic.util.Anim;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.buffers.Std140Builder;

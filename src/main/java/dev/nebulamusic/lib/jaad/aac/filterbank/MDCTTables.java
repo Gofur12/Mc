@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.filterbank;
+package dev.nebulamusicmusic.lib.jaad.aac.filterbank;
 
 interface MDCTTables {
    float[][] MDCT_TABLE_2048 = new float[][]{

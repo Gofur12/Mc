@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl.drm;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.drm;
 
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.BoxImpl;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.BoxImpl;
 
 public class FairPlayDataBox extends BoxImpl {
    private byte[] data;

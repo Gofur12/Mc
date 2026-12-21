@@ -1,14 +1,14 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import dev.nebulamusic.lib.jaad.aac.AACException;
-import dev.nebulamusic.lib.jaad.aac.DecoderConfig;
-import dev.nebulamusic.lib.jaad.aac.Profile;
-import dev.nebulamusic.lib.jaad.aac.SampleFrequency;
-import dev.nebulamusic.lib.jaad.aac.tools.ICPrediction;
-import dev.nebulamusic.lib.jaad.aac.tools.LTPrediction;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.DecoderConfig;
+import dev.nebulamusicmusic.lib.jaad.aac.Profile;
+import dev.nebulamusicmusic.lib.jaad.aac.SampleFrequency;
+import dev.nebulamusicmusic.lib.jaad.aac.tools.ICPrediction;
+import dev.nebulamusicmusic.lib.jaad.aac.tools.LTPrediction;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public class ICSInfo implements ScaleFactorBands {
    public static final int MAX_WINDOW_COUNT = 8;

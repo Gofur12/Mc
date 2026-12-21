@@ -1,9 +1,9 @@
-package dev.nebulamusic;
+package dev.nebulamusicmusic;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.media.MediaManager;
-import dev.nebulamusic.render.ExtraHud;
-import dev.nebulamusic.render.Hud;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.media.MediaManager;
+import dev.nebulamusicmusic.render.ExtraHud;
+import dev.nebulamusicmusic.render.Hud;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;

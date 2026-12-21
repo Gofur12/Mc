@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
 
 public class BoxImpl implements Box {
    private final String name;

@@ -1,6 +1,6 @@
-package dev.nebulamusic.media;
+package dev.nebulamusicmusic.media;
 
-import dev.nebulamusic.Nebula;
+import dev.nebulamusicmusic.Nebula;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.IOException;

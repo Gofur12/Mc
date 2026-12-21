@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.spi.javasound;
+package dev.nebulamusicmusic.lib.jaad.spi.javasound;
 
 class CircularBuffer {
    private static final int BUFFER_SIZE = 327670;

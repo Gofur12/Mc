@@ -1,14 +1,14 @@
-package dev.nebulamusic.lib.jaad.aac;
+package dev.nebulamusicmusic.lib.jaad.aac;
 
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.sound.sampled.AudioFormat;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
-import dev.nebulamusic.lib.jaad.aac.syntax.PCE;
-import dev.nebulamusic.lib.jaad.aac.syntax.SyntacticElements;
-import dev.nebulamusic.lib.jaad.aac.transport.ADIFHeader;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.PCE;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.SyntacticElements;
+import dev.nebulamusicmusic.lib.jaad.aac.transport.ADIFHeader;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public class Decoder {
    static final Logger LOGGER = Logger.getLogger("jaad.aac.Decoder");

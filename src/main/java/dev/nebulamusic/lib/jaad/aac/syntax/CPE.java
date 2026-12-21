@@ -1,18 +1,18 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import dev.nebulamusic.lib.jaad.aac.AACException;
-import dev.nebulamusic.lib.jaad.aac.DecoderConfig;
-import dev.nebulamusic.lib.jaad.aac.filterbank.FilterBank;
-import dev.nebulamusic.lib.jaad.aac.sbr.SBR;
-import dev.nebulamusic.lib.jaad.aac.sbr.SBR2;
-import dev.nebulamusic.lib.jaad.aac.tools.IS;
-import dev.nebulamusic.lib.jaad.aac.tools.MS;
-import dev.nebulamusic.lib.jaad.aac.tools.MSMask;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.DecoderConfig;
+import dev.nebulamusicmusic.lib.jaad.aac.filterbank.FilterBank;
+import dev.nebulamusicmusic.lib.jaad.aac.sbr.SBR;
+import dev.nebulamusicmusic.lib.jaad.aac.sbr.SBR2;
+import dev.nebulamusicmusic.lib.jaad.aac.tools.IS;
+import dev.nebulamusicmusic.lib.jaad.aac.tools.MS;
+import dev.nebulamusicmusic.lib.jaad.aac.tools.MSMask;
 
 public class CPE extends ChannelElement {
    static final Logger LOGGER = Logger.getLogger("jaad.aac.syntax.CPE");

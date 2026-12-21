@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4.api;
+package dev.nebulamusicmusic.lib.jaad.mp4.api;
 
 import java.util.Date;
 

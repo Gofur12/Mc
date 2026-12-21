@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.aac.gain;
+package dev.nebulamusicmusic.lib.jaad.aac.gain;
 
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICSInfo;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICSInfo;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public class GainControl implements GCConstants {
    private final int frameLen;

@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 import java.util.List;
-import dev.nebulamusic.lib.jaad.aac.DecoderConfig;
+import dev.nebulamusicmusic.lib.jaad.aac.DecoderConfig;
 
 class DSE implements Element {
    public static final Element.Type TYPE = Element.Type.DSE;

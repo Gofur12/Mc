@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.filterbank;
+package dev.nebulamusicmusic.lib.jaad.aac.filterbank;
 
 interface FFTTables {
    float[][] FFT_TABLE_512 = new float[][]{

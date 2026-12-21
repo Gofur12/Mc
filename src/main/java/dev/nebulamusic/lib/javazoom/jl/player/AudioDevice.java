@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.javazoom.jl.player;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player;
 
-import dev.nebulamusic.lib.javazoom.jl.decoder.Decoder;
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Decoder;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
 
 public interface AudioDevice {
    void open(Decoder var1) throws JavaLayerException;

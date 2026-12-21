@@ -1,13 +1,13 @@
-package dev.nebulamusic.lib.jaad.aac.tools;
+package dev.nebulamusicmusic.lib.jaad.aac.tools;
 
 import java.util.logging.Logger;
-import dev.nebulamusic.lib.jaad.aac.AACException;
-import dev.nebulamusic.lib.jaad.aac.Profile;
-import dev.nebulamusic.lib.jaad.aac.filterbank.FilterBank;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICSInfo;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICStream;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.Profile;
+import dev.nebulamusicmusic.lib.jaad.aac.filterbank.FilterBank;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICSInfo;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICStream;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public class LTPrediction {
    static final Logger LOGGER = Logger.getLogger("jaad.aac.syntax.LTPrediction");

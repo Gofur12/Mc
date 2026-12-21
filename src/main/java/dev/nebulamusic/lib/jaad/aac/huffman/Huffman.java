@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.aac.huffman;
+package dev.nebulamusicmusic.lib.jaad.aac.huffman;
 
-import dev.nebulamusic.lib.jaad.aac.AACException;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
 
 public class Huffman implements Codebooks {
    private static final boolean[] UNSIGNED = new boolean[]{false, false, true, true, false, false, true, true, true, true, true};

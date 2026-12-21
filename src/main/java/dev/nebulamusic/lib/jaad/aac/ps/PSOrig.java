@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
 import java.util.Arrays;
-import dev.nebulamusic.lib.jaad.aac.sbr.PS;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.sbr.PS;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
 
 public class PSOrig implements PS {
    final int numTimeSlotsRate;

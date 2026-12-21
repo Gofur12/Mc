@@ -1,6 +1,6 @@
-package dev.nebulamusic.config;
+package dev.nebulamusicmusic.config;
 
-import dev.nebulamusic.gui.theme.UiTheme;
+import dev.nebulamusicmusic.gui.theme.UiTheme;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;

@@ -1,12 +1,12 @@
-package dev.nebulamusic.gui;
+package dev.nebulamusicmusic.gui;
 
-import dev.nebulamusic.gui.theme.FoxCollabArt;
-import dev.nebulamusic.gui.theme.ThemeRenderer;
-import dev.nebulamusic.gui.theme.UiTheme;
-import dev.nebulamusic.gui.theme.NebulaVanillaThemeRenderer;
-import dev.nebulamusic.render.Gfx;
-import dev.nebulamusic.util.Anim;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.gui.theme.FoxCollabArt;
+import dev.nebulamusicmusic.gui.theme.ThemeRenderer;
+import dev.nebulamusicmusic.gui.theme.UiTheme;
+import dev.nebulamusicmusic.gui.theme.NebulaVanillaThemeRenderer;
+import dev.nebulamusicmusic.render.Gfx;
+import dev.nebulamusicmusic.util.Anim;
+import dev.nebulamusicmusic.util.Col;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;

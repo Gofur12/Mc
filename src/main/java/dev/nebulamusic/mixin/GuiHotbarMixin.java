@@ -1,8 +1,8 @@
-package dev.nebulamusic.mixin;
+package dev.nebulamusicmusic.mixin;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.render.HotbarStyle;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.render.HotbarStyle;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.pipeline.RenderPipeline;

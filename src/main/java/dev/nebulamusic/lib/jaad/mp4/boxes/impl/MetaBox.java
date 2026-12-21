@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl;
 
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.Box;
-import dev.nebulamusic.lib.jaad.mp4.boxes.BoxFactory;
-import dev.nebulamusic.lib.jaad.mp4.boxes.FullBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.Box;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.BoxFactory;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.FullBox;
 
 public class MetaBox extends FullBox {
    public MetaBox() {

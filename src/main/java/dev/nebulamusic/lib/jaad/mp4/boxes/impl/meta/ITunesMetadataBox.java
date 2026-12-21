@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -6,8 +6,8 @@ import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.FullBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.FullBox;
 
 public class ITunesMetadataBox extends FullBox {
    private static final String[] TIMESTAMPS = new String[]{"yyyy", "yyyy-MM", "yyyy-MM-dd"};

@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.util;
+package dev.nebulamusicmusic.lib.jaad.util;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Locale;
 
 public interface Utils {
-   boolean isDebug = Boolean.parseBoolean(System.getProperty("dev.nebulamusic.lib.jaad.debug", "false").toLowerCase(Locale.ROOT));
+   boolean isDebug = Boolean.parseBoolean(System.getProperty("dev.nebulamusicmusic.lib.jaad.debug", "false").toLowerCase(Locale.ROOT));
 
    static boolean[] copyOf(boolean[] array) {
       return array == null ? null : Arrays.copyOf(array, array.length);

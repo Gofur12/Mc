@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
 class EnvTables {
    final Huffman.Table f;

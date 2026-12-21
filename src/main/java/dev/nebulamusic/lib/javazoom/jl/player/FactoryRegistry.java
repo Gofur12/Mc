@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.javazoom.jl.player;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player;
 
 import java.util.Enumeration;
 import java.util.Hashtable;
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
 
 public class FactoryRegistry extends AudioDeviceFactory {
    private static FactoryRegistry instance = null;

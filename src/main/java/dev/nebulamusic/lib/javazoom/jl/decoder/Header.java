@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.decoder;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder;
 
 public final class Header {
    public static final int[][] frequencies = new int[][]{{22050, 24000, 16000, 1}, {44100, 48000, 32000, 1}, {11025, 12000, 8000, 1}};

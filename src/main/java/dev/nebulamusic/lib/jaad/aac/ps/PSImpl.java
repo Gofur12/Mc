@@ -1,9 +1,9 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
 import java.util.Arrays;
-import dev.nebulamusic.lib.jaad.aac.sbr.PS;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.aac.sbr.PS;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public class PSImpl implements PS {
    final IIDData iid = new IIDData();

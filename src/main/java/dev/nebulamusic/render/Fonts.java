@@ -1,7 +1,7 @@
-package dev.nebulamusic.render;
+package dev.nebulamusicmusic.render;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.config.ConfigManager;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.config.ConfigManager;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;

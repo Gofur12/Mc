@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.decoder;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder;
 
 public abstract class Obuffer {
    public static final int OBUFFERSIZE = 2304;

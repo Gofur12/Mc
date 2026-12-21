@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
 public class ICCMode extends ICMode {
    private static final EnvTables ICC_TABLES = new EnvTables(Huffman.f_huff_icc, Huffman.t_huff_icc);

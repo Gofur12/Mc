@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes;
 
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
 
 class UnknownBox extends BoxImpl {
    UnknownBox() {

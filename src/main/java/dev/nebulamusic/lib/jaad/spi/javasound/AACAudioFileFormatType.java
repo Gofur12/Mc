@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.spi.javasound;
+package dev.nebulamusicmusic.lib.jaad.spi.javasound;
 
 import javax.sound.sampled.AudioFileFormat.Type;
 

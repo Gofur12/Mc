@@ -1,6 +1,6 @@
-package dev.nebulamusic.media;
+package dev.nebulamusicmusic.media;
 
-import dev.nebulamusic.config.NebulaConfig;
+import dev.nebulamusicmusic.config.NebulaConfig;
 import java.util.Locale;
 
 public final class SmtcBackend implements MediaBackend {

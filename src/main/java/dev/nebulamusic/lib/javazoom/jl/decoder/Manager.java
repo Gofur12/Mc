@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.decoder;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder;
 
 public class Manager {
    public void addControl(Control c) {

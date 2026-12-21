@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.aac.sbr;
+package dev.nebulamusicmusic.lib.jaad.aac.sbr;
 
 import java.util.Arrays;
-import dev.nebulamusic.lib.jaad.aac.DecoderConfig;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.DecoderConfig;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
 
 public class SBR1 extends SBR {
    static final int EXTENSION_ID_PS = 2;

@@ -1,9 +1,9 @@
-package dev.nebulamusic.lib.jaad.aac.error;
+package dev.nebulamusicmusic.lib.jaad.aac.error;
 
-import dev.nebulamusic.lib.jaad.aac.AACException;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICSInfo;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICStream;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICSInfo;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICStream;
 
 public class HCR {
    private static final int NUM_CB = 6;

@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.filterbank;
+package dev.nebulamusicmusic.lib.jaad.aac.filterbank;
 
 interface SineWindows {
    float[] SINE_1024 = new float[]{

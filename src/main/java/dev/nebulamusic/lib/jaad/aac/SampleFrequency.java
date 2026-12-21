@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.aac;
+package dev.nebulamusicmusic.lib.jaad.aac;
 
 import java.util.List;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public enum SampleFrequency implements SampleRate {
    SF_96000(0, 96000, new int[]{33, 512}, new int[]{31, 9}),

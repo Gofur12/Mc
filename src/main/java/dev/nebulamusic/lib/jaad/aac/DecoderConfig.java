@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.jaad.aac;
+package dev.nebulamusicmusic.lib.jaad.aac;
 
-import dev.nebulamusic.lib.jaad.aac.ps.PSImpl;
-import dev.nebulamusic.lib.jaad.aac.sbr.PS;
-import dev.nebulamusic.lib.jaad.aac.sbr.SBR;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
-import dev.nebulamusic.lib.jaad.aac.syntax.PCE;
+import dev.nebulamusicmusic.lib.jaad.aac.ps.PSImpl;
+import dev.nebulamusicmusic.lib.jaad.aac.sbr.PS;
+import dev.nebulamusicmusic.lib.jaad.aac.sbr.SBR;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.PCE;
 
 public class DecoderConfig {
    private Profile profile = Profile.AAC_MAIN;

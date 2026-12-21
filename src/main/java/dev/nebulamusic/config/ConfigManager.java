@@ -1,8 +1,8 @@
-package dev.nebulamusic.config;
+package dev.nebulamusicmusic.config;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.gui.theme.ThemeRenderer;
-import dev.nebulamusic.gui.theme.UiTheme;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.gui.theme.ThemeRenderer;
+import dev.nebulamusicmusic.gui.theme.UiTheme;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;

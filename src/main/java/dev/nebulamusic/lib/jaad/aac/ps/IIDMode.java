@@ -1,6 +1,6 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public class IIDMode extends ICMode {
    private static final IIDTables DEFAULT_TABLES = new IIDTables(

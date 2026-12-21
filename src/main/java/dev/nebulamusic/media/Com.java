@@ -1,4 +1,4 @@
-package dev.nebulamusic.media;
+package dev.nebulamusicmusic.media;
 
 import com.sun.jna.Function;
 import com.sun.jna.Memory;

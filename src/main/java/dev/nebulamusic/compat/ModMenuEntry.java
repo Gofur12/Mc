@@ -1,6 +1,6 @@
-package dev.nebulamusic.compat;
+package dev.nebulamusicmusic.compat;
 
-import dev.nebulamusic.gui.NebulaHubScreen;
+import dev.nebulamusicmusic.gui.NebulaHubScreen;
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 

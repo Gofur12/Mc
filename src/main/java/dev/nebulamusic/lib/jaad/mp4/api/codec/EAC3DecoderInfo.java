@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.jaad.mp4.api.codec;
+package dev.nebulamusicmusic.lib.jaad.mp4.api.codec;
 
 import java.util.ArrayList;
 import java.util.List;
-import dev.nebulamusic.lib.jaad.mp4.api.DecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.EAC3SpecificBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.DecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.EAC3SpecificBox;
 
 public class EAC3DecoderInfo extends DecoderInfo {
    private EAC3SpecificBox box;

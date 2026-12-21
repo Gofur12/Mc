@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4.api;
+package dev.nebulamusicmusic.lib.jaad.mp4.api;
 
 public enum Brand {
    UNKNOWN_BRAND("\u0000\u0000\u0000\u0000", "unknown brand"),

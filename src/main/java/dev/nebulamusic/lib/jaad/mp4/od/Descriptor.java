@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4.od;
+package dev.nebulamusicmusic.lib.jaad.mp4.od;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -6,8 +6,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public abstract class Descriptor {
    static final Logger LOGGER = Logger.getLogger("jaad.mp4.od.Descriptor");

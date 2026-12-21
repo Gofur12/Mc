@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.tools;
+package dev.nebulamusicmusic.lib.jaad.aac.tools;
 
 interface ISScaleTable {
    float[] SCALE_TABLE = new float[]{

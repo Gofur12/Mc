@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
 public class IIDData extends ICData<IIDMode> {
    protected IIDMode mode(int id) {

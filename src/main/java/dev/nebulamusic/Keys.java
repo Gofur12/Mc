@@ -1,13 +1,13 @@
-package dev.nebulamusic;
+package dev.nebulamusicmusic;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.gui.NebulaHubScreen;
-import dev.nebulamusic.gui.PlayerScreen;
-import dev.nebulamusic.gui.UiSounds;
-import dev.nebulamusic.media.MediaManager;
-import dev.nebulamusic.media.Track;
-import dev.nebulamusic.render.WorldLyrics;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.gui.NebulaHubScreen;
+import dev.nebulamusicmusic.gui.PlayerScreen;
+import dev.nebulamusicmusic.gui.UiSounds;
+import dev.nebulamusicmusic.media.MediaManager;
+import dev.nebulamusicmusic.media.Track;
+import dev.nebulamusicmusic.render.WorldLyrics;
 import java.util.Locale;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.class_124;

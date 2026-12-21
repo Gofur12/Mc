@@ -1,9 +1,9 @@
-package dev.nebulamusic.gui;
+package dev.nebulamusicmusic.gui;
 
-import dev.nebulamusic.media.MediaManager;
-import dev.nebulamusic.render.Gfx;
-import dev.nebulamusic.util.Anim;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.media.MediaManager;
+import dev.nebulamusicmusic.render.Gfx;
+import dev.nebulamusicmusic.util.Anim;
+import dev.nebulamusicmusic.util.Col;
 import net.minecraft.class_332;
 
 public final class AmbientMusicBackground {

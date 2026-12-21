@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac;
+package dev.nebulamusicmusic.lib.jaad.aac;
 
 public enum Profile {
    UNKNOWN(-1, "unknown", false),

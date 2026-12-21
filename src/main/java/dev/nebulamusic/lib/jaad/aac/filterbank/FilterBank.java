@@ -1,6 +1,6 @@
-package dev.nebulamusic.lib.jaad.aac.filterbank;
+package dev.nebulamusicmusic.lib.jaad.aac.filterbank;
 
-import dev.nebulamusic.lib.jaad.aac.syntax.ICSInfo;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICSInfo;
 
 public class FilterBank implements SineWindows, KBDWindows {
    public static final int WINDOW_LEN_LONG = 1024;

@@ -1,18 +1,18 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import dev.nebulamusic.lib.jaad.aac.AACException;
-import dev.nebulamusic.lib.jaad.aac.ChannelConfiguration;
-import dev.nebulamusic.lib.jaad.aac.DecoderConfig;
-import dev.nebulamusic.lib.jaad.aac.error.RVLC;
-import dev.nebulamusic.lib.jaad.aac.filterbank.FilterBank;
-import dev.nebulamusic.lib.jaad.aac.gain.GainControl;
-import dev.nebulamusic.lib.jaad.aac.huffman.HCB;
-import dev.nebulamusic.lib.jaad.aac.huffman.Huffman;
-import dev.nebulamusic.lib.jaad.aac.tools.TNS;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.ChannelConfiguration;
+import dev.nebulamusicmusic.lib.jaad.aac.DecoderConfig;
+import dev.nebulamusicmusic.lib.jaad.aac.error.RVLC;
+import dev.nebulamusicmusic.lib.jaad.aac.filterbank.FilterBank;
+import dev.nebulamusicmusic.lib.jaad.aac.gain.GainControl;
+import dev.nebulamusicmusic.lib.jaad.aac.huffman.HCB;
+import dev.nebulamusicmusic.lib.jaad.aac.huffman.Huffman;
+import dev.nebulamusicmusic.lib.jaad.aac.tools.TNS;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public class ICStream implements HCB, ScaleFactorTable, IQTable {
    static final Logger LOGGER = Logger.getLogger("jaad.aac.syntax.ICStream");

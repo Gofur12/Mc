@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 import java.util.List;
 import java.util.function.Consumer;
-import dev.nebulamusic.lib.jaad.aac.DecoderConfig;
-import dev.nebulamusic.lib.jaad.aac.filterbank.FilterBank;
-import dev.nebulamusic.lib.jaad.aac.sbr.SBR;
+import dev.nebulamusicmusic.lib.jaad.aac.DecoderConfig;
+import dev.nebulamusicmusic.lib.jaad.aac.filterbank.FilterBank;
+import dev.nebulamusicmusic.lib.jaad.aac.sbr.SBR;
 
 public abstract class ChannelElement implements Element {
    protected final DecoderConfig config;

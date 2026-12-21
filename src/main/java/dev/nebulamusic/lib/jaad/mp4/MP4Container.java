@@ -1,15 +1,15 @@
-package dev.nebulamusic.lib.jaad.mp4;
+package dev.nebulamusicmusic.lib.jaad.mp4;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import dev.nebulamusic.lib.jaad.mp4.api.Brand;
-import dev.nebulamusic.lib.jaad.mp4.api.Movie;
-import dev.nebulamusic.lib.jaad.mp4.boxes.Box;
-import dev.nebulamusic.lib.jaad.mp4.boxes.BoxFactory;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.FileTypeBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.ProgressiveDownloadInformationBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Brand;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Movie;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.Box;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.BoxFactory;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.FileTypeBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.ProgressiveDownloadInformationBox;
 
 public class MP4Container {
    private final MP4InputStream in;

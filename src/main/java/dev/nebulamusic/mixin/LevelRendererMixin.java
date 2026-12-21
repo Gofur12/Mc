@@ -1,9 +1,9 @@
-package dev.nebulamusic.mixin;
+package dev.nebulamusicmusic.mixin;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.render.Chroma;
-import dev.nebulamusic.render.Hud;
-import dev.nebulamusic.render.WorldLyrics;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.render.Chroma;
+import dev.nebulamusicmusic.render.Hud;
+import dev.nebulamusicmusic.render.WorldLyrics;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import net.minecraft.class_11658;
 import net.minecraft.class_243;

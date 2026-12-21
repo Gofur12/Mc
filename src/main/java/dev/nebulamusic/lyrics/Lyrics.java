@@ -1,6 +1,6 @@
-package dev.nebulamusic.lyrics;
+package dev.nebulamusicmusic.lyrics;
 
-import dev.nebulamusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.ConfigManager;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;

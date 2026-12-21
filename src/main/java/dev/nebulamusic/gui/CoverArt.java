@@ -1,11 +1,11 @@
-package dev.nebulamusic.gui;
+package dev.nebulamusicmusic.gui;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.media.MediaManager;
-import dev.nebulamusic.render.Gfx;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.media.MediaManager;
+import dev.nebulamusicmusic.render.Gfx;
+import dev.nebulamusicmusic.util.Col;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;

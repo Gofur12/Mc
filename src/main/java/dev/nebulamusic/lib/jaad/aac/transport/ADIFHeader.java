@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.aac.transport;
+package dev.nebulamusicmusic.lib.jaad.aac.transport;
 
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
-import dev.nebulamusic.lib.jaad.aac.syntax.PCE;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.PCE;
 
 public final class ADIFHeader {
    private static final long ADIF_ID = 1094994246L;

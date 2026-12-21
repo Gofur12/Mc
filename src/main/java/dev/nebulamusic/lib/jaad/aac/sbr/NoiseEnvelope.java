@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.sbr;
+package dev.nebulamusicmusic.lib.jaad.aac.sbr;
 
 class NoiseEnvelope {
    private static final float[] E_deq_tab = new float[]{

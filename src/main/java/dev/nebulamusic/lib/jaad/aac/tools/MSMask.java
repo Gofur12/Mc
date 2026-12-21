@@ -1,6 +1,6 @@
-package dev.nebulamusic.lib.jaad.aac.tools;
+package dev.nebulamusicmusic.lib.jaad.aac.tools;
 
-import dev.nebulamusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
 
 public enum MSMask {
    TYPE_ALL_0(0),

@@ -1,4 +1,4 @@
-package dev.nebulamusic.mixin;
+package dev.nebulamusicmusic.mixin;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;

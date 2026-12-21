@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.decoder;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder;
 
 final class LayerIIIDecoder implements FrameDecoder {
    final double d43 = 1.3333333333333333;

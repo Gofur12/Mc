@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -24,7 +24,7 @@ public final class Utils {
    }
 
    static {
-      if (!dev.nebulamusic.lib.jaad.util.Utils.isDebug) {
+      if (!dev.nebulamusicmusic.lib.jaad.util.Utils.isDebug) {
          BoxTypesLOGGER.setLevel(Level.WARNING);
       }
    }

@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes;
 
 import java.util.List;
 

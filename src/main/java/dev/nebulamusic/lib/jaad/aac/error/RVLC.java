@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.aac.error;
+package dev.nebulamusicmusic.lib.jaad.aac.error;
 
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICSInfo;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICSInfo;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICStream;
 
 public class RVLC implements RVLCTables {
    private static final int ESCAPE_FLAG = 7;

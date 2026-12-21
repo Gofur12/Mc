@@ -1,11 +1,11 @@
-package dev.nebulamusic.lib.jaad.adts;
+package dev.nebulamusicmusic.lib.jaad.adts;
 
 import java.io.DataInputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PushbackInputStream;
-import dev.nebulamusic.lib.jaad.aac.AudioDecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.aac.AudioDecoderInfo;
 
 public class ADTSDemultiplexer {
    private static final int MAXIMUM_FRAME_SIZE = 6144;

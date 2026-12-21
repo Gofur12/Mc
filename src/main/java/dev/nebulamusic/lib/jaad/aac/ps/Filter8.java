@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
 public class Filter8 implements Filter {
    private static final float[] p8_13_20 = new float[]{0.0074608293F, 0.02270421F, 0.04546866F, 0.07266114F, 0.098851085F, 0.1179371F, 0.125F};

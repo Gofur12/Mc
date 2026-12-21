@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.converter;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.converter;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -6,11 +6,11 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Bitstream;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Decoder;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Header;
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Obuffer;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Bitstream;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Decoder;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Header;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Obuffer;
 
 public class Converter {
    public synchronized void convert(String sourceName, String destName) throws JavaLayerException {

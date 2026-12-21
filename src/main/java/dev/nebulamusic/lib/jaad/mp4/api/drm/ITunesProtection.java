@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.mp4.api.drm;
+package dev.nebulamusicmusic.lib.jaad.mp4.api.drm;
 
-import dev.nebulamusic.lib.jaad.mp4.api.Protection;
-import dev.nebulamusic.lib.jaad.mp4.boxes.Box;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.drm.FairPlayDataBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Protection;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.Box;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.drm.FairPlayDataBox;
 
 public class ITunesProtection extends Protection {
    private final String userID;

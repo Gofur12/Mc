@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.converter;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.converter;
 
 import java.io.IOException;
 import java.io.RandomAccessFile;

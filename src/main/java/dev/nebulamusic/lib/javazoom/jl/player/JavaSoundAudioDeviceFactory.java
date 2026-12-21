@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.javazoom.jl.player;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player;
 
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
 
 public class JavaSoundAudioDeviceFactory extends AudioDeviceFactory {
    private boolean tested = false;
-   private static final String DEVICE_CLASS_NAME = "dev.nebulamusic.lib.javazoom.jl.player.JavaSoundAudioDevice";
+   private static final String DEVICE_CLASS_NAME = "dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.JavaSoundAudioDevice";
 
    @Override
    public synchronized AudioDevice createAudioDevice() throws JavaLayerException {
@@ -26,7 +26,7 @@ public class JavaSoundAudioDeviceFactory extends AudioDeviceFactory {
       ClassLoader loader = this.getClass().getClassLoader();
 
       try {
-         return (JavaSoundAudioDevice)this.instantiate(loader, "dev.nebulamusic.lib.javazoom.jl.player.JavaSoundAudioDevice");
+         return (JavaSoundAudioDevice)this.instantiate(loader, "dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.JavaSoundAudioDevice");
       } catch (Exception ex) {
          throw new JavaLayerException("Cannot create JavaSound device", ex);
       } catch (LinkageError ex) {

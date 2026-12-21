@@ -1,6 +1,6 @@
-package dev.nebulamusic.lib.jaad.aac.sbr;
+package dev.nebulamusicmusic.lib.jaad.aac.sbr;
 
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
 
 public interface PS {
    boolean isDataAvailable();

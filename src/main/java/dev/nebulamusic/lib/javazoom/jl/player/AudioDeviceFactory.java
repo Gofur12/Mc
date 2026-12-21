@@ -1,6 +1,6 @@
-package dev.nebulamusic.lib.javazoom.jl.player;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player;
 
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
 
 public abstract class AudioDeviceFactory {
    public abstract AudioDevice createAudioDevice() throws JavaLayerException;

@@ -1,4 +1,4 @@
-package dev.nebulamusic.util;
+package dev.nebulamusicmusic.util;
 
 import java.net.URI;
 import java.net.URLEncoder;

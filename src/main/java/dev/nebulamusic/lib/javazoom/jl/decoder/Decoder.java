@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.decoder;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder;
 
 public class Decoder implements DecoderErrors {
    private static final Decoder.Params DEFAULT_PARAMS = new Decoder.Params();

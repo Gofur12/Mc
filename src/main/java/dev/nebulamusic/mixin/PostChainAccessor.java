@@ -1,4 +1,4 @@
-package dev.nebulamusic.mixin;
+package dev.nebulamusicmusic.mixin;
 
 import java.util.List;
 import net.minecraft.class_279;

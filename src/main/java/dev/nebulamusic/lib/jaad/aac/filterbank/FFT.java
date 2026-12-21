@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.aac.filterbank;
+package dev.nebulamusicmusic.lib.jaad.aac.filterbank;
 
 import java.util.Arrays;
-import dev.nebulamusic.lib.jaad.aac.AACException;
+import dev.nebulamusicmusic.lib.jaad.aac.AACException;
 
 class FFT implements FFTTables {
    private final int length;

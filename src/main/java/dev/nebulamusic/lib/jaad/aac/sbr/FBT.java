@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.aac.sbr;
+package dev.nebulamusicmusic.lib.jaad.aac.sbr;
 
 import java.util.Arrays;
-import dev.nebulamusic.lib.jaad.aac.SampleFrequency;
+import dev.nebulamusicmusic.lib.jaad.aac.SampleFrequency;
 
 class FBT {
    static final int[] startMinTable = new int[]{7, 7, 10, 11, 12, 16, 16, 17, 24, 32, 35, 48};

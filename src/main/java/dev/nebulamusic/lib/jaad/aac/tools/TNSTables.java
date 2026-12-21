@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.tools;
+package dev.nebulamusicmusic.lib.jaad.aac.tools;
 
 interface TNSTables {
    float[] TNS_COEF_1_3 = new float[]{0.0F, -0.43388373F, 0.6427876F, 0.34202015F};

@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.jaad;
+package dev.nebulamusicmusic.lib.jaad;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.List;
 import javax.sound.sampled.AudioFormat;
-import dev.nebulamusic.lib.jaad.aac.Receiver;
+import dev.nebulamusicmusic.lib.jaad.aac.Receiver;
 
 public class SampleBuffer implements Receiver {
    private int sampleRate;

@@ -1,4 +1,4 @@
-package dev.nebulamusic.gui.theme;
+package dev.nebulamusicmusic.gui.theme;
 
 public enum UiTheme {
    OBSIDIAN_GOLD(

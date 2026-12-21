@@ -1,7 +1,7 @@
-package dev.nebulamusic.mixin;
+package dev.nebulamusicmusic.mixin;
 
-import dev.nebulamusic.render.ExtraHud;
-import dev.nebulamusic.render.Hud;
+import dev.nebulamusicmusic.render.ExtraHud;
+import dev.nebulamusicmusic.render.Hud;
 import net.minecraft.class_310;
 import net.minecraft.class_329;
 import net.minecraft.class_332;

@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.mp4.api.codec;
+package dev.nebulamusicmusic.lib.jaad.mp4.api.codec;
 
-import dev.nebulamusic.lib.jaad.mp4.api.DecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.AVCSpecificBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.DecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.AVCSpecificBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
 
 public class AVCDecoderInfo extends DecoderInfo {
    private AVCSpecificBox box;

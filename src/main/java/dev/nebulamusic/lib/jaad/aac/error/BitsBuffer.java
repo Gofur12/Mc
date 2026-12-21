@@ -1,6 +1,6 @@
-package dev.nebulamusic.lib.jaad.aac.error;
+package dev.nebulamusicmusic.lib.jaad.aac.error;
 
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
 
 public class BitsBuffer {
    int bufa;

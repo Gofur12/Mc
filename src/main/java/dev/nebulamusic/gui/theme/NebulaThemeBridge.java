@@ -1,4 +1,4 @@
-package dev.nebulamusic.gui.theme;
+package dev.nebulamusicmusic.gui.theme;
 
 /**
  * Reads the active Nebula Client palette without creating a compile-time dependency.
@@ -26,14 +26,14 @@ public final class NebulaThemeBridge {
             return;
          }
          try {
-            Class<?> manager = Class.forName("dev.nebulamusic.client.theme.ThemeManager");
+            Class<?> manager = Class.forName("dev.nebulamusicmusic.client.theme.ThemeManager");
             Object theme = manager.getMethod("current").invoke(null);
             Class<?> type = theme.getClass();
             accent = color(type.getMethod("accent").invoke(theme));
             accent2 = color(type.getMethod("accent2").invoke(theme));
             bgTop = color(type.getMethod("bgTop").invoke(theme));
             bgBottom = color(type.getMethod("bgBottom").invoke(theme));
-            Class<?> themeType = Class.forName("dev.nebulamusic.client.theme.Theme");
+            Class<?> themeType = Class.forName("dev.nebulamusicmusic.client.theme.Theme");
             String themeId = String.valueOf(type.getMethod("id").invoke(theme));
             if ("light".equalsIgnoreCase(themeId)) {
                text = 0xFF211A32;

@@ -1,13 +1,13 @@
-package dev.nebulamusic.gui;
+package dev.nebulamusicmusic.gui;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.gui.theme.ThemeRenderer;
-import dev.nebulamusic.render.ExtraHud;
-import dev.nebulamusic.render.Gfx;
-import dev.nebulamusic.render.TopBar;
-import dev.nebulamusic.util.Anim;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.gui.theme.ThemeRenderer;
+import dev.nebulamusicmusic.render.ExtraHud;
+import dev.nebulamusicmusic.render.Gfx;
+import dev.nebulamusicmusic.render.TopBar;
+import dev.nebulamusicmusic.util.Anim;
+import dev.nebulamusicmusic.util.Col;
 import net.minecraft.class_11908;
 import net.minecraft.class_11909;
 import net.minecraft.class_2561;

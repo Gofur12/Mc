@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.javazoom.jl.player;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player;
 
 import java.applet.Applet;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
 
 public class PlayerApplet extends Applet implements Runnable {
    public static final String AUDIO_PARAMETER = "audioURL";

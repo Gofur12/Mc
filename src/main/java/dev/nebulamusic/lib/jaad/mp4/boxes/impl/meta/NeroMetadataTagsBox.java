@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.BoxImpl;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.BoxImpl;
 
 public class NeroMetadataTagsBox extends BoxImpl {
    private final Map<String, String> pairs = new HashMap<>();

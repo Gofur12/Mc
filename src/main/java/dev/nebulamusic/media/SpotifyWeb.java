@@ -1,8 +1,8 @@
-package dev.nebulamusic.media;
+package dev.nebulamusicmusic.media;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.util.Http;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.util.Http;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

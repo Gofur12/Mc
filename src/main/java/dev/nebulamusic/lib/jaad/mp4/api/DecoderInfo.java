@@ -1,16 +1,16 @@
-package dev.nebulamusic.lib.jaad.mp4.api;
+package dev.nebulamusicmusic.lib.jaad.mp4.api;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import dev.nebulamusic.lib.jaad.mp4.api.codec.AC3DecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.api.codec.AMRDecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.api.codec.AVCDecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.api.codec.EAC3DecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.api.codec.EVRCDecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.api.codec.H263DecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.api.codec.QCELPDecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.api.codec.SMVDecoderInfo;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.codec.AC3DecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.codec.AMRDecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.codec.AVCDecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.codec.EAC3DecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.codec.EVRCDecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.codec.H263DecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.codec.QCELPDecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.codec.SMVDecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
 
 public abstract class DecoderInfo {
    static final Logger LOGGER = Logger.getLogger("jaad.mp4.Api");
@@ -42,7 +42,7 @@ public abstract class DecoderInfo {
    }
 
    static {
-      if (!dev.nebulamusic.lib.jaad.util.Utils.isDebug) {
+      if (!dev.nebulamusicmusic.lib.jaad.util.Utils.isDebug) {
          LOGGER.setLevel(Level.WARNING);
       }
    }

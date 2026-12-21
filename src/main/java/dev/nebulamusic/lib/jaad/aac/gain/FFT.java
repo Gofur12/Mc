@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.gain;
+package dev.nebulamusicmusic.lib.jaad.aac.gain;
 
 class FFT {
    private static final float[][] FFT_TABLE_128 = new float[][]{

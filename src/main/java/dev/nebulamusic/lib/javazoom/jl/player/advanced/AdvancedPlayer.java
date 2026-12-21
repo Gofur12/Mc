@@ -1,14 +1,14 @@
-package dev.nebulamusic.lib.javazoom.jl.player.advanced;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.advanced;
 
 import java.io.InputStream;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Bitstream;
-import dev.nebulamusic.lib.javazoom.jl.decoder.BitstreamException;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Decoder;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Header;
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
-import dev.nebulamusic.lib.javazoom.jl.decoder.SampleBuffer;
-import dev.nebulamusic.lib.javazoom.jl.player.AudioDevice;
-import dev.nebulamusic.lib.javazoom.jl.player.FactoryRegistry;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Bitstream;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.BitstreamException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Decoder;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Header;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.SampleBuffer;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.AudioDevice;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.FactoryRegistry;
 
 public class AdvancedPlayer {
    private Bitstream bitstream;

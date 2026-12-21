@@ -11,11 +11,11 @@
     "homepage": "https://github.com/Gofur12/nebula"
   },
   "license": "ARR",
-  "icon": "assets/nebulamusic/icon.png",
+  "icon": "assets/nebulamusicmusic/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.nebulamusic.NebulaClient"
+      "dev.nebulamusicmusic.NebulaClient"
     ]
   },
   "mixins": [

@@ -1,11 +1,11 @@
-package dev.nebulamusic.render;
+package dev.nebulamusicmusic.render;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.gui.theme.ThemeRenderer;
-import dev.nebulamusic.util.Anim;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.gui.theme.ThemeRenderer;
+import dev.nebulamusicmusic.util.Anim;
+import dev.nebulamusicmusic.util.Col;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;

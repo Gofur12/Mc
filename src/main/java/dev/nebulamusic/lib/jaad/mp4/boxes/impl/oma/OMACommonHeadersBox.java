@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl.oma;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.oma;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.FullBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.FullBox;
 
 public class OMACommonHeadersBox extends FullBox {
    private int encryptionMethod;

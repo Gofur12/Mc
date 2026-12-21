@@ -1,9 +1,9 @@
-package dev.nebulamusic.mixin;
+package dev.nebulamusicmusic.mixin;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.render.Chroma;
-import dev.nebulamusic.render.Proj;
-import dev.nebulamusic.util.Anim;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.render.Chroma;
+import dev.nebulamusicmusic.render.Proj;
+import dev.nebulamusicmusic.util.Anim;
 import net.minecraft.class_4184;
 import net.minecraft.class_757;
 import net.minecraft.class_9779;

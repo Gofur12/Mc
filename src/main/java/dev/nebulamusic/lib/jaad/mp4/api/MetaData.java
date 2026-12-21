@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4.api;
+package dev.nebulamusicmusic.lib.jaad.mp4.api;
 
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
@@ -12,14 +12,14 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
-import dev.nebulamusic.lib.jaad.mp4.boxes.Box;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.CopyrightBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta.ID3TagBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta.ITunesMetadataBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta.NeroMetadataTagsBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta.ThreeGPPAlbumBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta.ThreeGPPLocationBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta.ThreeGPPMetadataBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.Box;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.CopyrightBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta.ID3TagBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta.ITunesMetadataBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta.NeroMetadataTagsBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta.ThreeGPPAlbumBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta.ThreeGPPLocationBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta.ThreeGPPMetadataBox;
 
 public class MetaData {
    private static final String[] STANDARD_GENRES = new String[]{

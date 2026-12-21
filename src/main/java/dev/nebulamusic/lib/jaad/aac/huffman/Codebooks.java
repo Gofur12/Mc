@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.huffman;
+package dev.nebulamusicmusic.lib.jaad.aac.huffman;
 
 interface Codebooks {
    int[][] HCB1 = new int[][]{

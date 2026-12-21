@@ -1,6 +1,6 @@
-package dev.nebulamusic.media;
+package dev.nebulamusicmusic.media;
 
-import dev.nebulamusic.Nebula;
+import dev.nebulamusicmusic.Nebula;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import java.nio.charset.StandardCharsets;

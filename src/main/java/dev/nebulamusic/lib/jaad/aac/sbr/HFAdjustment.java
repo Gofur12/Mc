@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.sbr;
+package dev.nebulamusicmusic.lib.jaad.aac.sbr;
 
 class HFAdjustment implements NoiseTable {
    private static final float[] h_smooth = new float[]{0.0318305F, 0.11516383F, 0.2181695F, 0.30150282F, 0.33333334F};

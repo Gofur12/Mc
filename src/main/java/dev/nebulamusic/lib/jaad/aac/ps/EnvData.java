@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.aac.ps;
+package dev.nebulamusicmusic.lib.jaad.aac.ps;
 
 import java.util.Arrays;
-import dev.nebulamusic.lib.jaad.aac.syntax.BitStream;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.BitStream;
 
 public abstract class EnvData<Mode extends EnvMode> {
    final int[] first;

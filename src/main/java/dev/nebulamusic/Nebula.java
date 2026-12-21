@@ -1,4 +1,4 @@
-package dev.nebulamusic;
+package dev.nebulamusicmusic;
 
 import net.minecraft.class_2960;
 import org.slf4j.Logger;

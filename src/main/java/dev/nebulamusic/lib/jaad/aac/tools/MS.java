@@ -1,9 +1,9 @@
-package dev.nebulamusic.lib.jaad.aac.tools;
+package dev.nebulamusicmusic.lib.jaad.aac.tools;
 
-import dev.nebulamusic.lib.jaad.aac.huffman.HCB;
-import dev.nebulamusic.lib.jaad.aac.syntax.CPE;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICSInfo;
-import dev.nebulamusic.lib.jaad.aac.syntax.ICStream;
+import dev.nebulamusicmusic.lib.jaad.aac.huffman.HCB;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.CPE;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICSInfo;
+import dev.nebulamusicmusic.lib.jaad.aac.syntax.ICStream;
 
 public final class MS implements HCB {
    private MS() {

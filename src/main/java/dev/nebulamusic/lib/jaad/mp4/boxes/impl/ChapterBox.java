@@ -1,10 +1,10 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.FullBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.FullBox;
 
 public class ChapterBox extends FullBox {
    private final Map<Long, String> chapters = new HashMap<>();

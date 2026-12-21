@@ -1,9 +1,9 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import dev.nebulamusic.lib.jaad.aac.EOSException;
-import dev.nebulamusic.lib.jaad.util.Utils;
+import dev.nebulamusicmusic.lib.jaad.aac.EOSException;
+import dev.nebulamusicmusic.lib.jaad.util.Utils;
 
 public class ByteArrayBitStream implements BitStream {
    static final Logger LOGGER = Logger.getLogger("jaad.aac.syntax.BitStream");

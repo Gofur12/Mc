@@ -1,13 +1,13 @@
-package dev.nebulamusic.render;
+package dev.nebulamusicmusic.render;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.lyrics.EtherealLyricSync;
-import dev.nebulamusic.lyrics.Lyrics;
-import dev.nebulamusic.media.MediaManager;
-import dev.nebulamusic.mixin.GameRendererAccessor;
-import dev.nebulamusic.util.Anim;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.lyrics.EtherealLyricSync;
+import dev.nebulamusicmusic.lyrics.Lyrics;
+import dev.nebulamusicmusic.media.MediaManager;
+import dev.nebulamusicmusic.mixin.GameRendererAccessor;
+import dev.nebulamusicmusic.util.Anim;
+import dev.nebulamusicmusic.util.Col;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;

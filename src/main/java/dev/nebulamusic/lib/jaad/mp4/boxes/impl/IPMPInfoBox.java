@@ -1,13 +1,13 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.FullBox;
-import dev.nebulamusic.lib.jaad.mp4.od.Descriptor;
-import dev.nebulamusic.lib.jaad.mp4.od.ObjectDescriptor;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.FullBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.od.Descriptor;
+import dev.nebulamusicmusic.lib.jaad.mp4.od.ObjectDescriptor;
 
 public class IPMPInfoBox extends FullBox {
    private List<Descriptor> ipmpDescriptors;

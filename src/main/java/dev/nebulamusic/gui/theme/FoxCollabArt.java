@@ -1,9 +1,9 @@
-package dev.nebulamusic.gui.theme;
+package dev.nebulamusicmusic.gui.theme;
 
-import dev.nebulamusic.gui.Ui;
-import dev.nebulamusic.render.Gfx;
-import dev.nebulamusic.util.Anim;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.gui.Ui;
+import dev.nebulamusicmusic.render.Gfx;
+import dev.nebulamusicmusic.util.Anim;
+import dev.nebulamusicmusic.util.Col;
 import net.minecraft.class_10799;
 import net.minecraft.class_2960;
 import net.minecraft.class_332;

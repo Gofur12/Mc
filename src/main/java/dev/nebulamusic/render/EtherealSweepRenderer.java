@@ -1,12 +1,12 @@
-package dev.nebulamusic.render;
+package dev.nebulamusicmusic.render;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.gui.theme.ThemeRenderer;
-import dev.nebulamusic.gui.theme.UiTheme;
-import dev.nebulamusic.lyrics.EtherealLyricSync;
-import dev.nebulamusic.lyrics.Lyrics;
-import dev.nebulamusic.util.Anim;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.gui.theme.ThemeRenderer;
+import dev.nebulamusicmusic.gui.theme.UiTheme;
+import dev.nebulamusicmusic.lyrics.EtherealLyricSync;
+import dev.nebulamusicmusic.lyrics.Lyrics;
+import dev.nebulamusicmusic.util.Anim;
+import dev.nebulamusicmusic.util.Col;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;

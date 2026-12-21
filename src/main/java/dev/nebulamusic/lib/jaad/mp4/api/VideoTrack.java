@@ -1,12 +1,12 @@
-package dev.nebulamusic.lib.jaad.mp4.api;
+package dev.nebulamusicmusic.lib.jaad.mp4.api;
 
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.Box;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.ESDBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.SampleDescriptionBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.VideoMediaHeaderBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.VideoSampleEntry;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.Box;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.ESDBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.SampleDescriptionBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.VideoMediaHeaderBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.VideoSampleEntry;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.codec.CodecSpecificBox;
 
 public class VideoTrack extends Track {
    private final VideoMediaHeaderBox vmhd;

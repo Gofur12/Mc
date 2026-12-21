@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl;
 
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.BoxImpl;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.BoxImpl;
 
 public class FileTypeBox extends BoxImpl {
    public static final String BRAND_ISO_BASE_MEDIA = "isom";

@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 interface ScaleFactorBands {
    int[] SWB_LONG_WINDOW_COUNT = new int[]{41, 41, 47, 49, 49, 51, 47, 47, 43, 43, 43, 40};

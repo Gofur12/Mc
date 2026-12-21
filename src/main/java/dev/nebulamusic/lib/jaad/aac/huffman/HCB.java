@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.huffman;
+package dev.nebulamusicmusic.lib.jaad.aac.huffman;
 
 public interface HCB {
    int ZERO_HCB = 0;

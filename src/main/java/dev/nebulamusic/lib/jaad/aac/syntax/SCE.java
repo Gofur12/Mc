@@ -1,13 +1,13 @@
-package dev.nebulamusic.lib.jaad.aac.syntax;
+package dev.nebulamusicmusic.lib.jaad.aac.syntax;
 
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import dev.nebulamusic.lib.jaad.aac.DecoderConfig;
-import dev.nebulamusic.lib.jaad.aac.filterbank.FilterBank;
-import dev.nebulamusic.lib.jaad.aac.sbr.SBR;
-import dev.nebulamusic.lib.jaad.aac.sbr.SBR1;
+import dev.nebulamusicmusic.lib.jaad.aac.DecoderConfig;
+import dev.nebulamusicmusic.lib.jaad.aac.filterbank.FilterBank;
+import dev.nebulamusicmusic.lib.jaad.aac.sbr.SBR;
+import dev.nebulamusicmusic.lib.jaad.aac.sbr.SBR1;
 
 class SCE extends ChannelElement {
    static final Logger LOGGER = Logger.getLogger("jaad.SCE");

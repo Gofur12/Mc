@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac;
+package dev.nebulamusicmusic.lib.jaad.aac;
 
 public class AACException extends RuntimeException {
    private static final long serialVersionUID = -3534371853313116173L;

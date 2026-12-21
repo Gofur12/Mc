@@ -1,11 +1,11 @@
-package dev.nebulamusic.lib.javazoom.jl.player;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player;
 
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
 
 public class jlp {
    private String fFilename = null;
@@ -72,9 +72,9 @@ public class jlp {
    public void showUsage() {
       System.out.println("Usage: jlp [-url] <filename>");
       System.out.println("");
-      System.out.println(" e.g. : java dev.nebulamusic.lib.javazoom.jl.player.jlp localfile.mp3");
-      System.out.println("        java dev.nebulamusic.lib.javazoom.jl.player.jlp -url http://www.server.com/remotefile.mp3");
-      System.out.println("        java dev.nebulamusic.lib.javazoom.jl.player.jlp -url http://www.shoutcastserver.com:8000");
+      System.out.println(" e.g. : java dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.jlp localfile.mp3");
+      System.out.println("        java dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.jlp -url http://www.server.com/remotefile.mp3");
+      System.out.println("        java dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.player.jlp -url http://www.shoutcastserver.com:8000");
    }
 
    public void play() throws JavaLayerException {

@@ -1,8 +1,8 @@
-package dev.nebulamusic.media;
+package dev.nebulamusicmusic.media;
 
-import dev.nebulamusic.Nebula;
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
+import dev.nebulamusicmusic.Nebula;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -104,7 +104,7 @@ public final class MobileBridgeBackend implements MediaBackend {
          if (Files.exists(var7)) {
             var8 = Files.readString(var7, StandardCharsets.UTF_8);
          } else {
-            try (InputStream var9 = MobileBridgeBackend.class.getResourceAsStream("/assets/nebulamusic/mobile_bridge.json")) {
+            try (InputStream var9 = MobileBridgeBackend.class.getResourceAsStream("/assets/nebulamusicmusic/mobile_bridge.json")) {
                if (var9 != null) {
                   var8 = new String(var9.readAllBytes(), StandardCharsets.UTF_8);
 

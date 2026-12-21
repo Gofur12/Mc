@@ -1,11 +1,11 @@
-package dev.nebulamusic.gui.theme;
+package dev.nebulamusicmusic.gui.theme;
 
-import dev.nebulamusic.config.ConfigManager;
-import dev.nebulamusic.config.NebulaConfig;
-import dev.nebulamusic.gui.Icons;
-import dev.nebulamusic.gui.Ui;
-import dev.nebulamusic.render.Gfx;
-import dev.nebulamusic.util.Col;
+import dev.nebulamusicmusic.config.ConfigManager;
+import dev.nebulamusicmusic.config.NebulaConfig;
+import dev.nebulamusicmusic.gui.Icons;
+import dev.nebulamusicmusic.gui.Ui;
+import dev.nebulamusicmusic.render.Gfx;
+import dev.nebulamusicmusic.util.Col;
 import java.util.Locale;
 import net.minecraft.class_332;
 

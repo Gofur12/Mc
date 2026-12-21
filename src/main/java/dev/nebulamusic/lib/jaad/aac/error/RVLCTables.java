@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.error;
+package dev.nebulamusicmusic.lib.jaad.aac.error;
 
 interface RVLCTables {
    int[][] RVLC_BOOK = new int[][]{

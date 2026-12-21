@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.gain;
+package dev.nebulamusicmusic.lib.jaad.aac.gain;
 
 interface IMDCTTables {
    float[][] IMDCT_TABLE_256 = new float[][]{

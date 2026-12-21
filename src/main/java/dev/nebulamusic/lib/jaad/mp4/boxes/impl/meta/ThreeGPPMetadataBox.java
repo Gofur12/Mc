@@ -1,9 +1,9 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta;
 
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.boxes.FullBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.Utils;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.FullBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.Utils;
 
 public class ThreeGPPMetadataBox extends FullBox {
    private String languageCode;

@@ -1,12 +1,12 @@
-package dev.nebulamusic.lib.jaad.spi.javasound;
+package dev.nebulamusicmusic.lib.jaad.spi.javasound;
 
 import java.io.IOException;
 import java.io.InputStream;
 import javax.sound.sampled.AudioFormat;
-import dev.nebulamusic.lib.jaad.SampleBuffer;
-import dev.nebulamusic.lib.jaad.aac.Decoder;
-import dev.nebulamusic.lib.jaad.mp4.api.AudioTrack;
-import dev.nebulamusic.lib.jaad.mp4.api.Frame;
+import dev.nebulamusicmusic.lib.jaad.SampleBuffer;
+import dev.nebulamusicmusic.lib.jaad.aac.Decoder;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.AudioTrack;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Frame;
 
 class MP4AudioInputStream extends AsynchronousAudioInputStream {
    private final AudioTrack track;

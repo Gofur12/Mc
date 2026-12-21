@@ -1,11 +1,11 @@
-package dev.nebulamusic.lib.jaad.mp4.api;
+package dev.nebulamusicmusic.lib.jaad.mp4.api;
 
 import java.awt.Image;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.logging.Level;
 import javax.imageio.ImageIO;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.meta.ITunesMetadataBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.meta.ITunesMetadataBox;
 
 public class Artwork {
    private Artwork.Type type;

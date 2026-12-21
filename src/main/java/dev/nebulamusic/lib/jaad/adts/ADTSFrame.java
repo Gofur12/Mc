@@ -1,11 +1,11 @@
-package dev.nebulamusic.lib.jaad.adts;
+package dev.nebulamusicmusic.lib.jaad.adts;
 
 import java.io.DataInputStream;
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.aac.AudioDecoderInfo;
-import dev.nebulamusic.lib.jaad.aac.ChannelConfiguration;
-import dev.nebulamusic.lib.jaad.aac.Profile;
-import dev.nebulamusic.lib.jaad.aac.SampleFrequency;
+import dev.nebulamusicmusic.lib.jaad.aac.AudioDecoderInfo;
+import dev.nebulamusicmusic.lib.jaad.aac.ChannelConfiguration;
+import dev.nebulamusicmusic.lib.jaad.aac.Profile;
+import dev.nebulamusicmusic.lib.jaad.aac.SampleFrequency;
 
 class ADTSFrame implements AudioDecoderInfo {
    private boolean id;

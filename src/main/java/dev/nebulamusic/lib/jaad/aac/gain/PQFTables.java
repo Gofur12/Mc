@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.aac.gain;
+package dev.nebulamusicmusic.lib.jaad.aac.gain;
 
 interface PQFTables {
    float[] PROTO_TABLE = new float[]{

@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.javazoom.jl.converter;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.converter;
 
 public class WaveFile extends RiffFile {
    public static final int MAX_WAVE_CHANNELS = 2;

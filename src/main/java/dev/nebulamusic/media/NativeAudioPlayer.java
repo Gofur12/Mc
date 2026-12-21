@@ -1,6 +1,6 @@
-package dev.nebulamusic.media;
+package dev.nebulamusicmusic.media;
 
-import dev.nebulamusic.Nebula;
+import dev.nebulamusicmusic.Nebula;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
@@ -34,17 +34,17 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Bitstream;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Decoder;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Header;
-import dev.nebulamusic.lib.javazoom.jl.decoder.SampleBuffer;
-import dev.nebulamusic.lib.jaad.adts.ADTSDemultiplexer;
-import dev.nebulamusic.lib.jaad.mp4.MP4Container;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
-import dev.nebulamusic.lib.jaad.mp4.api.AudioTrack;
-import dev.nebulamusic.lib.jaad.mp4.api.Frame;
-import dev.nebulamusic.lib.jaad.mp4.api.Movie;
-import dev.nebulamusic.lib.jaad.mp4.api.Type;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Bitstream;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Decoder;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Header;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.SampleBuffer;
+import dev.nebulamusicmusic.lib.jaad.adts.ADTSDemultiplexer;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4Container;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.AudioTrack;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Frame;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Movie;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.Type;
 import org.lwjgl.openal.AL10;
 import org.lwjgl.openal.ALC10;
 import org.lwjgl.stb.STBVorbis;
@@ -1845,8 +1845,8 @@ public final class NativeAudioPlayer {
                   var16.seek(var6 / 1000.0);
                }
 
-               dev.nebulamusic.lib.jaad.aac.Decoder var45 = dev.nebulamusic.lib.jaad.aac.Decoder.create(var16.getDecoderSpecificInfo().getData());
-               dev.nebulamusic.lib.jaad.SampleBuffer var20 = new dev.nebulamusic.lib.jaad.SampleBuffer();
+               dev.nebulamusicmusic.lib.jaad.aac.Decoder var45 = dev.nebulamusicmusic.lib.jaad.aac.Decoder.create(var16.getDecoderSpecificInfo().getData());
+               dev.nebulamusicmusic.lib.jaad.SampleBuffer var20 = new dev.nebulamusicmusic.lib.jaad.SampleBuffer();
                var20.setBigEndian(false);
                int var21 = 0;
                int var22 = Math.max(8000, var16.getSampleRate());
@@ -2001,8 +2001,8 @@ public final class NativeAudioPlayer {
                         var17 = new RandomAccessFile(var2.toFile(), "r");
 
                         try {
-                           dev.nebulamusic.lib.jaad.aac.Decoder var18 = dev.nebulamusic.lib.jaad.aac.Decoder.create(var5.audioSpecificConfig);
-                           dev.nebulamusic.lib.jaad.SampleBuffer var19 = new dev.nebulamusic.lib.jaad.SampleBuffer();
+                           dev.nebulamusicmusic.lib.jaad.aac.Decoder var18 = dev.nebulamusicmusic.lib.jaad.aac.Decoder.create(var5.audioSpecificConfig);
+                           dev.nebulamusicmusic.lib.jaad.SampleBuffer var19 = new dev.nebulamusicmusic.lib.jaad.SampleBuffer();
                            var19.setBigEndian(false);
                            int var20 = 0;
                            int var21 = 44100;
@@ -2536,8 +2536,8 @@ public final class NativeAudioPlayer {
 
       try (BufferedInputStream var10 = new BufferedInputStream(Files.newInputStream(var2), 16384)) {
          ADTSDemultiplexer var11 = new ADTSDemultiplexer(var10);
-         dev.nebulamusic.lib.jaad.aac.Decoder var12 = dev.nebulamusic.lib.jaad.aac.Decoder.create(var11.getDecoderInfo());
-         dev.nebulamusic.lib.jaad.SampleBuffer var13 = new dev.nebulamusic.lib.jaad.SampleBuffer();
+         dev.nebulamusicmusic.lib.jaad.aac.Decoder var12 = dev.nebulamusicmusic.lib.jaad.aac.Decoder.create(var11.getDecoderInfo());
+         dev.nebulamusicmusic.lib.jaad.SampleBuffer var13 = new dev.nebulamusicmusic.lib.jaad.SampleBuffer();
          var13.setBigEndian(false);
          int var14 = 44100;
          int var15 = 2;
@@ -3668,8 +3668,8 @@ public final class NativeAudioPlayer {
       if ("aac".equals(var1) && !looksLikeMp4File(var0)) {
          try (BufferedInputStream var25 = new BufferedInputStream(Files.newInputStream(var0), 16384)) {
             ADTSDemultiplexer var26 = new ADTSDemultiplexer(var25);
-            dev.nebulamusic.lib.jaad.aac.Decoder var27 = dev.nebulamusic.lib.jaad.aac.Decoder.create(var26.getDecoderInfo());
-            dev.nebulamusic.lib.jaad.SampleBuffer var28 = new dev.nebulamusic.lib.jaad.SampleBuffer();
+            dev.nebulamusicmusic.lib.jaad.aac.Decoder var27 = dev.nebulamusicmusic.lib.jaad.aac.Decoder.create(var26.getDecoderInfo());
+            dev.nebulamusicmusic.lib.jaad.SampleBuffer var28 = new dev.nebulamusicmusic.lib.jaad.SampleBuffer();
             var28.setBigEndian(false);
             int var29 = 44100;
             int var30 = 2;
@@ -3738,8 +3738,8 @@ public final class NativeAudioPlayer {
             }
 
             AudioTrack var8 = (AudioTrack)var7.get(0);
-            dev.nebulamusic.lib.jaad.aac.Decoder var9 = dev.nebulamusic.lib.jaad.aac.Decoder.create(var8.getDecoderSpecificInfo().getData());
-            dev.nebulamusic.lib.jaad.SampleBuffer var10 = new dev.nebulamusic.lib.jaad.SampleBuffer();
+            dev.nebulamusicmusic.lib.jaad.aac.Decoder var9 = dev.nebulamusicmusic.lib.jaad.aac.Decoder.create(var8.getDecoderSpecificInfo().getData());
+            dev.nebulamusicmusic.lib.jaad.SampleBuffer var10 = new dev.nebulamusicmusic.lib.jaad.SampleBuffer();
             var10.setBigEndian(false);
             int var11 = Math.max(8000, var8.getSampleRate());
             int var12 = Math.max(1, Math.min(2, var8.getChannelCount()));

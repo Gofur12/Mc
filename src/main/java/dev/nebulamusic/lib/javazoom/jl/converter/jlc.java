@@ -1,8 +1,8 @@
-package dev.nebulamusic.lib.javazoom.jl.converter;
+package dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.converter;
 
 import java.io.PrintWriter;
-import dev.nebulamusic.lib.javazoom.jl.decoder.Crc16;
-import dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.Crc16;
+import dev.nebulamusicmusic.lib.dev.nebulamusic.lib.javazoom.jl.decoder.JavaLayerException;
 
 public class jlc {
    public static void main(String[] args) {

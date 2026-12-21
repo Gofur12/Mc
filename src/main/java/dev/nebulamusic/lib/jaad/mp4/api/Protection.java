@@ -1,9 +1,9 @@
-package dev.nebulamusic.lib.jaad.mp4.api;
+package dev.nebulamusicmusic.lib.jaad.mp4.api;
 
-import dev.nebulamusic.lib.jaad.mp4.api.drm.ITunesProtection;
-import dev.nebulamusic.lib.jaad.mp4.boxes.Box;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.OriginalFormatBox;
-import dev.nebulamusic.lib.jaad.mp4.boxes.impl.SchemeTypeBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.api.drm.ITunesProtection;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.Box;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.OriginalFormatBox;
+import dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.SchemeTypeBox;
 
 public abstract class Protection {
    private final Track.Codec originalFormat;

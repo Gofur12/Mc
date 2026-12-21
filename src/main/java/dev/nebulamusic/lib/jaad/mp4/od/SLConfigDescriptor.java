@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.mp4.od;
+package dev.nebulamusicmusic.lib.jaad.mp4.od;
 
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
 
 public class SLConfigDescriptor extends Descriptor {
    private boolean useAccessUnitStart;

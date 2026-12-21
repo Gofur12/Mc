@@ -1,4 +1,4 @@
-package dev.nebulamusic.lib.jaad.mp4;
+package dev.nebulamusicmusic.lib.jaad.mp4;
 
 import java.io.IOException;
 import java.io.RandomAccessFile;

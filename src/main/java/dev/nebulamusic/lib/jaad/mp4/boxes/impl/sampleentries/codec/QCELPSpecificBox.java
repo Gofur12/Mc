@@ -1,7 +1,7 @@
-package dev.nebulamusic.lib.jaad.mp4.boxes.impl.sampleentries.codec;
+package dev.nebulamusicmusic.lib.jaad.mp4.boxes.impl.sampleentries.codec;
 
 import java.io.IOException;
-import dev.nebulamusic.lib.jaad.mp4.MP4InputStream;
+import dev.nebulamusicmusic.lib.jaad.mp4.MP4InputStream;
 
 public class QCELPSpecificBox extends CodecSpecificBox {
    private int framesPerSample;
