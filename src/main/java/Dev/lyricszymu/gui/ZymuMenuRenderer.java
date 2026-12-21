@@ -72,8 +72,10 @@ import net.minecraft.class_7842;
 import net.minecraft.class_8019;
 import net.minecraft.class_8130;
 import net.minecraft.class_8573;
-import net.minecraft.class_8021;
+import net.minecraft.class_350.class_351;
+import net.minecraft.class_353.class_12143;
 import net.minecraft.class_353.class_12292;
+import net.minecraft.class_353.class_354;
 import net.minecraft.class_4185.class_4241;
 import net.minecraft.class_4267.class_4269;
 import net.minecraft.class_4267.class_4270;
@@ -176,16 +178,6 @@ public final class ZymuMenuRenderer {
    private static class_4185 mpRefreshButton;
    private static class_4185 mpDelButton;
    private static class_4185 mpCancelButton;
-   private static Class<?> loadIntermediaryClass(String name) {
-      try {
-         return Class.forName(name);
-      } catch (Throwable ignored) {
-         return null;
-      }
-   }
-
-   private static final Class<?> OPT_HEADER_CLASS = loadIntermediaryClass("net.minecraft.class_353$class_12143");
-   private static final Class<?> OPT_WIDGET_ENTRY_CLASS = loadIntermediaryClass("net.minecraft.class_353$class_354");
    private static final Field F_SW_PARENT = findField(class_526.class, "field_3221");
    private static final Field F_SW_SEARCH = findField(class_526.class, "field_3220");
    private static final Field F_SW_LIST = findField(class_526.class, "field_3218");
@@ -211,7 +203,7 @@ public final class ZymuMenuRenderer {
    private static final Field F_LANG_LIST = findField(class_426.class, "field_2486");
    private static final Field F_KEY_LIST = findField(class_6599.class, "field_34801");
    private static final Field F_LIST_CHILDREN = findField(class_350.class, "field_22739");
-   private static final Field F_WE_WIDGETS = findField(OPT_WIDGET_ENTRY_CLASS, "field_18214");
+   private static final Field F_WE_WIDGETS = findField(class_354.class, "field_18214");
    private static final Field F_KE_RESET = findField(class_462.class, "field_2743");
    private static final Field F_KE_EDIT = findField(class_462.class, "field_2739");
    private static final Field F_WORLD_LEVEL = findField(class_4272.class, "field_19138");
@@ -219,11 +211,11 @@ public final class ZymuMenuRenderer {
    private static final Field F_SRV_INFO = findField(class_4270.class, "field_19120");
    private static final Field F_SRV_ICON = findField(class_4270.class, "field_19123");
    private static final Field F_LAN_INFO = findField(class_4269.class, "field_19114");
-   private static final Field F_HDR_TEXT = findField(OPT_HEADER_CLASS, "field_63516");
-   private static final Field F_HDR_YOFF = findField(OPT_HEADER_CLASS, "field_63515");
+   private static final Field F_HDR_TEXT = findField(class_12143.class, "field_63516");
+   private static final Field F_HDR_YOFF = findField(class_12143.class, "field_63515");
    private static final Field F_CAT_TEXT = findField(class_460.class, "field_62179");
    private static final Field F_BTN_ONPRESS = findField(class_4185.class, "field_22767");
-   private static final Method M_LIST_CENTER = findMethodByNameAndParameterCount(class_350.class, "method_25324", 1);
+   private static final Method M_LIST_CENTER = findMethod(class_350.class, "method_25324", class_351.class);
    private static final Method M_SRVLIST_UPDATE = findMethod(class_4267.class, "method_20131");
    private static final Method M_MP_REFRESH = findMethod(class_500.class, "method_2534");
    private static final Method M_LVL_VER = findMethod(class_34.class, "method_258");
@@ -261,48 +253,6 @@ public final class ZymuMenuRenderer {
       }
 
       return null;
-   }
-
-   private static Method findMethodByNameAndParameterCount(Class<?> owner, String name, int parameterCount) {
-      for (Class<?> type = owner; type != null && type != Object.class; type = type.getSuperclass()) {
-         for (Method method : type.getDeclaredMethods()) {
-            if (method.getName().equals(name) && method.getParameterCount() == parameterCount) {
-               try {
-                  method.setAccessible(true);
-                  return method;
-               } catch (Throwable ignored) {
-               }
-            }
-         }
-      }
-      return null;
-   }
-
-   private static int invokeEntryInt(Object entry, String name) {
-      if (entry == null) return 0;
-      for (Class<?> type = entry.getClass(); type != null && type != Object.class; type = type.getSuperclass()) {
-         try {
-            Method method = type.getDeclaredMethod(name);
-            method.setAccessible(true);
-            Object value = method.invoke(entry);
-            return value instanceof Number number ? number.intValue() : 0;
-         } catch (Throwable ignored) {
-         }
-      }
-      return 0;
-   }
-
-   private static void invokeEntryVoid(Object entry, String name, int value) {
-      if (entry == null) return;
-      for (Class<?> type = entry.getClass(); type != null && type != Object.class; type = type.getSuperclass()) {
-         try {
-            Method method = type.getDeclaredMethod(name, int.class);
-            method.setAccessible(true);
-            method.invoke(entry, value);
-            return;
-         } catch (Throwable ignored) {
-         }
-      }
    }
 
    private static Method findMethod(Class<?> var0, String var1, Class<?>... var2) {
@@ -847,7 +797,7 @@ public final class ZymuMenuRenderer {
          return cachedWorldList;
       }
 
-      List<? extends class_364> var2 = var0.method_25396();
+      List var2 = var0.method_25396();
       if (var2 != null) {
          for (class_364 var4 : var2) {
             if (var4 instanceof class_528) {
@@ -874,7 +824,7 @@ public final class ZymuMenuRenderer {
          return cachedMpList;
       }
 
-      List<? extends class_364> var2 = var0.method_25396();
+      List var2 = var0.method_25396();
       if (var2 != null) {
          for (class_364 var4 : var2) {
             if (var4 instanceof class_4267) {
@@ -908,7 +858,7 @@ public final class ZymuMenuRenderer {
       String var6 = safeTr("selectWorld.delete");
       String var7 = safeTr("gui.cancel");
       String var8 = safeTr("gui.back");
-      List<? extends class_364> var9 = var0.method_25396();
+      List var9 = var0.method_25396();
       if (var9 != null) {
          for (class_364 var11 : var9) {
             if (var11 instanceof class_7842 || var11 instanceof class_8019) {
@@ -994,7 +944,7 @@ public final class ZymuMenuRenderer {
       String var7 = safeTr("selectServer.delete");
       String var8 = safeTr("gui.cancel");
       String var9 = safeTr("gui.back");
-      List<? extends class_364> var10 = var0.method_25396();
+      List var10 = var0.method_25396();
       if (var10 != null) {
          for (class_364 var12 : var10) {
             if (var12 instanceof class_7842 || var12 instanceof class_8019) {
@@ -1073,7 +1023,7 @@ public final class ZymuMenuRenderer {
       class_339 var11 = null;
       class_339 var12 = getFieldVal(F_OPT_DIFF, var0);
       class_339 var13 = getFieldVal(F_OPT_LOCK, var0);
-      List<? extends class_364> var14 = var0.method_25396();
+      List var14 = var0.method_25396();
       if (var14 != null) {
          for (class_364 var16 : var14) {
             if (var16 instanceof class_8130) {
@@ -1201,7 +1151,7 @@ public final class ZymuMenuRenderer {
          var3 = getFieldVal(F_GOPT_BODY, var0);
       }
 
-      List<? extends class_364> var7 = var0.method_25396();
+      List var7 = var0.method_25396();
       if (var7 != null) {
          for (class_364 var9 : var7) {
             if (var9 instanceof class_8130) {
@@ -2334,7 +2284,7 @@ public final class ZymuMenuRenderer {
       Gfx.round(var0, var2 + 1.0F, var3 + 4.0F + listBarAnimOffset, 2.0F, Math.max(4.0F, var4 - 8.0F), 1.0F, var5);
    }
 
-   public static void drawEntrySelection(class_332 var0, class_350<?> var1, class_8021 var2) {
+   public static void drawEntrySelection(class_332 var0, class_350<?> var1, class_351<?> var2) {
       if (var0 != null && var2 != null) {
          if (!(var2 instanceof class_4272) && !(var2 instanceof class_4270) && !(var2 instanceof class_4269)) {
             float var3 = animProgress(screenOpenNanos, 75.0F, 320.0F);
@@ -2368,12 +2318,12 @@ public final class ZymuMenuRenderer {
       }
    }
 
-   public static void prepareAndDrawOptionEntry(class_332 var0, class_350<?> var1, class_8021 var2, int var3, int var4) {
+   public static void prepareAndDrawOptionEntry(class_332 var0, class_350<?> var1, class_351<?> var2, int var3, int var4) {
       if (var0 != null && var1 != null && var2 != null) {
          int var5 = var1.method_46426() + 5;
          int var6 = Math.max(110, var1.method_25368() - 16);
          var2.method_46421(var5);
-         invokeEntryVoid(var2, "method_73381", var6);
+         var2.method_73381(var6);
          if (var2 instanceof class_462) {
             int var7 = Math.min(46, Math.max(34, var6 / 5));
             int var8 = Math.min(72, Math.max(48, var6 / 4));
@@ -2390,13 +2340,13 @@ public final class ZymuMenuRenderer {
       }
    }
 
-   public static void renderStyledOptionEntry(class_332 var0, class_8021 var1, int var2, int var3, float var4) {
+   public static void renderStyledOptionEntry(class_332 var0, class_351<?> var1, int var2, int var3, float var4) {
       if (var0 != null && var1 != null) {
-         int var5 = invokeEntryInt(var1, "method_73380");
-         int var6 = invokeEntryInt(var1, "method_73382");
-         int var7 = Math.max(40, invokeEntryInt(var1, "method_73387"));
-         int var8 = Math.max(14, invokeEntryInt(var1, "method_73384"));
-         if (OPT_HEADER_CLASS != null && OPT_HEADER_CLASS.isInstance(var1)) {
+         int var5 = var1.method_73380();
+         int var6 = var1.method_73382();
+         int var7 = Math.max(40, var1.method_73387());
+         int var8 = Math.max(14, var1.method_73384());
+         if (var1 instanceof class_12143) {
             class_7842 var18 = getFieldVal(F_HDR_TEXT, var1);
             if (var18 != null) {
                Integer var22 = getFieldVal(F_HDR_YOFF, var1);
@@ -2413,7 +2363,7 @@ public final class ZymuMenuRenderer {
                var17.method_25394(var0, var2, var3, var4);
             }
          } else {
-            if (OPT_WIDGET_ENTRY_CLASS != null && OPT_WIDGET_ENTRY_CLASS.isInstance(var1)) {
+            if (var1 instanceof class_354) {
                TEMP_ENTRY_WIDGETS.clear();
                List var9 = getFieldVal(F_WE_WIDGETS, var1);
                if (var9 != null) {
@@ -2749,7 +2699,7 @@ public final class ZymuMenuRenderer {
          return null;
       }
 
-      class_8021 var2 = var1.method_25334();
+      class_351 var2 = var1.method_25334();
       return var2 instanceof class_4272 ? (class_4272)var2 : null;
    }
 

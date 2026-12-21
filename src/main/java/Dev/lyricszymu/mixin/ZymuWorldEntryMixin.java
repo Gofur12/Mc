@@ -13,7 +13,7 @@ public abstract class ZymuWorldEntryMixin {
    @Inject(method = "method_25343", at = @At("HEAD"), cancellable = true, require = 0)
    private void lyricszymu$renderWorldEntry(class_332 var1, int var2, int var3, boolean var4, float var5, CallbackInfo var6) {
       if (ZymuMenuRenderer.isThreePaneActive()) {
-         ZymuMenuRenderer.renderWorldEntry(var1, (class_4272)(Object)this, var2, var3, var4);
+         ZymuMenuRenderer.renderWorldEntry(var1, (class_4272)this, var2, var3, var4);
          var6.cancel();
       }
    }

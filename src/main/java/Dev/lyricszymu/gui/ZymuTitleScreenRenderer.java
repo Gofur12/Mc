@@ -128,7 +128,7 @@ public final class ZymuTitleScreenRenderer {
    private static final ZymuTitleScreenRenderer.Layout L = new ZymuTitleScreenRenderer.Layout();
 
    private static Field findBtnOnPressField() {
-      for (Class<?> var0 = class_4185.class; var0 != null && var0 != Object.class; var0 = var0.getSuperclass()) {
+      for (Class<class_4185> var0 = class_4185.class; var0 != null && var0 != Object.class; var0 = var0.getSuperclass()) {
          try {
             Field var1 = var0.getDeclaredField("field_22767");
             var1.setAccessible(true);
@@ -295,7 +295,7 @@ public final class ZymuTitleScreenRenderer {
 
    private static void refreshVanillaEntries(class_442 var0) {
       if (var0 != null) {
-         List<? extends class_364> var1 = var0.method_25396();
+         List var1 = var0.method_25396();
          int var2 = var1 == null ? 0 : var1.size();
          if (var2 != lastChildCount || vanillaEntries.isEmpty()) {
             lastChildCount = var2;
@@ -3287,7 +3287,7 @@ public final class ZymuTitleScreenRenderer {
          return null;
       }
 
-      List<? extends class_364> var1 = var0.method_25396();
+      List var1 = var0.method_25396();
       if (var1 == null) {
          return null;
       }

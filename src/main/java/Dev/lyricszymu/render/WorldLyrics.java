@@ -501,7 +501,7 @@ public final class WorldLyrics {
                try {
                   var19 = RenderSystem.getShaderFog();
                   class_758 var20 = ((GameRendererAccessor)var5.field_1773).lyricszymu$fogRenderer();
-                  RenderSystem.setShaderFog(var20.method_71109(class_4596.field_60101));
+                  RenderSystem.setShaderFog(class_758.method_71109(class_4596.field_60101));
                } catch (Throwable var52) {
                   var19 = null;
                }
@@ -1084,7 +1084,7 @@ public final class WorldLyrics {
       class_310 var2 = class_310.method_1551();
       if (var2.field_1687 != null && var2.field_1724 != null) {
          class_243 var3 = new class_243(Proj.cx, Proj.cy, Proj.cz);
-         ArrayList<class_1297> var4 = new ArrayList<>();
+         ArrayList var4 = new ArrayList();
 
          for (class_1657 var6 : var2.field_1687.method_18456()) {
             if (var6 != var2.field_1724) {

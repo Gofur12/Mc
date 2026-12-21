@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PressableWidgetMixin {
    @Inject(method = "method_75794", at = @At("HEAD"), cancellable = true, require = 0)
    private void lyricszymu$drawZymuButton(class_332 var1, CallbackInfo var2) {
-      class_339 var3 = (class_339)(Object)this;
+      class_339 var3 = (class_339)this;
       if (ZymuVanillaThemeRenderer.shouldStyleWidget(var3)) {
          ZymuVanillaThemeRenderer.drawButton(var1, var3);
          var2.cancel();

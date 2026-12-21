@@ -17,12 +17,18 @@ import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
+import java.net.http.HttpClient.Redirect;
+import java.net.http.HttpClient.Version;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.FileTime;
+import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -90,6 +96,17 @@ public final class NativeMusicHub {
       var1.setDaemon(true);
       return var1;
    });
+   private static final ExecutorService HTTP_CALLBACK_POOL = Executors.newCachedThreadPool(var0 -> {
+      Thread var1 = new Thread(var0, "LyricsZymu-HubHttp");
+      var1.setDaemon(true);
+      return var1;
+   });
+   private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
+      .version(Version.HTTP_2)
+      .followRedirects(Redirect.NORMAL)
+      .connectTimeout(Duration.ofMillis(4000L))
+      .executor(HTTP_CALLBACK_POOL)
+      .build();
    private static final long SEARCH_CACHE_TTL_MS = 300000L;
    private static final Map<String, NativeMusicHub.CachedSearch> SEARCH_CACHE = Collections.synchronizedMap(
       new LinkedHashMap<String, NativeMusicHub.CachedSearch>(32, 0.75F, true) {
@@ -648,7 +665,7 @@ public final class NativeMusicHub {
    private static void recordExceptionFailure(Throwable var0) {
       if (var0 != null) {
          String var1 = var0.getMessage() != null ? var0.getMessage().toLowerCase(Locale.ROOT) : "";
-         if (var0 instanceof SocketTimeoutException || var1.contains("timed out") || var1.contains("timeout")) {
+         if (var0 instanceof SocketTimeoutException || var0 instanceof HttpTimeoutException || var1.contains("timed out") || var1.contains("timeout")) {
             sawTimeout = true;
          } else if (lastHttpError.isEmpty()) {
             lastHttpError = var0.getClass().getSimpleName();
@@ -1918,7 +1935,7 @@ public final class NativeMusicHub {
       if (var0 != null && !var0.isBlank()) {
          try {
             JsonElement var3 = JsonParser.parseString(var0);
-            ArrayList<JsonObject> var4 = new ArrayList<>();
+            ArrayList var4 = new ArrayList();
             collectRenderers(var3, var4);
             var2 = extractContinuationToken(var3);
             LinkedHashSet var5 = new LinkedHashSet();
@@ -1997,7 +2014,7 @@ public final class NativeMusicHub {
       if (var0 != null && !var0.isBlank()) {
          try {
             JsonElement var9 = JsonParser.parseString(var0);
-            ArrayList<JsonObject> var10 = new ArrayList<>();
+            ArrayList var10 = new ArrayList();
             collectVideoRenderers(var9, var10);
             var6 = extractContinuationToken(var9);
             LinkedHashSet var11 = new LinkedHashSet();
@@ -3681,7 +3698,7 @@ public final class NativeMusicHub {
             long var20 = longVal(var43, "duration");
             String var46 = str(var43, "track_authorization");
             JsonArray var23 = var43.getAsJsonObject("media").getAsJsonArray("transcodings");
-            ArrayList<JsonObject> var47 = new ArrayList<>();
+            ArrayList var47 = new ArrayList();
 
             for (JsonElement var50 : var23) {
                if (var50.isJsonObject()) {
@@ -4994,6 +5011,38 @@ public final class NativeMusicHub {
       }
 
       return var3.toString(StandardCharsets.UTF_8);
+   }
+
+   private static String readResponseUtf8(HttpResponse<InputStream> var0, int var1) throws Exception {
+      if (var0 != null && var0.statusCode() < 400) {
+         String var12 = var0.headers().firstValue("content-encoding").orElse("").toLowerCase(Locale.ROOT);
+
+         try (InputStream var3 = (InputStream)var0.body()) {
+            if (var3 == null) {
+               return "";
+            }
+
+            if (var12.contains("gzip")) {
+               try (GZIPInputStream var13 = new GZIPInputStream(var3)) {
+                  return readCappedUtf8(var13, var1);
+               }
+            } else {
+               return readCappedUtf8(var3, var1);
+            }
+         }
+      } else {
+         if (var0 != null && var0.body() != null) {
+            try {
+               InputStream var2 = (InputStream)var0.body();
+               if (var2 != null) {
+                  var2.close();
+               }
+            } catch (Throwable var10) {
+            }
+         }
+
+         return "";
+      }
    }
 
    private static NativeMusicHub.CachedSearch getCachedSearch(String var0) {
