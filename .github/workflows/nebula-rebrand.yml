@@ -6,6 +6,11 @@ on:
     paths:
       - ".github/scripts/nebula_rebrand.py"
       - ".github/workflows/nebula-rebrand.yml"
+      - "src/main/java/**"
+      - "src/main/resources/**"
+      - "build.gradle"
+      - "settings.gradle"
+      - "gradle.properties"
   workflow_dispatch:
 
 permissions:
