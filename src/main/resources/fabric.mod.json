@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "lyricszymu",
+  "id": "nebula",
   "version": "1.6",
   "name": "Nebula",
   "description": "Nebula music hub, synchronized lyrics, and dynamic HUD integration.",
@@ -11,15 +11,15 @@
     "homepage": "https://github.com/Gofur12/nebula"
   },
   "license": "ARR",
-  "icon": "assets/lyricszymu/icon.png",
+  "icon": "assets/nebula/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "Dev.lyricszymu.LyricsZymuClient"
+      "dev.nebula.NebulaClient"
     ]
   },
   "mixins": [
-    "lyricszymu.mixins.json"
+    "nebula.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.17.0",
@@ -27,5 +27,5 @@
     "java": ">=21",
     "fabric-api": "*"
   },
-  "accessWidener": "lyricszymu.accesswidener"
+  "accessWidener": "nebula.accesswidener"
 }
