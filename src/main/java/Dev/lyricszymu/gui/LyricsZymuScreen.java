@@ -896,7 +896,6 @@ public class LyricsZymuScreen extends class_437 {
 
    public enum Tab {
       NOW("now", "music"),
-      PRESETS("presets", "themes"),
       LYRICS("lyrics", "lyrics"),
       STYLE("style", "style"),
       DISPLAY("display", "display"),
