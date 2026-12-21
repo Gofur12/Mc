@@ -1960,36 +1960,24 @@ final class Pages {
       var1.rebuildSoon();
    }
 
-   private static int styleToChoice(LZConfig.LyricsStyle var0) {
-      if (var0 == LZConfig.LyricsStyle.SKY) {
-         return 0;
-      } else if (var0 == LZConfig.LyricsStyle.WORLD_3D) {
-         return 2;
-      } else if (var0 == LZConfig.LyricsStyle.KINETIC) {
-         return 3;
-      } else if (var0 == LZConfig.LyricsStyle.COLLAGE_POP) {
-         return 4;
-      } else if (var0 == LZConfig.LyricsStyle.STICKER_PULSE) {
-         return 5;
-      } else {
-         return var0 == LZConfig.LyricsStyle.SPARKLE_DRIFT ? 6 : 1;
-      }
+   private static int styleToChoice(LZConfig.LyricsStyle style) {
+      if (style == LZConfig.LyricsStyle.WORLD_3D) return 1;
+      if (style == LZConfig.LyricsStyle.KINETIC) return 2;
+      if (style == LZConfig.LyricsStyle.COLLAGE_POP) return 3;
+      if (style == LZConfig.LyricsStyle.STICKER_PULSE) return 4;
+      if (style == LZConfig.LyricsStyle.SPARKLE_DRIFT) return 5;
+      return 0;
    }
 
-   private static LZConfig.LyricsStyle choiceToStyle(int var0) {
-      if (var0 == 0) {
-         return LZConfig.LyricsStyle.SKY;
-      } else if (var0 == 2) {
-         return LZConfig.LyricsStyle.WORLD_3D;
-      } else if (var0 == 3) {
-         return LZConfig.LyricsStyle.KINETIC;
-      } else if (var0 == 4) {
-         return LZConfig.LyricsStyle.COLLAGE_POP;
-      } else if (var0 == 5) {
-         return LZConfig.LyricsStyle.STICKER_PULSE;
-      } else {
-         return var0 == 6 ? LZConfig.LyricsStyle.SPARKLE_DRIFT : LZConfig.LyricsStyle.FLOATING;
-      }
+   private static LZConfig.LyricsStyle choiceToStyle(int choice) {
+      return switch (choice) {
+         case 1 -> LZConfig.LyricsStyle.WORLD_3D;
+         case 2 -> LZConfig.LyricsStyle.KINETIC;
+         case 3 -> LZConfig.LyricsStyle.COLLAGE_POP;
+         case 4 -> LZConfig.LyricsStyle.STICKER_PULSE;
+         case 5 -> LZConfig.LyricsStyle.SPARKLE_DRIFT;
+         default -> LZConfig.LyricsStyle.FLOATING;
+      };
    }
 
    private static String formatInt255(double var0) {
