@@ -1,4 +1,4 @@
-name: Build jar
+name: Build Nebula
 
 permissions:
   contents: write
@@ -6,7 +6,7 @@ permissions:
 on:
   workflow_dispatch:
   push:
-    branches: [main, master, nebula-rebrand-migration]
+    branches: [main, master, nebula-rebrand-migration, nebula-full-rebrand]
     paths-ignore:
       - "**.md"
       - "upload/**"
@@ -36,7 +36,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Nebula-Lyrics-Hub
+          name: Nebula
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
@@ -47,13 +47,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          JAR=$(find build/libs -maxdepth 1 -name 'Nebula-Lyrics-Hub-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -n1)
+          JAR=$(find build/libs -maxdepth 1 -name 'Nebula-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -n1)
           test -n "$JAR"
-          cp "$JAR" build/libs/Nebula-Lyrics-Hub.jar
+          cp "$JAR" build/libs/Nebula.jar
           gh release delete nebula-lyrics-hub --yes --cleanup-tag || true
           gh release create nebula-lyrics-hub build/libs/Nebula-Lyrics-Hub.jar \
-            --title "Nebula Lyrics Hub" \
-            --notes "Rolling build of the Nebula Lyrics Hub module for Minecraft 1.21.11."
+            --title "Nebula Client" \
+            --notes "Rolling build of Nebula Client for Minecraft 1.21.11."
 
       - name: Upload log kalau gagal
         if: failure()
