@@ -12,21 +12,7 @@
     "LevelRendererMixin",
     "PackRepositoryMixin",
     "PostChainAccessor",
-    "PostPassAccessor",
-    "PressableWidgetMixin",
-    "SliderWidgetMixin",
-    "TitleScreenMixin",
-    "GameMenuScreenMixin",
-    "ZymuScreenMixin",
-    "ZymuEntryListMixin",
-    "ZymuScrollableMixin",
-    "ZymuSubListLayoutMixin",
-    "ZymuWorldEntryMixin",
-    "ZymuServerEntryMixin",
-    "ZymuLanServerEntryMixin",
-    "ZymuServerListMixin",
-    "ZymuTextFieldMixin",
-    "ZymuOptionEntryMixin"
+    "PostPassAccessor"
   ],
   "injectors": {
     "defaultRequire": 0
