@@ -18,7 +18,7 @@ public abstract class GameMenuScreenMixin {
    @Inject(method = "method_25420", at = @At("TAIL"), require = 0)
    private void lyricszymu$renderPauseBackdrop(class_332 var1, int var2, int var3, float var4, CallbackInfo var5) {
       if (this.field_19319) {
-         class_437 var6 = (class_437)this;
+         class_437 var6 = (class_437)(Object)this;
          ZymuVanillaThemeRenderer.renderGameMenuBackdrop(var1, var6.field_22789, var6.field_22790);
       }
    }
