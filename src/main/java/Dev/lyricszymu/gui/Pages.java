@@ -70,7 +70,6 @@ final class Pages {
    private static String zymuKeyNotice = "";
    private static boolean zymuKeyNoticeErr;
    private static final String[] STYLE_KEYS = new String[]{
-      "lyricszymu.style.sky",
       "lyricszymu.style.floating",
       "lyricszymu.style.world_3d",
       "lyricszymu.style.kinetic",
