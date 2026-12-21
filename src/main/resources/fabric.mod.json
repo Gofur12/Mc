@@ -16,9 +16,6 @@
   "entrypoints": {
     "client": [
       "Dev.lyricszymu.LyricsZymuClient"
-    ],
-    "modmenu": [
-      "Dev.lyricszymu.compat.ModMenuEntry"
     ]
   },
   "mixins": [
@@ -29,16 +26,6 @@
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": "*"
-  },
-  "suggests": {
-    "modmenu": "*"
-  },
-  "custom": {
-    "modmenu": {
-      "links": {
-        "modmenu.discord": "https://github.com/Gofur12/nebula"
-      }
-    }
   },
   "accessWidener": "lyricszymu.accesswidener"
 }
