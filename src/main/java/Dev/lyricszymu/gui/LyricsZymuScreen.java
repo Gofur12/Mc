@@ -132,11 +132,11 @@ public class LyricsZymuScreen extends class_437 {
       this.py = (var2 - this.ph) * 0.5F;
       this.hh = Math.min(this.ph, NowPlaying.height(this.hw));
       this.hy = this.py + (this.ph - this.hh) * 0.5F;
-      this.railW = 86.0F;
-      this.contentX = this.px + this.railW + 14.0F;
-      this.contentY = this.py + 50.0F;
-      this.contentW = this.pw - this.railW - 28.0F;
-      this.contentHgt = this.ph - 50.0F - 14.0F;
+      this.railW = this.pw - 20.0F;
+      this.contentX = this.px + 14.0F;
+      this.contentY = this.py + 48.0F;
+      this.contentW = this.pw - 28.0F;
+      this.contentHgt = this.ph - 48.0F - 48.0F;
    }
 
    private void build() {
@@ -428,101 +428,36 @@ public class LyricsZymuScreen extends class_437 {
          }
       }
 
-      if (!var10) {
-         int var52 = var15
-            ? Col.alpha(ThemeRenderer.getSurfaceBg(), var6 * 0.42F)
-            : (var14 ? Col.alpha(var11.cardBg, var6 * 0.35F) : Col.alpha(369098752, var6));
-         Gfx.round(var1, this.px + 2.0F, this.py + 2.0F, this.railW - 1.0F, this.ph - 4.0F, Math.max(2.0F, var18 - 2.0F), var52);
-      }
-
-      int var53 = ThemeRenderer.getDividerColor();
-      Gfx.rect(var1, this.px + this.railW + 2.0F, this.py + 8.0F, 0.6F, this.ph - 16.0F, Col.alpha(var53, var6 * 0.9F));
-      if (var14) {
-         Gfx.round(var1, this.px + 9.0F, this.py + 10.5F, 4.0F, 4.0F, 1.0F, Col.alpha(var12, var6));
-         Gfx.text(var1, ">NEBULA HUB", Ui.FB, this.px + 16.0F, this.py + 9.2F, 7.2F, Col.alpha(var12, var6));
+      float navX = this.px + 10.0F;
+      float navY = this.py + this.ph - 39.0F;
+      float navW = this.pw - 20.0F;
+      float navH = 29.0F;
+      Gfx.round(var1, navX, navY, navW, navH, 8.0F, Col.alpha(ThemeRenderer.getSurfaceBg(), var6 * 0.72F));
+      Gfx.roundOutline(var1, navX, navY, navW, navH, 8.0F, 0.65F, Col.alpha(ThemeRenderer.getDividerColor(), var6 * 0.82F));
+      LyricsZymuScreen.Tab[] navTabs = TABS;
+      float tabW = navW / navTabs.length;
+      float activeX = navX + this.tab.ordinal() * tabW;
+      if (this.railY < 0.0F) this.railY = activeX;
+      this.railY = Anim.approach(this.railY, activeX, 15.0F);
+      float activePad = 3.0F;
+      float activeW = tabW - 6.0F;
+      float activeH = navH - 6.0F;
+      if (var15 || var17 || var14) {
+         ThemeRenderer.drawPill(var1, this.railY + activePad, navY + activePad, activeW, activeH, 6.0F, true, false, var6);
       } else {
-         Gfx.circle(var1, this.px + 12.5F, this.py + 12.8F, 3.0F, Col.alpha(var12, var6));
-         Gfx.circle(var1, this.px + 12.5F, this.py + 12.8F, 5.2F, Col.alpha(var12, var6 * 0.22F));
-         Gfx.text(var1, "NEBULA HUB", Ui.FB, this.px + 19.5F, this.py + 9.3F, 7.5F, Col.alpha(ThemeRenderer.getTextPrimary(), var6));
+         Gfx.glow(var1, this.railY + activePad, navY + activePad, activeW, activeH, 6.0F, 3.0F, Col.alpha(var12, var6 * 0.26F));
+         Gfx.roundGradient(var1, this.railY + activePad, navY + activePad, activeW, activeH, 6.0F, Col.alpha(var13, var6), Col.alpha(var12, var6));
       }
-
-      Gfx.rect(var1, this.px + 8.0F, this.py + 23.0F, this.railW - 14.0F, 0.6F, Col.alpha(var53, var6 * 0.7F));
-      LyricsZymuScreen.Tab[] var20 = TABS;
-      float var21 = this.py + 27.0F;
-      float var22 = this.py + this.ph - 17.0F;
-      float var23 = Math.min(24.0F, (var22 - var21) / var20.length);
-      float var24 = var21 + Math.max(0.0F, (var22 - var21 - var23 * var20.length) * 0.5F);
-      float var25 = var24 + this.tab.ordinal() * var23;
-      if (this.railY < 0.0F) {
-         this.railY = var25;
+      for (int navIndex = 0; navIndex < navTabs.length; navIndex++) {
+         LyricsZymuScreen.Tab navTab = navTabs[navIndex];
+         float itemX = navX + navIndex * tabW;
+         boolean hovered = Ui.inside(var2, var4, itemX + 1.0F, navY + 1.0F, tabW - 2.0F, navH - 2.0F);
+         this.railHover[navIndex] = Anim.approach(this.railHover[navIndex], hovered ? 1.0F : 0.0F, 14.0F);
+         int itemColor = Col.lerp(ThemeRenderer.getTextMuted(), ThemeRenderer.getTextPrimary(), Math.max(this.railHover[navIndex], navTab == this.tab ? 1.0F : 0.0F));
+         float itemCenter = itemX + tabW * 0.5F;
+         Icons.draw(var1, navTab.icon, itemCenter, navY + 10.0F, 8.0F, Col.alpha(itemColor, var6));
+         Gfx.textCentered(var1, Gfx.ellipsize(navTab.title(), Ui.FB, 5.2F, tabW - 5.0F), Ui.FB, itemCenter, navY + 19.0F, 5.2F, Col.alpha(itemColor, var6));
       }
-
-      this.railY = Anim.approach(this.railY, var25, 15.0F);
-      float var26 = this.px + 6.0F;
-      float var27 = this.railW - 10.0F;
-      float var28 = 1.4F;
-      float var29 = var23 - var28 * 2.0F;
-      float var30 = var14 ? 2.5F : (var17 ? 6.0F : 6.5F);
-      if (var15 || var17) {
-         ThemeRenderer.drawPill(var1, var26, this.railY + var28, var27, var29, var30, true, false, var6);
-      } else if (var14) {
-         ThemeRenderer.drawPill(var1, var26, this.railY + var28, var27, var29, var30, true, false, var6);
-      } else {
-         Gfx.glow(var1, var26, this.railY + var28, var27, var29, var30, 3.5F, Col.alpha(var12, var6 * 0.3F));
-         Gfx.roundGradient(var1, var26, this.railY + var28, var27, var29, var30, Col.alpha(var13, var6), Col.alpha(var12, var6));
-      }
-
-      float var31 = Math.max(6.0F, var29 * 0.56F);
-      Gfx.round(
-         var1,
-         var26 + 2.0F,
-         this.railY + var28 + (var29 - var31) * 0.5F,
-         2.0F,
-         var31,
-         1.0F,
-         Col.alpha(!var15 && !var17 ? var13 : ThemeRenderer.getOnAccentText(), var6 * 0.92F)
-      );
-      boolean var32 = var27 >= 54.0F && var23 >= 17.0F;
-
-      for (int var33 = 0; var33 < var20.length; var33++) {
-         LyricsZymuScreen.Tab var34 = var20[var33];
-         float var35 = var24 + var33 * var23;
-         boolean var36 = Ui.inside(var2, var4, var26, var35 + var28, var27, var29);
-         if (var36 && this.railHover[var33] < 0.05F && var34 != this.tab) {
-            UiSounds.play(UiSounds.HOVER, 1.3F);
-         }
-
-         this.railHover[var33] = Anim.approach(this.railHover[var33], var36 ? 1.0F : 0.0F, 14.0F);
-         float var37 = 1.0F - Math.min(1.0F, Math.abs(this.railY - var35) / Math.max(1.0F, var23));
-         if (this.railHover[var33] > 0.01F && var34 != this.tab) {
-            int var38 = var15 ? ThemeRenderer.getSurfaceHoverBg() : (var17 ? 577238488 : (var14 ? 639827848 : 450146103));
-            Gfx.round(var1, var26, var35 + var28, var27, var29, var30, Col.alpha(var38, var6 * this.railHover[var33]));
-         }
-
-         int var62 = ThemeRenderer.getOnAccentText();
-         int var39 = Col.lerp(Col.lerp(ThemeRenderer.getTextMuted(), ThemeRenderer.getTextPrimary(), this.railHover[var33]), var62, var37);
-         float var40 = var35 + var23 * 0.5F;
-         if (var32) {
-            Icons.draw(var1, var34.icon, var26 + 11.5F, var40, 8.6F, Col.alpha(var39, var6));
-            float var41 = Math.max(20.0F, var27 - 22.0F);
-            Gfx.text(var1, Gfx.ellipsize(var34.title(), Ui.FB, 6.2F, var41), Ui.FB, var26 + 19.5F, var40 - 3.0F, 6.2F, Col.alpha(var39, var6));
-         } else {
-            Icons.draw(var1, var34.icon, var26 + var27 * 0.5F, var40, 9.5F, Col.alpha(var39, var6));
-         }
-      }
-
-      if (var16) {
-         float var54 = this.py + this.ph - 24.0F;
-         float var56 = this.railW - 10.0F;
-         float var58 = this.px + 5.0F;
-         Gfx.round(var1, var58, var54, var56, 10.0F, 5.0F, Col.alpha(1124035354, var6));
-         Gfx.roundOutline(var1, var58, var54, var56, 10.0F, 5.0F, 0.55F, Col.alpha(-855676134, var6));
-         Gfx.textCentered(var1, "Nebula × Ozy", Ui.FB, this.px + this.railW * 0.5F, var54 + 2.4F, 4.8F, Col.alpha(-460036, var6));
-      }
-
-      Gfx.textCentered(
-         var1, "Nebula Hub", Ui.F, this.px + this.railW * 0.5F, this.py + this.ph - 12.0F, 5.4F, Col.alpha(ThemeRenderer.getTextMuted(), var6 * 0.78F)
-      );
       float var55 = 8.0F;
       float var57 = this.px + this.pw - 17.5F;
       float var59 = this.py + 18.0F;
@@ -746,21 +681,17 @@ public class LyricsZymuScreen extends class_437 {
          return true;
       } else {
          LyricsZymuScreen.Tab[] var7 = TABS;
-         float var8 = this.py + 27.0F;
-         float var9 = this.py + this.ph - 17.0F;
-         float var10 = Math.min(24.0F, (var9 - var8) / var7.length);
-         float var11 = var8 + Math.max(0.0F, (var9 - var8 - var10 * var7.length) * 0.5F);
-         float var12 = this.px + 6.0F;
-         float var13 = this.railW - 10.0F;
+          float navX = this.px + 10.0F;
+          float navY = this.py + this.ph - 39.0F;
+          float tabW = (this.pw - 20.0F) / var7.length;
+          for (int navIndex = 0; navIndex < var7.length; navIndex++) {
+             if (Ui.inside(var3, var5, navX + navIndex * tabW, navY, tabW, 29.0F)) {
+                this.switchTab(var7[navIndex]);
+                return true;
+             }
+          }
 
-         for (int var14 = 0; var14 < var7.length; var14++) {
-            if (Ui.inside(var3, var5, var12, var11 + var14 * var10, var13, var10)) {
-               this.switchTab(var7[var14]);
-               return true;
-            }
-         }
-
-         if (this.barMax > 0.0F && Ui.inside(var3, var5, this.barX - 6.0F, this.barY, 12.0F, this.barH)) {
+          if (this.barMax > 0.0F && Ui.inside(var3, var5, this.barX - 6.0F, this.barY, 12.0F, this.barH)) {
             this.barGrab = (float)(var5 - this.barY);
             this.barDrag = true;
             return true;
