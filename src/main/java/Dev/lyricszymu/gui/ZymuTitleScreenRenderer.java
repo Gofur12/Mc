@@ -1,6 +1,6 @@
 package Dev.lyricszymu.gui;
 
-import Dev.lyricszymu.Nebula;
+import Dev.lyricszymu.LyricsZymu;
 import Dev.lyricszymu.config.ConfigManager;
 import Dev.lyricszymu.config.LZConfig;
 import Dev.lyricszymu.gui.theme.FoxCollabArt;
@@ -103,7 +103,7 @@ public final class ZymuTitleScreenRenderer {
    private static final long[] splitLineStartMs = new long[12];
    private static int splitLineHitCount = 0;
    private static final int DOT_TILE_PX = 144;
-   private static final class_2960 DOT_GRID_TEX_ID = Nebula.id("dynamic/title_dot_grid");
+   private static final class_2960 DOT_GRID_TEX_ID = LyricsZymu.id("dynamic/title_dot_grid");
    private static boolean dotGridTexReady;
    private static boolean dotGridTexFailed;
    private static String cachedBgLabel = "";
@@ -3135,7 +3135,7 @@ public final class ZymuTitleScreenRenderer {
       if (var1 == 0) {
          UiSounds.play(UiSounds.CLICK, 1.1F);
          if (var2 != null) {
-            var2.method_1507(new NebulaScreen(var0));
+            var2.method_1507(new LyricsZymuScreen(var0));
          }
       } else if (var1 == 1) {
          UiSounds.play(UiSounds.CLICK, 1.1F);
