@@ -34,8 +34,14 @@ public final class NebulaThemeBridge {
             bgTop = color(type.getMethod("bgTop").invoke(theme));
             bgBottom = color(type.getMethod("bgBottom").invoke(theme));
             Class<?> themeType = Class.forName("dev.nebula.client.theme.Theme");
-            text = color(themeType.getField("TEXT").get(null));
-            textDim = color(themeType.getField("TEXT_DIM").get(null));
+            String themeId = String.valueOf(type.getMethod("id").invoke(theme));
+            if ("light".equalsIgnoreCase(themeId)) {
+               text = 0xFF211A32;
+               textDim = 0xFF6C647C;
+            } else {
+               text = color(themeType.getField("TEXT").get(null));
+               textDim = color(themeType.getField("TEXT_DIM").get(null));
+            }
          } catch (Throwable ignored) {
             accent = accent2 = bgTop = bgBottom = text = textDim = 0;
          }
