@@ -51,7 +51,7 @@ jobs:
           test -n "$JAR"
           cp "$JAR" build/libs/Nebula.jar
           gh release delete nebula-lyrics-hub --yes --cleanup-tag || true
-          gh release create nebula-lyrics-hub build/libs/Nebula-Lyrics-Hub.jar \
+          gh release create nebula-lyrics-hub build/libs/Nebula.jar \
             --title "Nebula Client" \
             --notes "Rolling build of Nebula Client for Minecraft 1.21.11."
 
