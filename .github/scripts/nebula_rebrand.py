@@ -2,10 +2,25 @@
 """One-shot, auditable source/resource identity migration for the Nebula module."""
 from pathlib import Path
 import shutil
+import subprocess
 
 ROOT = Path(".")
 JAVA_ROOT = ROOT / "src/main/java"
 RES_ROOT = ROOT / "src/main/resources"
+
+# Restore the ambient-music helper portion of the former title-screen renderer.
+# The old TitleScreenMixin is deleted, so it cannot render or replace the vanilla title screen.
+helper_path = JAVA_ROOT / "Dev/lyricszymu/gui/ZymuTitleScreenRenderer.java"
+helper_target = JAVA_ROOT / "Dev/lyricszymu/gui/NebulaTitleScreenRenderer.java"
+if not helper_target.exists():
+    try:
+        helper_source = subprocess.check_output([
+            "git", "show", "main:src/main/java/Dev/lyricszymu/gui/ZymuTitleScreenRenderer.java"
+        ], text=True)
+        helper_target.parent.mkdir(parents=True, exist_ok=True)
+        helper_target.write_text(helper_source, encoding="utf-8")
+    except subprocess.CalledProcessError as exc:
+        raise SystemExit("Could not restore ambient music helper from main: " + str(exc))
 
 # The old wrapper is superseded: the migrated screen becomes the real NebulaHubScreen.
 old_wrapper = JAVA_ROOT / "Dev/nebula/gui/NebulaHubScreen.java"
@@ -15,7 +30,6 @@ if old_wrapper.exists():
 # Remove obsolete vanilla title/menu injection code. These classes were not registered
 # in the active mixin config; deleting them prevents accidental reactivation.
 obsolete = [
-    JAVA_ROOT / "Dev/lyricszymu/gui/ZymuTitleScreenRenderer.java",
     JAVA_ROOT / "Dev/lyricszymu/mixin/TitleScreenMixin.java",
     JAVA_ROOT / "Dev/lyricszymu/mixin/GameMenuScreenMixin.java",
     JAVA_ROOT / "Dev/lyricszymu/mixin/PressableWidgetMixin.java",
@@ -54,6 +68,10 @@ replacements = [
     ("CornerLzBadge", "NebulaBadge"),
     ("Zymu", "Nebula"),
     ("zymu", "nebula"),
+    ("LyricsNebula", "Nebula"),
+    ("lyricsnebula", "nebula"),
+    ("Nebula-Lyrics-Hub", "Nebula"),
+    ("Nebula Lyrics Hub", "Nebula Client"),
     ("LYRICSZYMU", "NEBULA"),
 ]
 text_suffixes = {
@@ -118,8 +136,10 @@ for path in sorted(ROOT.rglob("*"), key=lambda p: len(p.parts), reverse=True):
     renamed = renamed.replace("LZConfig", "NebulaConfig")
     renamed = renamed.replace("CornerLzBadge", "NebulaBadge")
     renamed = renamed.replace("LyricsZymu", "Nebula")
+    renamed = renamed.replace("LyricsNebula", "Nebula")
     renamed = renamed.replace("Zymu", "Nebula")
     renamed = renamed.replace("lyricszymu", "nebula")
+    renamed = renamed.replace("lyricsnebula", "nebula")
     renamed = renamed.replace("zymu", "nebula")
     if renamed != name:
         target = path.with_name(renamed)
@@ -195,7 +215,7 @@ for path in ROOT.rglob("*"):
         content = path.read_text(encoding="utf-8")
     except (UnicodeDecodeError, OSError):
         continue
-    if any(token in content for token in ("lyricszymu", "LyricsZymu", "Zymu", "Dev.lyricszymu", "Dev/lyricszymu")):
+    if any(token in content for token in ("lyricszymu", "LyricsZymu", "Zymu", "Dev.lyricszymu", "Dev/lyricszymu", "lyricsnebula", "LyricsNebula")):
         leftovers.append(str(path))
 if leftovers:
     raise SystemExit("Legacy identity remains in text files:\n" + "\n".join(leftovers[:100]))
