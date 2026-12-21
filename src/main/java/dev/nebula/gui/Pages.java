@@ -39,11 +39,9 @@ import net.minecraft.class_4063;
 import net.minecraft.class_4066;
 
 final class Pages {
-   private static int skyPage;
    private static final int[] DARK;
    private static final int[] BRIGHT;
    private static final int[] PLAIN_PALETTE;
-   private static final int[] SKY_PALETTE;
    private static final int[] AURORA_PALETTE;
    private static int cosSlot;
    private static String pasteStatus;
@@ -166,8 +164,7 @@ final class Pages {
             StickerPulseLyrics.clear();
             SparkleDriftLyrics.clear();
          }))
-         .add(styleSelector(var2, false))
-         .add(new Ui.Toggle("nebula.opt.sky_follow", "nebula.opt.sky_follow.desc", () -> c().skyFollow, var0x -> c().skyFollow = var0x));
+         .add(styleSelector(var2, false));
       if (c().lyricsStyle == NebulaConfig.LyricsStyle.WORLD_3D) {
          addWorld3dOptions(var3, var2);
       } else if (c().lyricsStyle == NebulaConfig.LyricsStyle.KINETIC) {
@@ -257,21 +254,6 @@ final class Pages {
                   var0x -> (var0x > 0.0 ? "+" : "") + String.format(Locale.ROOT, "%.2f", var0x).replaceAll("0+$", "").replaceAll("\\.$", "")
                )
             );
-      }
-
-      if (c().lyricsStyle == NebulaConfig.LyricsStyle.SKY) {
-         var2.add(
-               new Ui.Slider(
-                  "nebula.opt.distance",
-                  30.0,
-                  300.0,
-                  10.0,
-                  () -> c().skyDistance,
-                  var0x -> c().skyDistance = (float)var0x,
-                  var0x -> Math.round(var0x) + "m"
-               )
-            )
-            .add(new Ui.Toggle("nebula.opt.sky_words", "nebula.opt.sky_words.desc", () -> c().skyWords, var0x -> c().skyWords = var0x));
       }
 
       if (c().lyricsStyle == NebulaConfig.LyricsStyle.WORLD_3D) {
@@ -2157,9 +2139,6 @@ final class Pages {
       DARK = argb(new int[]{131848, 460058, 656920, 1378328, 201240, 1053982, 1839672, 2758216, 4068404, 668480, 1784412, 4852242});
       BRIGHT = argb(new int[]{10719743, 13127912, 15757496, 15756906, 16296026, 16310384, 5957792, 3856584, 8046840, 5929200, 15263984, 16777215});
       PLAIN_PALETTE = new int[]{-2084816, -1013212, -863174, -12793766, -12793640, -12948240, -7451928, -1021264, -855310, -16119286};
-      SKY_PALETTE = new int[]{
-         -16777216, -16053473, -15592914, -14020560, -16045520, -15459284, -14017974, -11916694, -10870704, -15050134, -14005622, -9826280
-      };
       AURORA_PALETTE = new int[]{-5726977, -3649304, -1019720, -1021334, -481190, -466832, -10819424, -12920632, -8730376, -10848016, -1513232, -1};
       TARGETS = new int[]{0, 60, 90, 120, 144, 240};
    }
