@@ -830,7 +830,6 @@ public class NebulaHubScreen extends class_437 {
       NOW("now", "music"),
       LYRICS("lyrics", "lyrics"),
       STYLE("style", "style"),
-      DISPLAY("display", "display"),
       EXTRA("extra", "move"),
       SAVED("saved", "saved");
 
