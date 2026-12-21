@@ -509,6 +509,7 @@ public class LyricsZymuScreen extends class_437 {
       float var65 = (1.0F - Anim.easeOutCubic(this.tabT)) * 8.0F;
       float var66 = this.contentX + 2.0F + var65;
       float var42 = Math.max(48.0F, this.contentX + this.contentW - var66 - 12.0F);
+      int var53 = ThemeRenderer.getDividerColor();
       Gfx.text(
          var1, Gfx.ellipsize(this.tab.title(), Ui.FB, 13.0F, var42), Ui.FB, var66, this.py + 9.5F, 13.0F, Col.alpha(ThemeRenderer.getTextPrimary(), var64)
       );
