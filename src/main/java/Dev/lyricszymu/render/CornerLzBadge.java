@@ -146,7 +146,7 @@ public final class CornerLzBadge {
          float var16 = 6.2F * var8;
          float var17 = var1 + var16;
          float var18 = var2 + (var4 - var11) * 0.5F - (var10 ? 0.0F : 0.25F * var8);
-         Gfx.text(var0, "LZ", Ui.FB, var17, var18, var11, Col.alpha(var15, var5));
+         Gfx.text(var0, "NB", Ui.FB, var17, var18, var11, Col.alpha(var15, var5));
          MediaManager var19 = MediaManager.get();
          Track var20 = var19.track();
          boolean var21 = var19.isPlaybackReady() || var20 != null && var20.playing;
@@ -349,7 +349,7 @@ public final class CornerLzBadge {
       if (Math.abs(var0 - cachedFontSize) > 1.0E-4F || var1 != lastMcFont) {
          cachedFontSize = var0;
          lastMcFont = var1;
-         cachedTextW = Gfx.textWidth("LZ", Ui.FB, var0);
+         cachedTextW = Gfx.textWidth("NB", Ui.FB, var0);
       }
    }
 
