@@ -72,6 +72,12 @@ replacements = [
     ("lyricsnebula", "nebula"),
     ("Nebula-Lyrics-Hub", "Nebula"),
     ("Nebula Lyrics Hub", "Nebula Client"),
+    ("LzBadgeCorner", "NebulaBadgeCorner"),
+    ("lzCornerBadge", "nebulaBadgeEnabled"),
+    ("lzBadgeCorner", "nebulaBadgeCorner"),
+    ("lzBadgeX", "nebulaBadgeX"),
+    ("lzBadgeY", "nebulaBadgeY"),
+    ("LZ_BADGE", "NEBULA_BADGE"),
     ("LYRICSZYMU", "NEBULA"),
 ]
 text_suffixes = {
@@ -94,6 +100,30 @@ for path in list(ROOT.rglob("*")):
         updated = updated.replace(old, new)
     if updated != content:
         path.write_text(updated, encoding="utf-8")
+
+# Rename badge identifiers while preserving a one-time alias for existing user configs.
+config_path = JAVA_ROOT / "Dev/lyricszymu/config/ConfigManager.java"
+if not config_path.exists():
+    config_path = JAVA_ROOT / "dev/nebula/config/ConfigManager.java"
+if config_path.exists():
+    config_text = config_path.read_text(encoding="utf-8")
+    anchor = "      for (Entry var12 : new ArrayList<Entry>(var2.entrySet())) {"
+    alias_code = """      String[][] legacyBadgeKeys = new String[][]{
+         { "lz" + "CornerBadge", "nebulaBadgeEnabled" },
+         { "lz" + "BadgeCorner", "nebulaBadgeCorner" },
+         { "lz" + "BadgeX", "nebulaBadgeX" },
+         { "lz" + "BadgeY", "nebulaBadgeY" }
+      };
+      for (String[] alias : legacyBadgeKeys) {
+         if (var2.has(alias[0])) {
+            if (!var2.has(alias[1])) var2.add(alias[1], var2.get(alias[0]));
+            var2.remove(alias[0]);
+         }
+      }
+
+"""
+    if anchor in config_text and "legacyBadgeKeys" not in config_text:
+        config_path.write_text(config_text.replace(anchor, alias_code + anchor, 1), encoding="utf-8")
 
 # Rename the source package and resource namespace directories.
 moves = [
@@ -217,7 +247,7 @@ for path in ROOT.rglob("*"):
         content = path.read_text(encoding="utf-8")
     except (UnicodeDecodeError, OSError):
         continue
-    if any(token in content for token in ("lyricszymu", "LyricsZymu", "Zymu", "Dev.lyricszymu", "Dev/lyricszymu", "lyricsnebula", "LyricsNebula")):
+    if any(token in content for token in ("lyricszymu", "LyricsZymu", "Zymu", "Dev.lyricszymu", "Dev/lyricszymu", "lyricsnebula", "LyricsNebula", "LzBadgeCorner", "lzCornerBadge", "lzBadgeCorner", "lzBadgeX", "lzBadgeY", "LZ_BADGE")):
         leftovers.append(str(path))
 if leftovers:
     raise SystemExit("Legacy identity remains in text files:\n" + "\n".join(leftovers[:100]))
