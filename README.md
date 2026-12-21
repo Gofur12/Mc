@@ -1,27 +1,29 @@
-# LyricsZymu (Fabric, MC 1.21.11) - versi dipangkas: musik, lirik, UI
+# Nebula Lyrics Hub (Fabric, Minecraft 1.21.11)
 
-Hasil decompile Vineflower 1.12.0 dari jar asli (`original/`), lalu fitur selain musik/lirik/UI dihapus.
+Modul musik dan lirik untuk Nebula Client. Repository ini menjadi sumber build modul yang kemudian dibundel ke repository `Gofur12/nebula` sebagai nested Fabric mod.
 
-Dipertahankan:
-- Pemutar musik: native (NativeAudioPlayer/NativeMusicHub), Spotify, YouTube Music, playlist, MobileBridgeBackend
-- Lirik + semua gaya lirik (Air, World, Kinetic, Collage Pop, Sticker Pulse, Sparkle Drift, Ethereal, dll)
-- UI: LyricsZymuScreen (tab Music, Themes, Lyrics, Style, Display, Move, Saved), PlayerScreen, HudEditor,
-  TopBar/notch, widget player HUD + badge, title screen/menu theme, HotbarStyle
+## Fitur yang dipertahankan
+- Pemutar musik: Native Player, Spotify, YouTube Music, playlist, dan antrean.
+- Sinkronisasi lirik dan style Floating, World 3D, Kinetic, Collage Pop, Sticker Pulse, dan Sparkle Drift.
+- Dynamic Island / Top Bar, player HUD, dan HUD editor.
+- Hub dengan navigasi tab di bagian bawah.
+- Tema dan warna mengikuti ThemeManager milik Nebula saat modul dijalankan di dalam Nebula Client.
 
-Dihapus: stream bridge (TikTok/Saweria/SociaBuzz/request/chat), chat HUD, cosmetic/wings, sky/world panel,
-perf/FpsBoost, extra HUD (koordinat/armor/status), keys/CPS, license key.
+## Perubahan UI
+- Title screen khusus modul dinonaktifkan; title screen Nebula/Minecraft tetap menjadi pemilik tampilan utama.
+- Kustomisasi menu Minecraft (title, pause, options, world/server list, dan screen widgets) dinonaktifkan.
+- Dynamic Island dan HUD musik tetap aktif.
+- Style lirik Sky dihapus dari pilihan; konfigurasi lama otomatis dipindahkan ke Floating.
+- Pemilih tema lokal dan halaman preset tema dihapus.
 
-Catatan:
-- Nama Minecraft masih intermediary (class_332 dst). Butuh remap ke Yarn/Mojang sebelum bisa dikembangkan nyaman.
-- Belum pernah dikompilasi penuh (tanpa Minecraft/Fabric di sandbox). Hanya dicek: tidak ada referensi dangling ke kelas proyek.
-- `javazoom/` dan `net/sourceforge/jaad/` adalah library pihak ketiga yang ikut ter-bundle.
-- Lisensi mod asli: ARR (EBYmc). Jadikan repo private.
+## Kompatibilitas internal
+Nama mod ID `lyricszymu`, package lama, dan folder resource lama masih dipertahankan sebagai namespace kompatibilitas untuk mencegah resource ID, font, shader, serta mixin menjadi rusak. Nama yang terlihat di UI, HUD, metadata, dan artefak build menggunakan branding Nebula.
 
-## Build
-Isi `fabric_api_version` dan `modmenu_version` di `gradle.properties` (lihat https://fabricmc.net/develop),
-lalu jalankan workflow "Build jar" di tab Actions (bisa dari HP). Jar hasil + build.log ada di artifact.
-Belum pernah diuji: kalau gagal, kirim build.log, error kompilasi pertama biasanya cukup untuk diperbaiki.
+## Build dan rilis
+Workflow **Build jar** membangun modul dengan Java 21 dan Fabric 1.21.11, lalu menerbitkan release bergulir:
 
-## Workflow
-- `extract-zip.yml`: upload zip ke repo (mis. `upload/source.zip`), lalu Actions > "Extract zip ke repo" > Run workflow. Isi zip diekstrak ke root repo dan di-commit. Folder `.github` di dalam zip dilewati.
-- `build-jar.yml`: build jar, hasil di artifact `LyricsZymu-jar` (log di artifact `build-log` kalau gagal).
+- Release tag: `nebula-lyrics-hub`
+- Asset: `Nebula-Lyrics-Hub.jar`
+- Artifact Actions: `Nebula-Lyrics-Hub`
+
+Repository Nebula mengunduh asset release ini saat build, memasukkannya sebagai nested Fabric mod, lalu menyediakan tombol **Lyrics Hub** di quick menu title screen. Tombol tersebut membuka `NebulaHubScreen` yang menampilkan layar hub modul ini.
