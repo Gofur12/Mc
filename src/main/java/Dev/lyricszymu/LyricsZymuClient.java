@@ -1,7 +1,6 @@
 package Dev.lyricszymu;
 
 import Dev.lyricszymu.config.ConfigManager;
-import Dev.lyricszymu.gui.ZymuMenuRenderer;
 import Dev.lyricszymu.media.MediaManager;
 import Dev.lyricszymu.render.ExtraHud;
 import Dev.lyricszymu.render.Hud;
@@ -18,7 +17,6 @@ public class LyricsZymuClient implements ClientModInitializer {
       ConfigManager.load();
       Keys.register();
       ExtraHud.init();
-      ZymuMenuRenderer.init();
       HudRenderCallback.EVENT.register((HudRenderCallback)(var0, var1) -> {
          class_310 var2 = class_310.method_1551();
          if (var2 != null && var2.field_1724 != null && var2.field_1687 != null) {
