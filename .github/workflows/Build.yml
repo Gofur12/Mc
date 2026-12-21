@@ -3,7 +3,7 @@ name: Build jar
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main, master, nebula-rebrand-migration]
     paths-ignore:
       - "**.md"
       - "upload/**"
