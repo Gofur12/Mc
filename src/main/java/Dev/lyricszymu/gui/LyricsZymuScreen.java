@@ -81,7 +81,7 @@ public class LyricsZymuScreen extends class_437 {
    }
 
    public LyricsZymuScreen(class_437 var1) {
-      super(class_2561.method_43470("Lyrics Zymu"));
+      super(class_2561.method_43470("Nebula Hub"));
       this.parent = var1;
    }
 
@@ -439,11 +439,11 @@ public class LyricsZymuScreen extends class_437 {
       Gfx.rect(var1, this.px + this.railW + 2.0F, this.py + 8.0F, 0.6F, this.ph - 16.0F, Col.alpha(var53, var6 * 0.9F));
       if (var14) {
          Gfx.round(var1, this.px + 9.0F, this.py + 10.5F, 4.0F, 4.0F, 1.0F, Col.alpha(var12, var6));
-         Gfx.text(var1, ">ZYMU HUB", Ui.FB, this.px + 16.0F, this.py + 9.2F, 7.2F, Col.alpha(var12, var6));
+         Gfx.text(var1, ">NEBULA HUB", Ui.FB, this.px + 16.0F, this.py + 9.2F, 7.2F, Col.alpha(var12, var6));
       } else {
          Gfx.circle(var1, this.px + 12.5F, this.py + 12.8F, 3.0F, Col.alpha(var12, var6));
          Gfx.circle(var1, this.px + 12.5F, this.py + 12.8F, 5.2F, Col.alpha(var12, var6 * 0.22F));
-         Gfx.text(var1, "ZYMU HUB", Ui.FB, this.px + 19.5F, this.py + 9.3F, 7.5F, Col.alpha(ThemeRenderer.getTextPrimary(), var6));
+         Gfx.text(var1, "NEBULA HUB", Ui.FB, this.px + 19.5F, this.py + 9.3F, 7.5F, Col.alpha(ThemeRenderer.getTextPrimary(), var6));
       }
 
       Gfx.rect(var1, this.px + 8.0F, this.py + 23.0F, this.railW - 14.0F, 0.6F, Col.alpha(var53, var6 * 0.7F));
@@ -517,11 +517,11 @@ public class LyricsZymuScreen extends class_437 {
          float var58 = this.px + 5.0F;
          Gfx.round(var1, var58, var54, var56, 10.0F, 5.0F, Col.alpha(1124035354, var6));
          Gfx.roundOutline(var1, var58, var54, var56, 10.0F, 5.0F, 0.55F, Col.alpha(-855676134, var6));
-         Gfx.textCentered(var1, "LyricsZymu × Ozy", Ui.FB, this.px + this.railW * 0.5F, var54 + 2.4F, 4.8F, Col.alpha(-460036, var6));
+         Gfx.textCentered(var1, "Nebula × Ozy", Ui.FB, this.px + this.railW * 0.5F, var54 + 2.4F, 4.8F, Col.alpha(-460036, var6));
       }
 
       Gfx.textCentered(
-         var1, "LyricsZymu v1.6", Ui.F, this.px + this.railW * 0.5F, this.py + this.ph - 12.0F, 5.4F, Col.alpha(ThemeRenderer.getTextMuted(), var6 * 0.78F)
+         var1, "Nebula Hub", Ui.F, this.px + this.railW * 0.5F, this.py + this.ph - 12.0F, 5.4F, Col.alpha(ThemeRenderer.getTextMuted(), var6 * 0.78F)
       );
       float var55 = 8.0F;
       float var57 = this.px + this.pw - 17.5F;
@@ -570,12 +570,10 @@ public class LyricsZymuScreen extends class_437 {
       var1.method_51448().rotate(this.closeHover * (float) Math.PI / 2.0F);
       Icons.draw(var1, "close", 0.0F, 0.0F, 7.6F, Col.alpha(ThemeRenderer.getTextPrimary(), var6));
       var1.method_51448().popMatrix();
-      this.drawThemeSwitch(var1, var2, var4, var6);
       float var64 = var6 * Anim.easeOutCubic(this.tabT);
       float var65 = (1.0F - Anim.easeOutCubic(this.tabT)) * 8.0F;
       float var66 = this.contentX + 2.0F + var65;
-      float var67 = this.themeBox()[0];
-      float var42 = Math.max(48.0F, var67 - var66 - 10.0F);
+      float var42 = Math.max(48.0F, this.contentX + this.contentW - var66 - 12.0F);
       Gfx.text(
          var1, Gfx.ellipsize(this.tab.title(), Ui.FB, 13.0F, var42), Ui.FB, var66, this.py + 9.5F, 13.0F, Col.alpha(ThemeRenderer.getTextPrimary(), var64)
       );
@@ -737,10 +735,6 @@ public class LyricsZymuScreen extends class_437 {
 
       if (Ui.inside(var3, var5, this.px + this.pw - 26.5F, this.py + 9.0F, 18.0F, 18.0F)) {
          this.method_25419();
-         return true;
-      }
-
-      if (this.clickThemeSwitch(var3, var5)) {
          return true;
       }
 
