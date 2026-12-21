@@ -30,9 +30,9 @@ import net.minecraft.class_640;
 import net.minecraft.class_332;
 
 public final class TopBar {
-   private static final class_2960 SPOTIFY = Nebula.id("textures/gui/logos/spotify.png");
-   private static final class_2960 YOUTUBE = Nebula.id("textures/gui/logos/youtube.png");
-   private static final class_2960 YTMUSIC = Nebula.id("textures/gui/logos/ytmusic.png");
+   private static final class_2960 SPOTIFY = LyricsZymu.id("textures/gui/logos/spotify.png");
+   private static final class_2960 YOUTUBE = LyricsZymu.id("textures/gui/logos/youtube.png");
+   private static final class_2960 YTMUSIC = LyricsZymu.id("textures/gui/logos/ytmusic.png");
    private static final int OBSIDIAN_BG_TOP = -267645419;
    private static final int OBSIDIAN_BG_BOT = -367913438;
    private static final int OBSIDIAN_GOLD_RIM = -858215352;
