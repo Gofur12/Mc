@@ -1,6 +1,6 @@
 package Dev.lyricszymu.render;
 
-import Dev.lyricszymu.LyricsZymu;
+import Dev.lyricszymu.Nebula;
 import Dev.lyricszymu.config.ConfigManager;
 import Dev.lyricszymu.config.LZConfig;
 import Dev.lyricszymu.gui.CoverArt;
@@ -30,9 +30,9 @@ import net.minecraft.class_640;
 import net.minecraft.class_332;
 
 public final class TopBar {
-   private static final class_2960 SPOTIFY = LyricsZymu.id("textures/gui/logos/spotify.png");
-   private static final class_2960 YOUTUBE = LyricsZymu.id("textures/gui/logos/youtube.png");
-   private static final class_2960 YTMUSIC = LyricsZymu.id("textures/gui/logos/ytmusic.png");
+   private static final class_2960 SPOTIFY = Nebula.id("textures/gui/logos/spotify.png");
+   private static final class_2960 YOUTUBE = Nebula.id("textures/gui/logos/youtube.png");
+   private static final class_2960 YTMUSIC = Nebula.id("textures/gui/logos/ytmusic.png");
    private static final int OBSIDIAN_BG_TOP = -267645419;
    private static final int OBSIDIAN_BG_BOT = -367913438;
    private static final int OBSIDIAN_GOLD_RIM = -858215352;
@@ -521,7 +521,7 @@ public final class TopBar {
                cachedIdleStats = var38;
                cachedIdleFox = var75;
                cachedIdleClock = var74;
-               cachedIdleText = (var75 ? "LyricsZymu × Ozy" : "LyricsZymu") + "  ·  " + var74;
+               cachedIdleText = (var75 ? "Nebula × Ozy" : "Nebula") + "  ·  " + var74;
             }
 
             var73 = cachedIdleText;
@@ -832,7 +832,7 @@ public final class TopBar {
                } else if (var32) {
                   Gfx.text(var0, Gfx.ellipsize(var31, var50, var51, var147), var50, var129, var113, var51, Col.alpha(-34171, var8));
                } else if (var67) {
-                  String var158 = var104 ? "LyricsZymu × Ozy" : "LyricsZymu";
+                  String var158 = var104 ? "Nebula × Ozy" : "Nebula";
                   float var164 = Gfx.text(
                      var0,
                      Gfx.ellipsize(var158, var50, var51, var147),
