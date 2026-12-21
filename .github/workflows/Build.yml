@@ -1,5 +1,8 @@
 name: Build jar
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
@@ -38,6 +41,19 @@ jobs:
             build/libs/*.jar
             !build/libs/*-sources.jar
             !build/libs/*-dev.jar
+
+      - name: Publish rolling Nebula release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JAR=$(find build/libs -maxdepth 1 -name 'Nebula-Lyrics-Hub-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -n1)
+          test -n "$JAR"
+          cp "$JAR" build/libs/Nebula-Lyrics-Hub.jar
+          gh release delete nebula-lyrics-hub --yes --cleanup-tag || true
+          gh release create nebula-lyrics-hub build/libs/Nebula-Lyrics-Hub.jar \
+            --title "Nebula Lyrics Hub" \
+            --notes "Rolling build of the Nebula Lyrics Hub module for Minecraft 1.21.11."
 
       - name: Upload log kalau gagal
         if: failure()
