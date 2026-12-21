@@ -154,6 +154,9 @@ public final class ConfigManager {
    }
 
    private static void ensureDefaults(LZConfig var0) {
+      if (var0.lyricsStyle == LZConfig.LyricsStyle.SKY) {
+         var0.lyricsStyle = LZConfig.LyricsStyle.FLOATING;
+      }
       if (var0.uiTheme == null) {
          var0.uiTheme = UiTheme.RE_GLASS;
       }
