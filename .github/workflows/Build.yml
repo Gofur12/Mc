@@ -32,27 +32,28 @@ jobs:
           if [ -x ./gradlew ]; then ./gradlew build --stacktrace 2>&1 | tee build.log
           else gradle build --stacktrace 2>&1 | tee build.log; fi
 
-      - name: Upload jar
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: Nebula
-          path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
-            !build/libs/*-dev.jar
-
-      - name: Publish rolling Nebula release
-        if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify and stage Music Hub JAR
         run: |
           JAR=$(find build/libs -maxdepth 1 -name 'NebulaMusicHub-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -n1)
           test -n "$JAR"
           cp "$JAR" build/libs/NebulaMusicHub.jar
+          test -s build/libs/NebulaMusicHub.jar
+
+      - name: Upload jar
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NebulaMusicHub
+          path: build/libs/NebulaMusicHub.jar
+
+      - name: Publish rolling Nebula Music Hub release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           gh release delete nebula-lyrics-hub --yes --cleanup-tag || true
-          gh release create nebula-lyrics-hub build/libs/Nebula.jar \
-            --title "Nebula Client" \
+          gh release create nebula-lyrics-hub build/libs/NebulaMusicHub.jar \
+            --title "Nebula Music Hub" \
             --notes "Rolling build of the isolated Nebula Music Hub for Minecraft 1.21.11."
 
       - name: Upload log kalau gagal
