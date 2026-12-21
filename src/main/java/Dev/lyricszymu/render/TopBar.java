@@ -1,6 +1,6 @@
 package Dev.lyricszymu.render;
 
-import Dev.lyricszymu.Nebula;
+import Dev.lyricszymu.LyricsZymu;
 import Dev.lyricszymu.config.ConfigManager;
 import Dev.lyricszymu.config.LZConfig;
 import Dev.lyricszymu.gui.CoverArt;
