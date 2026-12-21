@@ -1,6 +1,6 @@
 #version 330
 
-// LyricsNebula Chroma: the blocks around you keep their colors, everything further away turns grey (tinted).
+// Nebula Chroma: the blocks around you keep their colors, everything further away turns grey (tinted).
 // The circle is measured per block on the ground around the player, so its edge follows the blocks.
 
 uniform sampler2D InSampler;
@@ -38,7 +38,7 @@ float vnoise(vec3 p) {
 void main() {
     vec4 color = texture(InSampler, texCoord);
     float depth = texture(InDepthSampler, texCoord).r;
-    // the sky (and the LyricsNebula sky effects on it) keeps its colors
+    // the sky (and the Nebula sky effects on it) keeps its colors
     float k = 0.0;
     if (depth < 1.0) {
         vec4 ndc = vec4(texCoord * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);

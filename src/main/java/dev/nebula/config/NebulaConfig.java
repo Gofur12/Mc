@@ -213,11 +213,11 @@ public class NebulaConfig {
    }
 
    public enum UiFrameTheme {
-      DEFAULT("lyricsnebula.frame.default", -7035976),
-      AUTO("lyricsnebula.frame.auto", -13058568),
-      OVERWORLD("lyricsnebula.frame.overworld", -11870592),
-      NETHER("lyricsnebula.frame.nether", -298619),
-      END("lyricsnebula.frame.end", -4160260);
+      DEFAULT("nebula.frame.default", -7035976),
+      AUTO("nebula.frame.auto", -13058568),
+      OVERWORLD("nebula.frame.overworld", -11870592),
+      NETHER("nebula.frame.nether", -298619),
+      END("nebula.frame.end", -4160260);
 
       public final String langKey;
       public final int dotColor;

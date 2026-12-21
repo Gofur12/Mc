@@ -322,7 +322,7 @@ public final class ExtraHud {
 
       float var95 = var41 + var40 + 8.0F * var17;
       float var43 = var30 + var20 - 8.0F * var17 - var95;
-      String var44 = var16 != null ? var16.title : Ui_tr("lyricsnebula.hud.nothing");
+      String var44 = var16 != null ? var16.title : Ui_tr("nebula.hud.nothing");
       String var45 = var16 != null ? var16.artist : "Nebula";
       float var46 = var19 ? 0.6F * var17 : 0.0F;
       Gfx.text(

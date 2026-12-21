@@ -1,6 +1,6 @@
 package dev.nebula.render;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import net.minecraft.class_12249;
 import net.minecraft.class_2960;
 import net.minecraft.class_4588;
@@ -9,7 +9,7 @@ import net.minecraft.class_4608;
 import org.joml.Matrix4f;
 
 public final class Halo {
-   private static final class_2960 GLOW = LyricsNebula.id("textures/gui/shape/glow.png");
+   private static final class_2960 GLOW = Nebula.id("textures/gui/shape/glow.png");
    private static final int LIGHT = 15728880;
 
    private Halo() {

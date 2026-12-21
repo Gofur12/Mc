@@ -66,7 +66,7 @@ public final class Themes {
 
    public record Theme(String id, int main, int a, int b, int skyTop, int skyBottom) {
       public String key() {
-         return "lyricsnebula.theme." + this.id;
+         return "nebula.theme." + this.id;
       }
    }
 }

@@ -44,7 +44,7 @@ public class HudEditorScreen extends class_437 {
    private float openT;
    private float sliderT = -1.0F;
    public HudEditorScreen(class_437 var1) {
-      super(class_2561.method_43471("lyricsnebula.editor.title"));
+      super(class_2561.method_43471("nebula.editor.title"));
       this.parent = var1;
    }
 

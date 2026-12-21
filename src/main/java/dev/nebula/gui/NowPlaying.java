@@ -1,6 +1,6 @@
 package dev.nebula.gui;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.config.NebulaConfig;
 import dev.nebula.gui.theme.FoxCollabArt;
@@ -149,7 +149,7 @@ public final class NowPlaying {
       } else {
          Gfx.image(
             var0,
-            LyricsNebula.id(var28 ? "textures/gui/logos/spotify.png" : (var33 ? "textures/gui/logos/ytmusic.png" : "textures/gui/logos/youtube.png")),
+            Nebula.id(var28 ? "textures/gui/logos/spotify.png" : (var33 ? "textures/gui/logos/ytmusic.png" : "textures/gui/logos/youtube.png")),
             128,
             128,
             var22,
@@ -164,7 +164,7 @@ public final class NowPlaying {
       if (var25) {
          Gfx.text(var0, "Connecting " + var29 + "...", Ui.F, var22 + 18.0F, var24 + 9.4F, 5.6F, Col.alpha(-10496, var9));
       } else {
-         Gfx.text(var0, Ui.tr("lyricsnebula.hero.now_playing"), Ui.F, var22 + 18.0F, var24 + 9.4F, 5.6F, Col.alpha(ThemeRenderer.getTextMuted(), var9));
+         Gfx.text(var0, Ui.tr("nebula.hero.now_playing"), Ui.F, var22 + 18.0F, var24 + 9.4F, 5.6F, Col.alpha(ThemeRenderer.getTextMuted(), var9));
       }
 
       float var34 = var22 + var23 - 11.0F;
@@ -226,8 +226,8 @@ public final class NowPlaying {
          var0.method_44380();
       }
 
-      String var75 = var19 == null ? Ui.tr("lyricsnebula.hero.nothing_title") : var19.title;
-      String var76 = var19 == null ? Ui.tr("lyricsnebula.hero.nothing_sub") : var19.artist;
+      String var75 = var19 == null ? Ui.tr("nebula.hero.nothing_title") : var19.title;
+      String var76 = var19 == null ? Ui.tr("nebula.hero.nothing_sub") : var19.artist;
       float var67;
       Gfx.text(
          var0, Gfx.ellipsize(var75, Ui.FB, 10.5F, var23), Ui.FB, var22, var67 = var24 + (var73 + 10.0F), 10.5F, Col.alpha(ThemeRenderer.getTextPrimary(), var9)
@@ -325,7 +325,7 @@ public final class NowPlaying {
       } else {
          Gfx.text(
             var0,
-            Gfx.ellipsize(Ui.tr("lyricsnebula.player.volume_none"), Ui.F, 5.6F, var23 - 18.0F),
+            Gfx.ellipsize(Ui.tr("nebula.player.volume_none"), Ui.F, 5.6F, var23 - 18.0F),
             Ui.F,
             volX,
             volY - 2.8F,
@@ -359,16 +359,16 @@ public final class NowPlaying {
          var16 = Ui.tr(var18.statusKey());
          var10 = -9541498;
       } else if (var55 == MediaManager.LyricsState.SEARCHING) {
-         var16 = Ui.tr("lyricsnebula.lyrics.searching");
+         var16 = Ui.tr("nebula.lyrics.searching");
          var10 = -11414;
       } else if (var55 == MediaManager.LyricsState.NOT_FOUND) {
-         var16 = Ui.tr("lyricsnebula.lyrics.not_found");
+         var16 = Ui.tr("nebula.lyrics.not_found");
          var10 = -34182;
       } else if (var56 != null && !var56.synced) {
-         var16 = Ui.tr("lyricsnebula.lyrics.estimated");
+         var16 = Ui.tr("nebula.lyrics.estimated");
          var10 = -18326;
       } else {
-         var16 = Ui.tr("lyricsnebula.lyrics.synced");
+         var16 = Ui.tr("nebula.lyrics.synced");
          var10 = -11870592;
       }
 
@@ -401,7 +401,7 @@ public final class NowPlaying {
       if (var19 != null && var56 != null) {
          Gfx.textCentered(
             var0,
-            Ui.tr("lyricsnebula.hero.source", sourceName(var56.source)),
+            Ui.tr("nebula.hero.source", sourceName(var56.source)),
             Ui.F,
             var61,
             var2 + var4 - 9.5F,
@@ -417,7 +417,7 @@ public final class NowPlaying {
          ? "Musixmatch"
          : (var1.contains("netease") ? "NetEase" : (var1.contains("lrclib") ? "LRCLIB" : (var0 != null && !var0.isBlank() ? var0 : "?")));
       if (var1.contains("word")) {
-         var2 = var2 + " · " + Ui.tr("lyricsnebula.hero.word_by_word");
+         var2 = var2 + " · " + Ui.tr("nebula.hero.word_by_word");
       }
 
       return var2;
@@ -685,7 +685,7 @@ public final class NowPlaying {
             : (
                var8.track() != null && !var8.hasPlaybackStarted()
                   ? "Menunggu audio (> 0ms)..."
-                  : (var8.track() == null ? Ui.tr("lyricsnebula.hero.preview_idle") : Ui.tr("lyricsnebula.hero.preview_wait"))
+                  : (var8.track() == null ? Ui.tr("nebula.hero.preview_idle") : Ui.tr("nebula.hero.preview_wait"))
             );
          float var16 = 12.0F;
          boolean var17 = NebulaTitleScreenRenderer.isAmbientMusicActive();

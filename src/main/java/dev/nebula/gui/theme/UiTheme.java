@@ -61,7 +61,7 @@ public enum UiTheme {
    FOX_GLASS(
       "fox_glass",
       "Fox Glass (Ozy)",
-      "Official LyricsNebula x Ozy Liquid Glass bening bernuansa oranye rubah & salju",
+      "Official Nebula x Ozy Liquid Glass bening bernuansa oranye rubah & salju",
       1627984158,
       1913064728,
       1209146414,

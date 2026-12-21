@@ -1640,9 +1640,9 @@ public final class NebulaMenuRenderer {
             Gfx.rect(var1, 36.0F, 10.0F + var6, 1.0F, 12.0F, Col.alpha(ThemeRenderer.getDividerColor(), var7));
             float var11 = 0.0F;
             if (var5 == UiTheme.FOX_GLASS) {
-               float var12 = FoxCollabArt.measureCollabBadgeW("LyricsNebula × Ozy");
+               float var12 = FoxCollabArt.measureCollabBadgeW("Nebula × Ozy");
                if (L.jumpX - 48.0F - var12 > 76.0F) {
-                  FoxCollabArt.drawCollabBadge(var1, L.jumpX - var12 - 8.0F, 8.5F + var6, 14.5F, "LyricsNebula × Ozy", var7);
+                  FoxCollabArt.drawCollabBadge(var1, L.jumpX - var12 - 8.0F, 8.5F + var6, 14.5F, "Nebula × Ozy", var7);
                   var11 = var12 + 14.0F;
                }
             }
@@ -2874,7 +2874,7 @@ public final class NebulaMenuRenderer {
       PALETTE_ALL.add(new NebulaMenuRenderer.PaletteItem(0, "Accessibility", "Text, narrator", 8, null, null));
       PALETTE_ALL.add(new NebulaMenuRenderer.PaletteItem(0, "FOV", "General Options", 0, null, null));
       PALETTE_ALL.add(new NebulaMenuRenderer.PaletteItem(0, "Render Distance / Brightness", "Video Settings", 1, null, null));
-      PALETTE_ALL.add(new NebulaMenuRenderer.PaletteItem(3, "LyricsNebula Hub", "Music & Lyrics", 200, null, null));
+      PALETTE_ALL.add(new NebulaMenuRenderer.PaletteItem(3, "Nebula Hub", "Music & Lyrics", 200, null, null));
       PALETTE_ALL.add(new NebulaMenuRenderer.PaletteItem(0, "Singleplayer Worlds", "World list", 201, null, null));
       PALETTE_ALL.add(new NebulaMenuRenderer.PaletteItem(0, "Multiplayer Servers", "Server list", 202, null, null));
       class_310 var0 = class_310.method_1551();

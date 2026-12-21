@@ -23,7 +23,7 @@ dependencies {
 }
 
 loom {
-    accessWidenerPath = file('src/main/resources/lyricsnebula.accesswidener')
+    accessWidenerPath = file('src/main/resources/nebula.accesswidener')
 }
 
 processResources {

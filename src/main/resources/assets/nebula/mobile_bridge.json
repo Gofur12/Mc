@@ -1,5 +1,5 @@
 {
-  "_info": "LyricsNebula Mobile Bridge for Zalith Launcher / Android",
+  "_info": "Nebula Mobile Bridge for Zalith Launcher / Android",
   "httpPort": 8765,
   "pollIntervalMs": 1000,
   "bridgeUrls": [
@@ -7,7 +7,7 @@
     "http://ais-dev-ynapkpbf4bbauzlgusqtku-992816074588.asia-southeast1.run.app/api/bridge/state?room=default"
   ],
   "watchFiles": [
-    "/storage/emulated/0/LyricsNebula/now_playing.json",
-    "/sdcard/LyricsNebula/now_playing.json"
+    "/storage/emulated/0/Nebula/now_playing.json",
+    "/sdcard/Nebula/now_playing.json"
   ]
 }

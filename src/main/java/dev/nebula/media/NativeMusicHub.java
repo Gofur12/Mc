@@ -1,6 +1,6 @@
 package dev.nebula.media;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.config.NebulaConfig;
 import dev.nebula.lyrics.Lyrics;
@@ -71,22 +71,22 @@ public final class NativeMusicHub {
    private static final String DESKTOP_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
    private static final byte[] JIOSAAVN_DES_KEY = "38346591".getBytes(StandardCharsets.UTF_8);
    private static final ExecutorService EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-MusicHub");
+      Thread var1 = new Thread(var0, "Nebula-MusicHub");
       var1.setDaemon(true);
       return var1;
    });
    private static final ExecutorService LOAD_MORE_EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-MusicHubMore");
+      Thread var1 = new Thread(var0, "Nebula-MusicHubMore");
       var1.setDaemon(true);
       return var1;
    });
    private static final ExecutorService HUB_IO_POOL = Executors.newFixedThreadPool(6, var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-HubIO");
+      Thread var1 = new Thread(var0, "Nebula-HubIO");
       var1.setDaemon(true);
       return var1;
    });
    private static final ExecutorService LYRICS_BG_POOL = Executors.newFixedThreadPool(2, var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-LyricsBG");
+      Thread var1 = new Thread(var0, "Nebula-LyricsBG");
       var1.setDaemon(true);
       return var1;
    });
@@ -320,7 +320,7 @@ public final class NativeMusicHub {
          long var7 = var5 + Math.max(15000L, var1);
          Long var9 = HOST_BREAKER_UNTIL.put(var4, var7);
          if (var9 == null || var9 < var5) {
-            LyricsNebula.LOG.warn("[LyricsNebula-Music] Circuit breaker aktif untuk {} selama {}s ({})", new Object[]{var4, var1 / 1000L, var3});
+            Nebula.LOG.warn("[Nebula-Music] Circuit breaker aktif untuk {} selama {}s ({})", new Object[]{var4, var1 / 1000L, var3});
          }
       }
    }
@@ -809,7 +809,7 @@ public final class NativeMusicHub {
 
             status = var3x.isEmpty() ? "Tidak ada hasil di " + var0.label : "Menampilkan " + var3x.size() + " lagu di " + var0.label;
          } catch (Throwable var25) {
-            LyricsNebula.LOG.warn("[LyricsNebula] MusicHub search error: {}", var25.toString());
+            Nebula.LOG.warn("[Nebula] MusicHub search error: {}", var25.toString());
             status = "Gagal memuat " + var0.label + ": " + var25.getMessage();
          } finally {
             loading = false;
@@ -903,7 +903,7 @@ public final class NativeMusicHub {
                   status = "Menampilkan " + YTM_LIST.size() + " lagu di " + var0.label;
                }
             } catch (Throwable var18) {
-               LyricsNebula.LOG.warn("[LyricsNebula] MusicHub loadMore error: {}", var18.toString());
+               Nebula.LOG.warn("[Nebula] MusicHub loadMore error: {}", var18.toString());
                return;
             } finally {
                if (var0 == NativeMusicHub.Channel.SPOTIFY) {
@@ -952,9 +952,9 @@ public final class NativeMusicHub {
          status = "Memuat audio...";
          long var5 = NativeAudioPlayer.get().beginLoadingTrack(var0, var4);
          MediaManager.get().resync();
-         LyricsNebula.LOG
+         Nebula.LOG
             .info(
-               "[LyricsNebula-Music] Memilih langsung '{}' - '{}' (platform={}, ytVideoId={}), mulai memuat audio di background...",
+               "[Nebula-Music] Memilih langsung '{}' - '{}' (platform={}, ytVideoId={}), mulai memuat audio di background...",
                new Object[]{var0.title, var0.artist, var0.platform, var0.ytVideoId}
             );
          HUB_IO_POOL.submit(
@@ -969,9 +969,9 @@ public final class NativeMusicHub {
                      var0.streamResolvedByHub = true;
                      resolvingPlayback = false;
                      resolvingTitle = "";
-                     LyricsNebula.LOG
+                     Nebula.LOG
                         .info(
-                           "[LyricsNebula-Music] Stream terbuka '{}' [provider={}] -> {}",
+                           "[Nebula-Music] Stream terbuka '{}' [provider={}] -> {}",
                            new Object[]{var0.title, var0.activeStreamProvider, var0.localPath != null ? var0.localPath.toString() : var0.streamUrl}
                         );
                      NativeAudioPlayer.get().startResolvedTrackPlayback(var0, var5);
@@ -988,7 +988,7 @@ public final class NativeMusicHub {
                      NativeAudioPlayer.get().failLoadingTrack(var5, var10);
                      reportPlaybackError(var10);
                      MediaManager.get().resync();
-                     LyricsNebula.LOG.warn("[LyricsNebula-Music] Gagal stream '{}' ({})", new Object[]{var0.title, var9});
+                     Nebula.LOG.warn("[Nebula-Music] Gagal stream '{}' ({})", new Object[]{var0.title, var9});
                   }
                } catch (Throwable var8) {
                   if (!isCancelled(var2, var5)) {
@@ -999,7 +999,7 @@ public final class NativeMusicHub {
                      NativeAudioPlayer.get().failLoadingTrack(var5, var7);
                      reportPlaybackError(var7);
                      MediaManager.get().resync();
-                     LyricsNebula.LOG.warn("[LyricsNebula-Music] Exception saat memutar '{}': {}", new Object[]{var0.title, var7, var8});
+                     Nebula.LOG.warn("[Nebula-Music] Exception saat memutar '{}': {}", new Object[]{var0.title, var7, var8});
                   }
                }
             }
@@ -1019,9 +1019,9 @@ public final class NativeMusicHub {
          status = "Memuat audio...";
          long var4 = NativeAudioPlayer.get().beginLoadingTrack(var0, var3);
          MediaManager.get().resync();
-         LyricsNebula.LOG
+         Nebula.LOG
             .info(
-               "[LyricsNebula-Music] Memutar request !sr '{}' - '{}' (platform={}, ytVideoId={})",
+               "[Nebula-Music] Memutar request !sr '{}' - '{}' (platform={}, ytVideoId={})",
                new Object[]{var0.title, var0.artist, var0.platform, var0.ytVideoId}
             );
          HUB_IO_POOL.submit(() -> {
@@ -1049,7 +1049,7 @@ public final class NativeMusicHub {
                   NativeAudioPlayer.get().failLoadingTrack(var4, var10);
                   reportPlaybackError(var10);
                   MediaManager.get().resync();
-                  LyricsNebula.LOG.warn("[LyricsNebula-Music] Gagal stream request !sr '{}' ({})", new Object[]{var0.title, var9});
+                  Nebula.LOG.warn("[Nebula-Music] Gagal stream request !sr '{}' ({})", new Object[]{var0.title, var9});
                }
             } catch (Throwable var8) {
                if (!isCancelled(var1, var4)) {
@@ -1060,7 +1060,7 @@ public final class NativeMusicHub {
                   NativeAudioPlayer.get().failLoadingTrack(var4, var7);
                   reportPlaybackError(var7);
                   MediaManager.get().resync();
-                  LyricsNebula.LOG.warn("[LyricsNebula-Music] Exception saat memutar request !sr '{}': {}", new Object[]{var0.title, var7, var8});
+                  Nebula.LOG.warn("[Nebula-Music] Exception saat memutar request !sr '{}': {}", new Object[]{var0.title, var7, var8});
                }
             }
          });
@@ -1096,7 +1096,7 @@ public final class NativeMusicHub {
 
          String var6 = var0.streamUrl == null ? "" : var0.streamUrl.trim();
          if (!var6.isEmpty() && isStreamUrlExpired(var6)) {
-            LyricsNebula.LOG.info("[LyricsNebula-Music] URL awal '{}' kadaluarsa (expire), buang dari cache...", var0.title);
+            Nebula.LOG.info("[Nebula-Music] URL awal '{}' kadaluarsa (expire), buang dari cache...", var0.title);
             invalidateFailedStream(var0, var6, var0.activeStreamVideoId);
             var6 = "";
          }
@@ -1108,7 +1108,7 @@ public final class NativeMusicHub {
                return true;
             }
 
-            LyricsNebula.LOG.warn("[LyricsNebula-Music] Stream awal gagal probe untuk '{}', clear url={}", new Object[]{var0.title, var6});
+            Nebula.LOG.warn("[Nebula-Music] Stream awal gagal probe untuk '{}', clear url={}", new Object[]{var0.title, var6});
             invalidateFailedStream(var0, var6, var0.activeStreamVideoId);
          }
 
@@ -1311,7 +1311,7 @@ public final class NativeMusicHub {
                }
             }
          },
-         "LyricsNebula-MacroCmd"
+         "Nebula-MacroCmd"
       );
       var2.setDaemon(true);
       var2.start();
@@ -2401,9 +2401,9 @@ public final class NativeMusicHub {
                                  return;
                               }
                            } catch (Throwable var16) {
-                              LyricsNebula.LOG
+                              Nebula.LOG
                                  .warn(
-                                    "[LyricsNebula-Music] Slot 1 (nebula) gagal untuk '{}', langsung lanjut Slot 2/3: {}",
+                                    "[Nebula-Music] Slot 1 (nebula) gagal untuk '{}', langsung lanjut Slot 2/3: {}",
                                     new Object[]{var0.title, var16.toString()}
                                  );
                            }
@@ -2446,8 +2446,8 @@ public final class NativeMusicHub {
                               var20 = lastPlayerWasBotCheck;
                            }
                         } catch (Throwable var15) {
-                           LyricsNebula.LOG
-                              .warn("[LyricsNebula-Music] Slot 2 (YouTube) gagal untuk '{}', lanjut ke Slot 3+: {}", new Object[]{var0.title, var15.toString()});
+                           Nebula.LOG
+                              .warn("[Nebula-Music] Slot 2 (YouTube) gagal untuk '{}', lanjut ke Slot 3+: {}", new Object[]{var0.title, var15.toString()});
                         }
 
                         if (isCancelled(var1, var3)) {
@@ -2471,7 +2471,7 @@ public final class NativeMusicHub {
                               return;
                            }
                         } catch (Throwable var14) {
-                           LyricsNebula.LOG.warn("[LyricsNebula-Music] Slot 3+ gagal untuk '{}': {}", new Object[]{var0.title, var14.toString()});
+                           Nebula.LOG.warn("[Nebula-Music] Slot 3+ gagal untuk '{}': {}", new Object[]{var0.title, var14.toString()});
                         }
 
                         if (!isCancelled(var1, var3) && var0.durationMs <= 900000L && !isHostTripped("https://music-api.gdstudio.xyz")) {
@@ -2492,7 +2492,7 @@ public final class NativeMusicHub {
                            }
                         }
                      } catch (Throwable var17) {
-                        LyricsNebula.LOG.warn("[LyricsNebula] resolveFullAudio error for {}: {}", new Object[]{var0.title, var17.toString()});
+                        Nebula.LOG.warn("[Nebula] resolveFullAudio error for {}: {}", new Object[]{var0.title, var17.toString()});
                      }
                   }
                }
@@ -2611,9 +2611,9 @@ public final class NativeMusicHub {
    public static String recoverStreamForPlayback(NativeAudioPlayer.NativeTrack var0, long var1, boolean var3, boolean var4, int var5) {
       if (var0 != null && !isCancelled(0L, var1)) {
          if (var3 && var5 < 2) {
-            LyricsNebula.LOG
+            Nebula.LOG
                .info(
-                  "[LyricsNebula-Music] Mencari kandidat videoId YouTube terbaru untuk '{}' (percobaan ke-{}, blacklist={})",
+                  "[Nebula-Music] Mencari kandidat videoId YouTube terbaru untuk '{}' (percobaan ke-{}, blacklist={})",
                   new Object[]{var0.title, var5 + 1, var0.failedIds.size()}
                );
             String var6 = resolveYoutubeFreshCandidate(var0, 0L, var1, Math.max(1, 2 - var5));
@@ -2671,13 +2671,13 @@ public final class NativeMusicHub {
                var0.activeStreamProvider = var8 == null ? "soundcloud" : var8;
                var0.activeStreamVideoId = "";
                var0.preview = false;
-               LyricsNebula.LOG.info("[LyricsNebula-Music] Menggunakan jalur cadangan pre-resolve [{}] untuk '{}'", var0.activeStreamProvider, var0.title);
+               Nebula.LOG.info("[Nebula-Music] Menggunakan jalur cadangan pre-resolve [{}] untuk '{}'", var0.activeStreamProvider, var0.title);
                putCachedStream(var0, var12, var0.streamUserAgent, "", var0.activeStreamProvider, var0.durationMs);
                return var12;
             }
          }
 
-         LyricsNebula.LOG.info("[LyricsNebula-Music] Eskalasi lintas provider ke Slot 3+ (SoundCloud HLS prioritas) untuk '{}'", var0.title);
+         Nebula.LOG.info("[Nebula-Music] Eskalasi lintas provider ke Slot 3+ (SoundCloud HLS prioritas) untuk '{}'", var0.title);
          String var13 = resolveSlot3FallbackStream(var0, true, 0L, var1);
          if (!var13.isEmpty() && !var0.rejectedStreamUrls.contains(var13)) {
             ensurePairedLyricsAsync(var0);
@@ -2782,8 +2782,8 @@ public final class NativeMusicHub {
 
             var0.failedIds.add(var29.id);
             if (lastPlayerWasBotCheck) {
-               LyricsNebula.LOG
-                  .info("[LyricsNebula-Music] YouTube bot-check (LOGIN_REQUIRED) terdeteksi, hentikan loop kandidat YT dan langsung eskalasi ke fallback...");
+               Nebula.LOG
+                  .info("[Nebula-Music] YouTube bot-check (LOGIN_REQUIRED) terdeteksi, hentikan loop kandidat YT dan langsung eskalasi ke fallback...");
                break;
             }
          }
@@ -2823,7 +2823,7 @@ public final class NativeMusicHub {
                if (!var8.isEmpty()) {
                   String[] var10 = sanitizeMetadataForFallback(var9, var8);
                   if (!var10[0].isEmpty() && !var10[1].isEmpty()) {
-                     LyricsNebula.LOG.info("[LyricsNebula-Music] Metadata fallback diperkaya oEmbed: '{}' -> '{}' - '{}'", new Object[]{var8, var10[0], var10[1]});
+                     Nebula.LOG.info("[Nebula-Music] Metadata fallback diperkaya oEmbed: '{}' -> '{}' - '{}'", new Object[]{var8, var10[0], var10[1]});
                      return var10;
                   }
                }
@@ -2941,8 +2941,8 @@ public final class NativeMusicHub {
                                     var0.backupStreamUrl = var6.url;
                                     var0.backupStreamUserAgent = "";
                                     var0.backupStreamProvider = var6.providerTag;
-                                    LyricsNebula.LOG
-                                       .debug("[LyricsNebula-Music] Pre-resolve jalur cadangan siap [{}] untuk '{}'", new Object[]{var6.providerTag, var0.title});
+                                    Nebula.LOG
+                                       .debug("[Nebula-Music] Pre-resolve jalur cadangan siap [{}] untuk '{}'", new Object[]{var6.providerTag, var0.title});
                                  }
 
                                  return;
@@ -3200,8 +3200,8 @@ public final class NativeMusicHub {
                5000
             );
             if (var50.statusCode == 503 || var50.statusCode == 429 || isHostTripped("https://music-api.gdstudio.xyz")) {
-               LyricsNebula.LOG
-                  .info("[LyricsNebula-Music] Circuit breaker gdstudio aktif (HTTP {}), langsung lanjut fallback Slot 2 / Slot 3...", var50.statusCode);
+               Nebula.LOG
+                  .info("[Nebula-Music] Circuit breaker gdstudio aktif (HTTP {}), langsung lanjut fallback Slot 2 / Slot 3...", var50.statusCode);
                return null;
             }
 
@@ -3240,7 +3240,7 @@ public final class NativeMusicHub {
          label354:
          for (int var56 = 0; var56 < Math.min(4, var16.size()); var56++) {
             if (isHostTripped("https://music-api.gdstudio.xyz")) {
-               LyricsNebula.LOG.info("[LyricsNebula-Music] Circuit breaker gdstudio aktif di tengah resolve, langsung lanjut Slot 2 / Slot 3...");
+               Nebula.LOG.info("[Nebula-Music] Circuit breaker gdstudio aktif di tengah resolve, langsung lanjut Slot 2 / Slot 3...");
                return null;
             }
 
@@ -3265,8 +3265,8 @@ public final class NativeMusicHub {
                   5000
                );
                if (var28.statusCode == 503 || var28.statusCode == 429 || isHostTripped("https://music-api.gdstudio.xyz")) {
-                  LyricsNebula.LOG
-                     .info("[LyricsNebula-Music] gdstudio mengembalikan HTTP {} (breaker 300s aktif), langsung lanjut Slot 2 / Slot 3...", var28.statusCode);
+                  Nebula.LOG
+                     .info("[Nebula-Music] gdstudio mengembalikan HTTP {} (breaker 300s aktif), langsung lanjut Slot 2 / Slot 3...", var28.statusCode);
                   return null;
                }
 
@@ -3321,7 +3321,7 @@ public final class NativeMusicHub {
             return new NativeMusicHub.StreamChoice(var48, var51.score, var51.durationMs, "nebula", var51.id);
          }
       } catch (Throwable var42) {
-         LyricsNebula.LOG.warn("[LyricsNebula-Music] Error Slot 1 (nebula) untuk '{}': {}, lanjut fallback...", new Object[]{var1, var42.toString()});
+         Nebula.LOG.warn("[Nebula-Music] Error Slot 1 (nebula) untuk '{}': {}, lanjut fallback...", new Object[]{var1, var42.toString()});
       }
 
       return null;
@@ -3419,15 +3419,15 @@ public final class NativeMusicHub {
                      && !isStreamUrlExpired(var19)
                      && (var20 <= 0L || var20 >= 1000000L)
                      && probeAudioStream(var19)) {
-                     LyricsNebula.LOG
-                        .info("[LyricsNebula-Music] Resolved JOOX '{}' - '{}' (br={}, score={})", new Object[]{var25.artist, var25.title, var29, var25.score});
+                     Nebula.LOG
+                        .info("[Nebula-Music] Resolved JOOX '{}' - '{}' (br={}, score={})", new Object[]{var25.artist, var25.title, var29, var25.score});
                      return new NativeMusicHub.StreamChoice(var19, var25.score + 8, var25.durationMs, "joox", "jx-" + var25.id);
                   }
                }
             }
          }
       } catch (Throwable var23) {
-         LyricsNebula.LOG.warn("[LyricsNebula-Music] Error JOOX fallback untuk '{}': {}", new Object[]{var1, var23.toString()});
+         Nebula.LOG.warn("[Nebula-Music] Error JOOX fallback untuk '{}': {}", new Object[]{var1, var23.toString()});
       }
 
       return null;
@@ -3535,7 +3535,7 @@ public final class NativeMusicHub {
          }
 
          String var7 = (var5 + " " + var6).trim();
-         String var8 = httpGet("https://api.audius.co/v1/tracks/search?query=" + URLEncoder.encode(var7, StandardCharsets.UTF_8) + "&app_name=LyricsNebula");
+         String var8 = httpGet("https://api.audius.co/v1/tracks/search?query=" + URLEncoder.encode(var7, StandardCharsets.UTF_8) + "&app_name=Nebula");
          if (var8 == null || !var8.trim().startsWith("{")) {
             return null;
          }
@@ -3591,7 +3591,7 @@ public final class NativeMusicHub {
 
          for (int var27 = 0; var27 < Math.min(2, var13.size()); var27++) {
             NativeMusicHub.Candidate var28 = (NativeMusicHub.Candidate)var13.get(var27);
-            String var29 = "https://api.audius.co/v1/tracks/" + URLEncoder.encode(var28.id, StandardCharsets.UTF_8) + "/stream?app_name=LyricsNebula";
+            String var29 = "https://api.audius.co/v1/tracks/" + URLEncoder.encode(var28.id, StandardCharsets.UTF_8) + "/stream?app_name=Nebula";
             if ((var2 == null || !var2.rejectedStreamUrls.contains(var29)) && probeAudioStream(var29)) {
                return new NativeMusicHub.StreamChoice(var29, var28.score, var28.durationMs, "audius", "au-" + var28.id);
             }
@@ -3708,9 +3708,9 @@ public final class NativeMusicHub {
                         if (!var30.contains("api-v2.soundcloud.com/media/") || !var30.contains("/stream/hls")) {
                            boolean var31 = var30.contains("playback.media-streaming.soundcloud.cloud") || var30.contains("cf-hls-media.sndcdn.com");
                            if (var31 && var30.contains(".m3u8") && (var2 == null || !var2.rejectedStreamUrls.contains(var29)) && probeHlsPlaylist(var29)) {
-                              LyricsNebula.LOG
+                              Nebula.LOG
                                  .info(
-                                    "[LyricsNebula-Music] Resolved SoundCloud (modern-hls) '{}' -> {} (score={})",
+                                    "[Nebula-Music] Resolved SoundCloud (modern-hls) '{}' -> {} (score={})",
                                     new Object[]{str(var43, "title"), var29, var44}
                                  );
                               return new NativeMusicHub.StreamChoice(var29, var44 + 14, var20, "soundcloud", var45.isEmpty() ? "" : "sc-" + var45);
@@ -3750,9 +3750,9 @@ public final class NativeMusicHub {
                                           || var36.contains("playlist.m3u8");
                                        boolean var38 = var37 ? probeHlsPlaylist(var36) : probeAudioStream(var36);
                                        if (var38) {
-                                          LyricsNebula.LOG
+                                          Nebula.LOG
                                              .info(
-                                                "[LyricsNebula-Music] Resolved SoundCloud ({}) '{}' -> {} (score={})",
+                                                "[Nebula-Music] Resolved SoundCloud ({}) '{}' -> {} (score={})",
                                                 new Object[]{var37 ? "hls" : var56, str(var43, "title"), var36, var44}
                                              );
                                           return new NativeMusicHub.StreamChoice(
@@ -3938,9 +3938,9 @@ public final class NativeMusicHub {
                   lastPlayerWasBotCheck = true;
                }
 
-               LyricsNebula.LOG
+               Nebula.LOG
                   .warn(
-                     "[LyricsNebula-Music] YouTube playabilityStatus={} untuk videoId={}: {} (picu fallback)",
+                     "[Nebula-Music] YouTube playabilityStatus={} untuk videoId={}: {} (picu fallback)",
                      new Object[]{var9, var0, var10.isEmpty() ? "-" : var10}
                   );
                lastResolveFailureReason = "YT " + var9 + (var10.isEmpty() ? "" : ": " + var10);
@@ -3967,7 +3967,7 @@ public final class NativeMusicHub {
                }
 
                if (var28 > 0L && var28 < 35000L) {
-                  LyricsNebula.LOG.warn("[LyricsNebula-Music] Video YT terlalu pendek ({}ms), tolak videoId={}", new Object[]{var28, var0});
+                  Nebula.LOG.warn("[Nebula-Music] Video YT terlalu pendek ({}ms), tolak videoId={}", new Object[]{var28, var0});
                   return null;
                }
 
@@ -3975,7 +3975,7 @@ public final class NativeMusicHub {
                if (var16 > 0L && var28 > 0L) {
                   long var18 = Math.abs(var28 - var16);
                   if (var16 <= 600000L && var18 > 25000L || var16 > 600000L && var18 > var16 * 0.25) {
-                     LyricsNebula.LOG.warn("[LyricsNebula-Music] Durasi YT melenceng ({}ms vs {}ms), tolak videoId={}", new Object[]{var28, var16, var0});
+                     Nebula.LOG.warn("[Nebula-Music] Durasi YT melenceng ({}ms vs {}ms), tolak videoId={}", new Object[]{var28, var16, var0});
                      return null;
                   }
                }
@@ -3986,14 +3986,14 @@ public final class NativeMusicHub {
                   String var20 = var31[1];
                   String var21 = var1.requestQuery != null ? var1.requestQuery : "";
                   if (hasDisallowedStrictAlt(var20, var19, var21, var25, var27)) {
-                     LyricsNebula.LOG
-                        .warn("[LyricsNebula-Music] Judul YT '{}' tidak sesuai versi target '{}', tolak videoId={}", new Object[]{var25, var1.title, var0});
+                     Nebula.LOG
+                        .warn("[Nebula-Music] Judul YT '{}' tidak sesuai versi target '{}', tolak videoId={}", new Object[]{var25, var1.title, var0});
                      return null;
                   }
 
                   boolean var22 = var0.equals(var1.ytVideoId) && ("YouTube".equals(var1.platform) || "YT Music".equals(var1.platform));
                   if (!var22 && scoreMatch(var20, var19, var25, var27, var21) < 25) {
-                     LyricsNebula.LOG.warn("[LyricsNebula-Music] Judul YT '{}' melenceng dari '{}', tolak videoId={}", new Object[]{var25, var1.title, var0});
+                     Nebula.LOG.warn("[Nebula-Music] Judul YT '{}' melenceng dari '{}', tolak videoId={}", new Object[]{var25, var1.title, var0});
                      return null;
                   }
                }
@@ -4004,14 +4004,14 @@ public final class NativeMusicHub {
                NativeMusicHub.YoutubeFormatPick var15 = pickBestYoutubeAudioStream(var29);
                if (var15.url.isEmpty()) {
                   if (var15.sawSignatureCipher) {
-                     LyricsNebula.LOG
+                     Nebula.LOG
                         .warn(
-                           "[LyricsNebula-Music] YouTube videoId={} hanya berisi signatureCipher tanpa URL langsung (playabilityStatus={}), picu fallback provider berikutnya",
+                           "[Nebula-Music] YouTube videoId={} hanya berisi signatureCipher tanpa URL langsung (playabilityStatus={}), picu fallback provider berikutnya",
                            new Object[]{var0, var9}
                         );
                      lastResolveFailureReason = "YT signatureCipher tanpa URL langsung";
                   } else {
-                     LyricsNebula.LOG.warn("[LyricsNebula-Music] YouTube videoId={} tidak memiliki format audio langsung yang kompatibel, picu fallback", var0);
+                     Nebula.LOG.warn("[Nebula-Music] YouTube videoId={} tidak memiliki format audio langsung yang kompatibel, picu fallback", var0);
                   }
 
                   return null;
@@ -4023,9 +4023,9 @@ public final class NativeMusicHub {
                   && probeAudioStream(
                      var30, "com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12L; en_US; Quest 3; Build/SQ3A.220605.009.A1) gzip"
                   )) {
-                  LyricsNebula.LOG
+                  Nebula.LOG
                      .info(
-                        "[LyricsNebula-Music] Resolved direct YT stream ({} {}, itag={}) untuk videoId={}",
+                        "[Nebula-Music] Resolved direct YT stream ({} {}, itag={}) untuk videoId={}",
                         new Object[]{"ANDROID_VR", "1.60.19", var15.itag, var0}
                      );
                   return new String[]{
@@ -4033,12 +4033,12 @@ public final class NativeMusicHub {
                   };
                }
 
-               LyricsNebula.LOG.warn("[LyricsNebula-Music] Probe stream YT itag={} gagal untuk videoId={}, picu fallback", new Object[]{var15.itag, var0});
+               Nebula.LOG.warn("[Nebula-Music] Probe stream YT itag={} gagal untuk videoId={}, picu fallback", new Object[]{var15.itag, var0});
             }
          }
       } catch (Throwable var24) {
          recordExceptionFailure(var24);
-         LyricsNebula.LOG.warn("[LyricsNebula-Music] InnerTube {} gagal untuk {}: {}", new Object[]{"ANDROID_VR", var0, var24.toString(), var24});
+         Nebula.LOG.warn("[Nebula-Music] InnerTube {} gagal untuk {}: {}", new Object[]{"ANDROID_VR", var0, var24.toString(), var24});
       }
 
       return null;
@@ -4351,7 +4351,7 @@ public final class NativeMusicHub {
 
          for (int var8 = 0; var8 < 5; var8++) {
             if (isDeprecatedPreviewUrl(var7) || isStreamUrlExpired(var7)) {
-               LyricsNebula.LOG.warn("[LyricsNebula-Music] Probe stream preview/expired diblokir url={}", var7);
+               Nebula.LOG.warn("[Nebula-Music] Probe stream preview/expired diblokir url={}", var7);
                return false;
             }
 
@@ -4397,12 +4397,12 @@ public final class NativeMusicHub {
                            boolean var21 = var15.length >= 4 && (var15[0] & 255) == 26 && var15[1] == 69 && (var15[2] & 255) == 223 && (var15[3] & 255) == 163
                               || var12.contains("webm");
                            if (var21) {
-                              LyricsNebula.LOG.warn("[LyricsNebula-Music] Probe stream WebM/Opus ditolak karena belum didukung decoder native untuk url={}", var7);
+                              Nebula.LOG.warn("[Nebula-Music] Probe stream WebM/Opus ditolak karena belum didukung decoder native untuk url={}", var7);
                               return false;
                            }
 
                            if (!var20 && var13 > 0L && var13 < 1000000L) {
-                              LyricsNebula.LOG.warn("[LyricsNebula-Music] Probe stream ditolak (< 1MB preview: {} B) untuk url={}", new Object[]{var13, var7});
+                              Nebula.LOG.warn("[Nebula-Music] Probe stream ditolak (< 1MB preview: {} B) untuk url={}", new Object[]{var13, var7});
                               return false;
                            }
 
@@ -4416,7 +4416,7 @@ public final class NativeMusicHub {
                   }
 
                   recordHttpFailure(var10);
-                  LyricsNebula.LOG.warn("[LyricsNebula-Music] Probe stream HTTP {} untuk url={}", new Object[]{var10, var7});
+                  Nebula.LOG.warn("[Nebula-Music] Probe stream HTTP {} untuk url={}", new Object[]{var10, var7});
                   return false;
                }
 
@@ -4429,7 +4429,7 @@ public final class NativeMusicHub {
                var7 = new URL(new URL(var7), var11).toString();
             } catch (Throwable var30) {
                recordExceptionFailure(var30);
-               LyricsNebula.LOG.warn("[LyricsNebula-Music] Probe stream gagal untuk url={}: {}", new Object[]{var7, var30.toString(), var30});
+               Nebula.LOG.warn("[Nebula-Music] Probe stream gagal untuk url={}: {}", new Object[]{var7, var30.toString(), var30});
                return false;
             } finally {
                if (var9 != null) {
@@ -4648,7 +4648,7 @@ public final class NativeMusicHub {
                   Files.copy(var1, var10, StandardCopyOption.REPLACE_EXISTING);
                   Files.move(var10, var9, StandardCopyOption.REPLACE_EXISTING);
                   Files.setLastModifiedTime(var9, FileTime.fromMillis(System.currentTimeMillis()));
-                  LyricsNebula.LOG.info("[LyricsNebula-Cache] Auto-cache tersimpan: {} ({} KB)", var9.getFileName().toString(), var4 / 1024L);
+                  Nebula.LOG.info("[Nebula-Cache] Auto-cache tersimpan: {} ({} KB)", var9.getFileName().toString(), var4 / 1024L);
                } finally {
                   try {
                      Files.deleteIfExists(var10);
@@ -4659,7 +4659,7 @@ public final class NativeMusicHub {
                int var11 = var3 != null ? Math.max(50, Math.min(2048, var3.autoCacheMaxMb)) : 500;
                pruneAudioCacheIfNeeded(var6, var11 * 1024L * 1024L, 100);
             } catch (Throwable var20) {
-               LyricsNebula.LOG.debug("[LyricsNebula-Cache] Gagal menyimpan auto-cache '{}': {}", new Object[]{var0.title, var20.toString()});
+               Nebula.LOG.debug("[Nebula-Cache] Gagal menyimpan auto-cache '{}': {}", new Object[]{var0.title, var20.toString()});
             }
          }
       }
@@ -4730,17 +4730,17 @@ public final class NativeMusicHub {
       } catch (Throwable var3) {
       }
 
-      var0.add(Paths.get("/sdcard/Download/LyricsNebula"));
-      var0.add(Paths.get("/storage/emulated/0/Download/LyricsNebula"));
+      var0.add(Paths.get("/sdcard/Download/Nebula"));
+      var0.add(Paths.get("/storage/emulated/0/Download/Nebula"));
       var0.add(Paths.get("/storage/emulated/0/Music"));
       var0.add(Paths.get("/sdcard/Music"));
       var0.add(Paths.get("/storage/emulated/0/Download"));
       var0.add(Paths.get("/sdcard/Download"));
-      var0.add(Paths.get("/storage/emulated/0/LyricsNebula/Music"));
-      var0.add(Paths.get("/sdcard/LyricsNebula/Music"));
+      var0.add(Paths.get("/storage/emulated/0/Nebula/Music"));
+      var0.add(Paths.get("/sdcard/Nebula/Music"));
 
       try {
-         var0.add(FabricLoader.getInstance().getGameDir().resolve("lyricsnebula-downloads"));
+         var0.add(FabricLoader.getInstance().getGameDir().resolve("nebula-downloads"));
       } catch (Throwable var2) {
       }
 
@@ -5072,7 +5072,7 @@ public final class NativeMusicHub {
                      tripHostBreaker(var6, 300000L, "HTTP " + var12);
                   }
 
-                  LyricsNebula.LOG.warn("[LyricsNebula-Music] HTTP GET {} untuk url={}", new Object[]{var12, var6});
+                  Nebula.LOG.warn("[Nebula-Music] HTTP GET {} untuk url={}", new Object[]{var12, var6});
                   return new NativeMusicHub.HttpCallResult(var12, "");
                }
 
@@ -5102,7 +5102,7 @@ public final class NativeMusicHub {
             var6 = new URL(new URL(var6), var13).toString();
          } catch (Throwable var29) {
             recordExceptionFailure(var29);
-            LyricsNebula.LOG.warn("[LyricsNebula-Music] HTTP GET gagal untuk url={}: {}", new Object[]{var6, var29.toString(), var29});
+            Nebula.LOG.warn("[Nebula-Music] HTTP GET gagal untuk url={}: {}", new Object[]{var6, var29.toString(), var29});
             return new NativeMusicHub.HttpCallResult(-1, "");
          } finally {
             if (var11 != null) {
@@ -5195,7 +5195,7 @@ public final class NativeMusicHub {
             } catch (Throwable var34) {
             }
 
-            LyricsNebula.LOG.warn("[LyricsNebula-Music] HTTP POST {} untuk url={} (client={} {}): {}", new Object[]{var38, var0, var3, var4, var39});
+            Nebula.LOG.warn("[Nebula-Music] HTTP POST {} untuk url={} (client={} {}): {}", new Object[]{var38, var0, var3, var4, var39});
             return "";
          } else {
             String var10 = var6.getContentEncoding();
@@ -5216,7 +5216,7 @@ public final class NativeMusicHub {
          }
       } catch (Throwable var36) {
          recordExceptionFailure(var36);
-         LyricsNebula.LOG.warn("[LyricsNebula-Music] HTTP POST gagal untuk url={}: {}", new Object[]{var0, var36.toString(), var36});
+         Nebula.LOG.warn("[Nebula-Music] HTTP POST gagal untuk url={}: {}", new Object[]{var0, var36.toString(), var36});
          return "";
       } finally {
          if (var6 != null) {
@@ -5260,7 +5260,7 @@ public final class NativeMusicHub {
                tripHostBreaker(var0, 300000L, "HTTP " + var30);
             }
 
-            LyricsNebula.LOG.warn("[LyricsNebula-Music] HTTP POST {} untuk url={}", new Object[]{var30, var0});
+            Nebula.LOG.warn("[Nebula-Music] HTTP POST {} untuk url={}", new Object[]{var30, var0});
             return "";
          } else {
             String var8 = var4.getContentEncoding();
@@ -5281,7 +5281,7 @@ public final class NativeMusicHub {
          }
       } catch (Throwable var28) {
          recordExceptionFailure(var28);
-         LyricsNebula.LOG.warn("[LyricsNebula-Music] HTTP POST gagal untuk url={}: {}", new Object[]{var0, var28.toString(), var28});
+         Nebula.LOG.warn("[Nebula-Music] HTTP POST gagal untuk url={}: {}", new Object[]{var0, var28.toString(), var28});
          return "";
       } finally {
          if (var4 != null) {

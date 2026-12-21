@@ -1,6 +1,6 @@
 package dev.nebula.render;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.config.NebulaConfig;
 import dev.nebula.gui.theme.ThemeRenderer;
@@ -1117,12 +1117,12 @@ public final class Gfx {
       W3 = new float[3];
       wUsed = new HashSet<>();
       SEGS = new Gfx.Seg[]{new Gfx.Seg(), new Gfx.Seg(), new Gfx.Seg(), new Gfx.Seg(), new Gfx.Seg(), new Gfx.Seg()};
-      ROUND = LyricsNebula.id("textures/gui/shape/round.png");
-      RING = LyricsNebula.id("textures/gui/shape/ring.png");
-      SOFT = LyricsNebula.id("textures/gui/shape/soft.png");
-      DOT = LyricsNebula.id("textures/gui/shape/dot.png");
-      GLOW = LyricsNebula.id("textures/gui/shape/glow.png");
-      BAND = LyricsNebula.id("textures/gui/shape/band.png");
+      ROUND = Nebula.id("textures/gui/shape/round.png");
+      RING = Nebula.id("textures/gui/shape/ring.png");
+      SOFT = Nebula.id("textures/gui/shape/soft.png");
+      DOT = Nebula.id("textures/gui/shape/dot.png");
+      GLOW = Nebula.id("textures/gui/shape/glow.png");
+      BAND = Nebula.id("textures/gui/shape/band.png");
    }
 
    private static final class Seg {

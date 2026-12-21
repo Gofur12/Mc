@@ -1,6 +1,6 @@
 package dev.nebula.render;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -26,7 +26,7 @@ public final class Fonts {
       new Fonts.LyricFont("bebas", "Bebas Neue"),
       new Fonts.LyricFont("fredoka", "Fredoka"),
       new Fonts.LyricFont("comfortaa", "Comfortaa"),
-      new Fonts.LyricFont("lyricsnebula_script", "Lyrics Nebula Script"),
+      new Fonts.LyricFont("nebula_script", "Lyrics Nebula Script"),
       new Fonts.LyricFont("kaushan", "Kaushan Script"),
       new Fonts.LyricFont("pacifico", "Pacifico"),
       new Fonts.LyricFont("yellowtail", "Yellowtail"),
@@ -63,7 +63,7 @@ public final class Fonts {
       Map.entry("grandhotel", 0.348F),
       Map.entry("greatvibes", 0.354F),
       Map.entry("kaushan", 0.367F),
-      Map.entry("lyricsnebula_script", 0.367F),
+      Map.entry("nebula_script", 0.367F),
       Map.entry("marck", 0.315F),
       Map.entry("norican", 0.35F),
       Map.entry("outfit", 0.357F),
@@ -86,7 +86,7 @@ public final class Fonts {
       Map.entry("grandhotel", new float[]{0.75F, 0.393F}),
       Map.entry("greatvibes", new float[]{0.807F, 0.357F}),
       Map.entry("kaushan", new float[]{0.742F, 0.475F}),
-      Map.entry("lyricsnebula_script", new float[]{0.742F, 0.475F}),
+      Map.entry("nebula_script", new float[]{0.742F, 0.475F}),
       Map.entry("marck", new float[]{0.637F, 0.372F}),
       Map.entry("norican", new float[]{0.74F, 0.41F}),
       Map.entry("outfit", new float[]{0.7F, 0.48F}),
@@ -145,7 +145,7 @@ public final class Fonts {
                return var2;
             }
 
-            class_2960 var3 = LyricsNebula.id(var0);
+            class_2960 var3 = Nebula.id(var0);
             class_2583 var4 = class_2583.field_24360.method_27704(new class_11721(var3));
             STYLE_CACHE.put(var0, var4);
             return var4;

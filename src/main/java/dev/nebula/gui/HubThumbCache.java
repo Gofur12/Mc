@@ -1,6 +1,6 @@
 package dev.nebula.gui;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.render.Gfx;
 import dev.nebula.util.Col;
 import java.awt.image.BufferedImage;
@@ -52,12 +52,12 @@ public final class HubThumbCache {
    private static final Pattern ITUNES_SIZE_PAT = Pattern.compile("\\b\\d+x\\d+bb\\b");
    private static final int[] ROUND_ALPHA_MASK_48 = buildAlphaMask(48);
    private static final ExecutorService EXEC = Executors.newFixedThreadPool(6, var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-HubThumb");
+      Thread var1 = new Thread(var0, "Nebula-HubThumb");
       var1.setDaemon(true);
       return var1;
    });
    private static final ExecutorService HTTP_EXEC = Executors.newCachedThreadPool(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-HubThumbHttp");
+      Thread var1 = new Thread(var0, "Nebula-HubThumbHttp");
       var1.setDaemon(true);
       return var1;
    });
@@ -293,7 +293,7 @@ public final class HubThumbCache {
    private static HubThumbCache.ThumbEntry uploadTexture(String var0, int[] var1) {
       try {
          int var2 = SLOT_GEN.incrementAndGet();
-         class_2960 var3 = LyricsNebula.id("dynamic/hub_thumb_" + var2);
+         class_2960 var3 = Nebula.id("dynamic/hub_thumb_" + var2);
          class_1011 var4 = new class_1011(48, 48, false);
 
          for (int var5 = 0; var5 < 48; var5++) {
@@ -305,7 +305,7 @@ public final class HubThumbCache {
          }
 
          class_1060 var10 = class_310.method_1551().method_1531();
-         var10.method_4616(var3, new class_1043(() -> "lyricsnebula hub thumb " + var2, var4));
+         var10.method_4616(var3, new class_1043(() -> "nebula hub thumb " + var2, var4));
          HubThumbCache.ThumbEntry var11 = new HubThumbCache.ThumbEntry(var3, 48);
          TEXTURES.put(var0, var11);
 

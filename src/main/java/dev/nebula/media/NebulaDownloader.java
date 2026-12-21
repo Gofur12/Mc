@@ -1,6 +1,6 @@
 package dev.nebula.media;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.IOException;
@@ -26,12 +26,12 @@ import net.fabricmc.loader.api.FabricLoader;
 
 public final class NebulaDownloader {
    private static final ExecutorService EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-Downloader");
+      Thread var1 = new Thread(var0, "Nebula-Downloader");
       var1.setDaemon(true);
       return var1;
    });
    private static final ExecutorService INDEX_EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-DownloadIndex");
+      Thread var1 = new Thread(var0, "Nebula-DownloadIndex");
       var1.setDaemon(true);
       return var1;
    });
@@ -173,9 +173,9 @@ public final class NebulaDownloader {
       }
 
       for (Path var5 : new Path[]{
-         Paths.get("/storage/emulated/0/Download/LyricsNebula"),
-         Paths.get("/sdcard/Download/LyricsNebula"),
-         FabricLoader.getInstance().getGameDir().resolve("lyricsnebula-downloads")
+         Paths.get("/storage/emulated/0/Download/Nebula"),
+         Paths.get("/sdcard/Download/Nebula"),
+         FabricLoader.getInstance().getGameDir().resolve("nebula-downloads")
       }) {
          try {
             Files.createDirectories(var5);
@@ -194,7 +194,7 @@ public final class NebulaDownloader {
          }
       }
 
-      Path var14 = FabricLoader.getInstance().getGameDir().resolve("lyricsnebula-downloads");
+      Path var14 = FabricLoader.getInstance().getGameDir().resolve("nebula-downloads");
 
       try {
          Files.createDirectories(var14);
@@ -275,7 +275,7 @@ public final class NebulaDownloader {
                      statusMessage = "Sudah tersimpan: " + var0.title;
                   } catch (Throwable var18) {
                      cachedDownloadDir = null;
-                     LyricsNebula.LOG.warn("[LyricsNebula] Download failed for {}: {}", new Object[]{var0.title, var18.toString()});
+                     Nebula.LOG.warn("[Nebula] Download failed for {}: {}", new Object[]{var0.title, var18.toString()});
                      statusMessage = "Gagal unduh: " + var0.title;
                      return;
                   } finally {

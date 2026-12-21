@@ -1,6 +1,6 @@
 package dev.nebula.media;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import java.nio.charset.StandardCharsets;
@@ -20,7 +20,7 @@ import net.fabricmc.loader.api.FabricLoader;
 public final class PlaylistManager {
    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
    private static final ExecutorService IO_EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-PlaylistIO");
+      Thread var1 = new Thread(var0, "Nebula-PlaylistIO");
       var1.setDaemon(true);
       return var1;
    });
@@ -44,7 +44,7 @@ public final class PlaylistManager {
          Throwable var1 = var4;
 
          try {
-            LyricsNebula.LOG.warn("[LyricsNebula] Gagal menjadwalkan load playlist awal, fallback sinkron", var1);
+            Nebula.LOG.warn("[Nebula] Gagal menjadwalkan load playlist awal, fallback sinkron", var1);
          } catch (Throwable var3) {
          }
 
@@ -62,13 +62,13 @@ public final class PlaylistManager {
       try {
          FabricLoader var1 = FabricLoader.getInstance();
          if (var1 != null && var1.getConfigDir() != null) {
-            var0 = var1.getConfigDir().resolve("lyricsnebula");
+            var0 = var1.getConfigDir().resolve("nebula");
          }
       } catch (Throwable var3) {
       }
 
       if (var0 == null) {
-         var0 = Paths.get("config", "lyricsnebula");
+         var0 = Paths.get("config", "nebula");
       }
 
       try {
@@ -161,7 +161,7 @@ public final class PlaylistManager {
                Throwable var3 = var12;
 
                try {
-                  LyricsNebula.LOG.warn("[LyricsNebula] Gagal memuat playlists.json", var3);
+                  Nebula.LOG.warn("[Nebula] Gagal memuat playlists.json", var3);
                } catch (Throwable var11) {
                }
             }
@@ -196,7 +196,7 @@ public final class PlaylistManager {
          Throwable var3 = var7;
 
          try {
-            LyricsNebula.LOG.warn("[LyricsNebula] Gagal serialisasi playlists.json", var3);
+            Nebula.LOG.warn("[Nebula] Gagal serialisasi playlists.json", var3);
          } catch (Throwable var5) {
          }
 
@@ -236,7 +236,7 @@ public final class PlaylistManager {
             Throwable var1x = var11;
 
             try {
-               LyricsNebula.LOG.warn("[LyricsNebula] Gagal menyimpan playlists.json", var1x);
+               Nebula.LOG.warn("[Nebula] Gagal menyimpan playlists.json", var1x);
             } catch (Throwable var7x) {
             }
          }

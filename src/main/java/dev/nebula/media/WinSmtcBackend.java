@@ -1,6 +1,6 @@
 package dev.nebula.media;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.NebulaConfig;
 import com.sun.jna.Memory;
 import com.sun.jna.Pointer;
@@ -14,7 +14,7 @@ public final class WinSmtcBackend implements MediaBackend {
    private Pointer manager;
    private Pointer session;
    private boolean failed;
-   private String status = "lyricsnebula.status.searching";
+   private String status = "nebula.status.searching";
    private int repeat = -1;
 
    @Override
@@ -49,7 +49,7 @@ public final class WinSmtcBackend implements MediaBackend {
             }
          }
       } catch (Throwable var3) {
-         LyricsNebula.LOG.warn("Windows media controls unavailable", var3);
+         Nebula.LOG.warn("Windows media controls unavailable", var3);
          this.failed = true;
          return false;
       }
@@ -100,7 +100,7 @@ public final class WinSmtcBackend implements MediaBackend {
    @Override
    public Track poll(NebulaConfig.Source var1) {
       if (!this.ensureManager()) {
-         this.status = "lyricsnebula.status.unsupported";
+         this.status = "nebula.status.unsupported";
          return null;
       }
 
@@ -142,7 +142,7 @@ public final class WinSmtcBackend implements MediaBackend {
       Com.release(this.session);
       this.session = var2;
       if (var2 == null) {
-         this.status = var1 == NebulaConfig.Source.SPOTIFY ? "lyricsnebula.status.open_spotify" : "lyricsnebula.status.nothing";
+         this.status = var1 == NebulaConfig.Source.SPOTIFY ? "nebula.status.open_spotify" : "nebula.status.nothing";
          return null;
       }
 
@@ -167,7 +167,7 @@ public final class WinSmtcBackend implements MediaBackend {
       }
 
       if (var45.isEmpty()) {
-         this.status = "lyricsnebula.status.nothing";
+         this.status = "nebula.status.nothing";
          return null;
       }
 
@@ -207,7 +207,7 @@ public final class WinSmtcBackend implements MediaBackend {
       }
 
       boolean var49 = var3 == 4;
-      this.status = var49 ? "lyricsnebula.status.playing" : "lyricsnebula.status.paused";
+      this.status = var49 ? "nebula.status.playing" : "nebula.status.paused";
       String var20 = isSpotify(var4) ? "Spotify" : (!isYtMusic(var4) && var1 != NebulaConfig.Source.YTMUSIC ? (isBrowser(var4) ? "Browser" : var4) : "YT Music");
       if (!isSpotify(var4)) {
          String[] var50 = TitleCleaner.splitYoutube(var45, var46);

@@ -1,6 +1,6 @@
 package dev.nebula.render;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import java.awt.Font;
 import java.awt.font.FontRenderContext;
@@ -44,7 +44,7 @@ public final class CustomFonts {
          if (!Files.exists(var1)) {
             Files.writeString(
                var1,
-               "Put .ttf font files in this folder, then press \"Reload fonts\" in the LyricsNebula menu (Style tab).\nFree fonts: https://fonts.google.com  -  https://www.dafont.com\nOnly TrueType (.ttf) works. Some .otf fonts are TrueType inside: rename them to .ttf to try.\n",
+               "Put .ttf font files in this folder, then press \"Reload fonts\" in the Nebula menu (Style tab).\nFree fonts: https://fonts.google.com  -  https://www.dafont.com\nOnly TrueType (.ttf) works. Some .otf fonts are TrueType inside: rename them to .ttf to try.\n",
                StandardCharsets.UTF_8
             );
          }
@@ -79,12 +79,12 @@ public final class CustomFonts {
 
       try {
          deleteTree(var1);
-         Path var3 = var1.resolve("assets/lyricsnebula/font");
+         Path var3 = var1.resolve("assets/nebula/font");
          Path var4 = var3.resolve("custom");
          Files.createDirectories(var4);
          Files.writeString(
             var1.resolve("pack.mcmeta"),
-            "{\"pack\": {\"description\": \"LyricsNebula custom fonts\", \"min_format\": 75, \"max_format\": 999}}\n",
+            "{\"pack\": {\"description\": \"Nebula custom fonts\", \"min_format\": 75, \"max_format\": 999}}\n",
             StandardCharsets.UTF_8
          );
 
@@ -133,7 +133,7 @@ public final class CustomFonts {
                      }
                      break;
                   } catch (Throwable var24) {
-                     LyricsNebula.LOG.warn("Skipping font {} (not a TrueType font?)", var10);
+                     Nebula.LOG.warn("Skipping font {} (not a TrueType font?)", var10);
                   }
                }
             }
@@ -141,7 +141,7 @@ public final class CustomFonts {
             Files.copy(var6, var4.resolve(var9 + ".ttf"));
             Files.writeString(
                var3.resolve(var9 + ".json"),
-               "{\"providers\": [\n  {\"type\": \"ttf\", \"file\": \"lyricsnebula:custom/%s.ttf\", \"size\": 16.0, \"oversample\": 2.0, \"shift\": [0.0, 0.0]},\n  {\"type\": \"reference\", \"id\": \"minecraft:include/default\"},\n  {\"type\": \"reference\", \"id\": \"minecraft:include/unifont\"}\n]}\n"
+               "{\"providers\": [\n  {\"type\": \"ttf\", \"file\": \"nebula:custom/%s.ttf\", \"size\": 16.0, \"oversample\": 2.0, \"shift\": [0.0, 0.0]},\n  {\"type\": \"reference\", \"id\": \"minecraft:include/default\"},\n  {\"type\": \"reference\", \"id\": \"minecraft:include/unifont\"}\n]}\n"
                   .formatted(var9),
                StandardCharsets.UTF_8
             );
@@ -149,7 +149,7 @@ public final class CustomFonts {
             SHIFT.put(var9, Math.max(0.1F, Math.min(0.6F, var8)));
          }
       } catch (Throwable var25) {
-         LyricsNebula.LOG.warn("Could not build the custom font pack", var25);
+         Nebula.LOG.warn("Could not build the custom font pack", var25);
       }
 
       Fonts.clearCaches();
@@ -168,7 +168,7 @@ public final class CustomFonts {
    public static class_3285 source() {
       return var0 -> {
          rebuild();
-         class_9224 var1 = new class_9224("lyricsnebula_fonts", class_2561.method_43470("LyricsNebula fonts"), class_5352.field_25348, Optional.empty());
+         class_9224 var1 = new class_9224("nebula_fonts", class_2561.method_43470("Nebula fonts"), class_5352.field_25348, Optional.empty());
          class_3288 var2 = class_3288.method_45275(var1, new class_8619(packDir()), class_3264.field_14188, new class_9225(true, class_3289.field_14280, false));
          if (var2 != null) {
             var0.accept(var2);

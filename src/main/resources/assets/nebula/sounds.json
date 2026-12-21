@@ -2,7 +2,7 @@
   "ui.click": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui/click",
+        "name": "nebula:ui/click",
         "stream": false
       }
     ]
@@ -10,7 +10,7 @@
   "ui.close": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui/close",
+        "name": "nebula:ui/close",
         "stream": false
       }
     ]
@@ -18,7 +18,7 @@
   "ui.hover": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui/hover",
+        "name": "nebula:ui/hover",
         "stream": false
       }
     ]
@@ -26,7 +26,7 @@
   "ui.open": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui/open",
+        "name": "nebula:ui/open",
         "stream": false
       }
     ]
@@ -34,7 +34,7 @@
   "ui.slider": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui/slider",
+        "name": "nebula:ui/slider",
         "stream": false
       }
     ]
@@ -42,7 +42,7 @@
   "ui.song": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui/song",
+        "name": "nebula:ui/song",
         "stream": false
       }
     ]
@@ -50,7 +50,7 @@
   "ui.tab": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui/tab",
+        "name": "nebula:ui/tab",
         "stream": false
       }
     ]
@@ -58,7 +58,7 @@
   "ui.toggle_off": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui/toggle_off",
+        "name": "nebula:ui/toggle_off",
         "stream": false
       }
     ]
@@ -66,7 +66,7 @@
   "ui.toggle_on": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui/toggle_on",
+        "name": "nebula:ui/toggle_on",
         "stream": false
       }
     ]
@@ -74,7 +74,7 @@
   "ui.serious.click": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui_serious/click",
+        "name": "nebula:ui_serious/click",
         "stream": false
       }
     ]
@@ -82,7 +82,7 @@
   "ui.serious.tab": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui_serious/tab",
+        "name": "nebula:ui_serious/tab",
         "stream": false
       }
     ]
@@ -90,7 +90,7 @@
   "ui.serious.toggle_on": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui_serious/toggle_on",
+        "name": "nebula:ui_serious/toggle_on",
         "stream": false
       }
     ]
@@ -98,7 +98,7 @@
   "ui.serious.toggle_off": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui_serious/toggle_off",
+        "name": "nebula:ui_serious/toggle_off",
         "stream": false
       }
     ]
@@ -106,7 +106,7 @@
   "ui.serious.song": {
     "sounds": [
       {
-        "name": "lyricsnebula:ui_serious/song",
+        "name": "nebula:ui_serious/song",
         "stream": false
       }
     ]

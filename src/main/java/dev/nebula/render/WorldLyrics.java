@@ -500,7 +500,7 @@ public final class WorldLyrics {
             if (var14) {
                try {
                   var19 = RenderSystem.getShaderFog();
-                  class_758 var20 = ((GameRendererAccessor)var5.field_1773).lyricsnebula$fogRenderer();
+                  class_758 var20 = ((GameRendererAccessor)var5.field_1773).nebula$fogRenderer();
                   RenderSystem.setShaderFog(var20.method_71109(class_4596.field_60101));
                } catch (Throwable var52) {
                   var19 = null;

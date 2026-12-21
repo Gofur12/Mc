@@ -1,6 +1,6 @@
 package dev.nebula.media;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.config.NebulaConfig;
 import com.sun.jna.Memory;
@@ -33,7 +33,7 @@ public final class AppVolume {
       "waterfox.exe"
    );
    private static final ExecutorService EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula volume");
+      Thread var1 = new Thread(var0, "Nebula volume");
       var1.setDaemon(true);
       return var1;
    });
@@ -145,7 +145,7 @@ public final class AppVolume {
          ole32.getFunction("CoInitializeEx").invokeInt(new Object[]{null, 0});
          return true;
       } catch (Throwable var1) {
-         LyricsNebula.LOG.warn("App volume unavailable", var1);
+         Nebula.LOG.warn("App volume unavailable", var1);
          failed = true;
          return false;
       }
@@ -261,7 +261,7 @@ public final class AppVolume {
                return;
             }
          } catch (Throwable var24) {
-            LyricsNebula.LOG.debug("App volume failed", var24);
+            Nebula.LOG.debug("App volume failed", var24);
             lastRead = System.currentTimeMillis();
             return;
          } finally {

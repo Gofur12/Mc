@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "ttf",
-      "file": "lyricsnebula:ttf/marck.ttf",
+      "file": "nebula:ttf/marck.ttf",
       "size": 9.25,
       "oversample": 3.0,
       "shift": [
@@ -12,7 +12,7 @@
     },
     {
       "type": "ttf",
-      "file": "lyricsnebula:ttf/arabic.ttf",
+      "file": "nebula:ttf/arabic.ttf",
       "size": 9.25,
       "oversample": 3.0,
       "shift": [

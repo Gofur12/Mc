@@ -1,6 +1,6 @@
 package dev.nebula.render;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.config.NebulaConfig;
 import dev.nebula.gui.CoverArt;
@@ -30,9 +30,9 @@ import net.minecraft.class_640;
 import net.minecraft.class_332;
 
 public final class TopBar {
-   private static final class_2960 SPOTIFY = LyricsNebula.id("textures/gui/logos/spotify.png");
-   private static final class_2960 YOUTUBE = LyricsNebula.id("textures/gui/logos/youtube.png");
-   private static final class_2960 YTMUSIC = LyricsNebula.id("textures/gui/logos/ytmusic.png");
+   private static final class_2960 SPOTIFY = Nebula.id("textures/gui/logos/spotify.png");
+   private static final class_2960 YOUTUBE = Nebula.id("textures/gui/logos/youtube.png");
+   private static final class_2960 YTMUSIC = Nebula.id("textures/gui/logos/ytmusic.png");
    private static final int OBSIDIAN_BG_TOP = -267645419;
    private static final int OBSIDIAN_BG_BOT = -367913438;
    private static final int OBSIDIAN_GOLD_RIM = -858215352;
@@ -459,7 +459,7 @@ public final class TopBar {
          String var61 = var23 != null && var23.sourceApp != null && !var23.sourceApp.isEmpty() ? var23.sourceApp : var22.connectingSource();
          String var62 = var23 != null && var23.title != null && !var23.title.isEmpty()
             ? var23.title
-            : (!var30.isEmpty() ? var30 : class_1074.method_4662("lyricsnebula.topbar.preview_title", NO_ARGS));
+            : (!var30.isEmpty() ? var30 : class_1074.method_4662("nebula.topbar.preview_title", NO_ARGS));
          String var63 = "";
          if (!var63.equals(cachedRawReqName)) {
             cachedRawReqName = var63;
@@ -475,7 +475,7 @@ public final class TopBar {
          String var64 = cachedReqTag;
          String var65 = var23 != null && var23.artist != null && !var23.artist.isEmpty()
             ? var23.artist
-            : class_1074.method_4662("lyricsnebula.topbar.no_artist", NO_ARGS);
+            : class_1074.method_4662("nebula.topbar.no_artist", NO_ARGS);
          if (!var65.equals(cachedArtistBase) || !var64.equals(cachedArtistReqTag)) {
             cachedArtistBase = var65;
             cachedArtistReqTag = var64;
@@ -508,9 +508,9 @@ public final class TopBar {
          } else if (var27 && !var68) {
             var72 = var23 != null && !NativeAudioPlayer.get().isActive() ? "Buffering " + var61 : "Memuat audio...";
          } else if (!var67 && phase == TopBar.Phase.PAUSED) {
-            var72 = class_1074.method_4662("lyricsnebula.topbar.paused", NO_ARGS);
+            var72 = class_1074.method_4662("nebula.topbar.paused", NO_ARGS);
          } else if (!var67 && phase == TopBar.Phase.RESUMED) {
-            var72 = class_1074.method_4662("lyricsnebula.topbar.resumed", NO_ARGS);
+            var72 = class_1074.method_4662("nebula.topbar.resumed", NO_ARGS);
          }
 
          String var73;

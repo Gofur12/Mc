@@ -70,12 +70,12 @@ final class Pages {
    private static String nebulaKeyNotice = "";
    private static boolean nebulaKeyNoticeErr;
    private static final String[] STYLE_KEYS = new String[]{
-      "lyricsnebula.style.floating",
-      "lyricsnebula.style.world_3d",
-      "lyricsnebula.style.kinetic",
-      "lyricsnebula.style.collage_pop",
-      "lyricsnebula.style.sticker_pulse",
-      "lyricsnebula.style.sparkle_drift"
+      "nebula.style.floating",
+      "nebula.style.world_3d",
+      "nebula.style.kinetic",
+      "nebula.style.collage_pop",
+      "nebula.style.sticker_pulse",
+      "nebula.style.sparkle_drift"
    };
 
    private Pages() {
@@ -146,19 +146,19 @@ final class Pages {
          new Ui.Card()
             .add(
                new Ui.Button(
-                  "lyricsnebula.opt.open_player",
-                  "lyricsnebula.opt.open_player.desc",
-                  () -> Ui.tr("lyricsnebula.button.open"),
+                  "nebula.opt.open_player",
+                  "nebula.opt.open_player.desc",
+                  () -> Ui.tr("nebula.button.open"),
                   "music",
                   true,
                   () -> class_310.method_1551().method_1507(new PlayerScreen())
                )
             )
       );
-      var0.add(new Ui.Section("lyricsnebula.section.quick"));
+      var0.add(new Ui.Section("nebula.section.quick"));
       Ui.Card var3 = new Ui.Card()
-         .add(new Ui.Toggle("lyricsnebula.opt.enabled", "lyricsnebula.opt.enabled.desc", () -> c().enabled, var0x -> c().enabled = var0x))
-         .add(new Ui.Toggle("lyricsnebula.opt.lyrics_on", "lyricsnebula.opt.lyrics_on.desc", () -> c().lyricsOn, var0x -> {
+         .add(new Ui.Toggle("nebula.opt.enabled", "nebula.opt.enabled.desc", () -> c().enabled, var0x -> c().enabled = var0x))
+         .add(new Ui.Toggle("nebula.opt.lyrics_on", "nebula.opt.lyrics_on.desc", () -> c().lyricsOn, var0x -> {
             c().lyricsOn = var0x;
             WorldLyrics.clear();
             KineticLyrics.clear();
@@ -167,7 +167,7 @@ final class Pages {
             SparkleDriftLyrics.clear();
          }))
          .add(styleSelector(var2, false))
-         .add(new Ui.Toggle("lyricsnebula.opt.sky_follow", "lyricsnebula.opt.sky_follow.desc", () -> c().skyFollow, var0x -> c().skyFollow = var0x));
+         .add(new Ui.Toggle("nebula.opt.sky_follow", "nebula.opt.sky_follow.desc", () -> c().skyFollow, var0x -> c().skyFollow = var0x));
       if (c().lyricsStyle == NebulaConfig.LyricsStyle.WORLD_3D) {
          addWorld3dOptions(var3, var2);
       } else if (c().lyricsStyle == NebulaConfig.LyricsStyle.KINETIC) {
@@ -181,33 +181,33 @@ final class Pages {
       }
 
       var0.add(
-         var3.add(new Ui.Slider("lyricsnebula.opt.scale", 0.4, 2.5, 0.05, () -> c().lyricsScale, var0x -> c().lyricsScale = (float)var0x, Pages::mult))
-            .add(new Ui.Toggle("lyricsnebula.opt.top_bar", "lyricsnebula.opt.top_bar.desc", () -> c().showTopBar || c().showTopbarIsland, var0x -> {
+         var3.add(new Ui.Slider("nebula.opt.scale", 0.4, 2.5, 0.05, () -> c().lyricsScale, var0x -> c().lyricsScale = (float)var0x, Pages::mult))
+            .add(new Ui.Toggle("nebula.opt.top_bar", "nebula.opt.top_bar.desc", () -> c().showTopBar || c().showTopbarIsland, var0x -> {
                c().showTopBar = var0x;
                c().showTopbarIsland = var0x;
             }))
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.top_bar_shape",
-                  "lyricsnebula.opt.top_bar_shape.desc",
-                  new String[]{"lyricsnebula.topbar.shape.island", "lyricsnebula.topbar.shape.notch"},
+                  "nebula.opt.top_bar_shape",
+                  "nebula.opt.top_bar_shape.desc",
+                  new String[]{"nebula.topbar.shape.island", "nebula.topbar.shape.notch"},
                   () -> c().topBarShape.ordinal(),
                   var0x -> c().topBarShape = NebulaConfig.TopBarShape.values()[var0x]
                )
             )
-            .add(new Ui.Toggle("lyricsnebula.opt.chroma", "lyricsnebula.opt.chroma.desc", () -> c().chroma, var0x -> c().chroma = var0x))
+            .add(new Ui.Toggle("nebula.opt.chroma", "nebula.opt.chroma.desc", () -> c().chroma, var0x -> c().chroma = var0x))
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.chroma_color",
+                  "nebula.opt.chroma_color",
                   null,
-                  Arrays.stream(Chroma.COLORS).map(var0x -> "lyricsnebula.chroma." + var0x).toArray(String[]::new),
+                  Arrays.stream(Chroma.COLORS).map(var0x -> "nebula.chroma." + var0x).toArray(String[]::new),
                   () -> c().chromaColor,
                   var0x -> c().chromaColor = var0x
                )
             )
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.music_volume",
+                  "nebula.opt.music_volume",
                   0.0,
                   1.0,
                   0.01,
@@ -221,8 +221,8 @@ final class Pages {
    }
 
    private static void lyrics(List<Ui.Widget> var0, NebulaHubScreen var1) {
-      var0.add(new Ui.Section("lyricsnebula.section.general"));
-      var0.add(new Ui.Card().add(new Ui.Toggle("lyricsnebula.opt.lyrics_on", "lyricsnebula.opt.lyrics_on.desc", () -> c().lyricsOn, var0x -> {
+      var0.add(new Ui.Section("nebula.section.general"));
+      var0.add(new Ui.Card().add(new Ui.Toggle("nebula.opt.lyrics_on", "nebula.opt.lyrics_on.desc", () -> c().lyricsOn, var0x -> {
          c().lyricsOn = var0x;
          WorldLyrics.clear();
          KineticLyrics.clear();
@@ -230,25 +230,25 @@ final class Pages {
          StickerPulseLyrics.clear();
          SparkleDriftLyrics.clear();
       })).add(styleSelector(var1, true)));
-      var0.add(new Ui.Section("lyricsnebula.section.size"));
+      var0.add(new Ui.Section("nebula.section.size"));
       Ui.Card var2 = new Ui.Card()
          .add(
             new Ui.Button(
-               "lyricsnebula.opt.hud_move_2d",
-               "lyricsnebula.opt.hud_move_2d.desc",
-               () -> Ui.tr("lyricsnebula.button.open"),
+               "nebula.opt.hud_move_2d",
+               "nebula.opt.hud_move_2d.desc",
+               () -> Ui.tr("nebula.button.open"),
                "move",
                true,
                () -> class_310.method_1551().method_1507(new HudEditorScreen(var1))
             )
          )
-         .add(new Ui.Slider("lyricsnebula.opt.scale", 0.4, 2.5, 0.05, () -> c().lyricsScale, var0x -> c().lyricsScale = (float)var0x, Pages::mult));
+         .add(new Ui.Slider("nebula.opt.scale", 0.4, 2.5, 0.05, () -> c().lyricsScale, var0x -> c().lyricsScale = (float)var0x, Pages::mult));
       if (c().lyricsStyle == NebulaConfig.LyricsStyle.FLOATING) {
-         var2.add(new Ui.Slider("lyricsnebula.opt.distance", 0.4, 2.0, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult))
-            .add(new Ui.Toggle("lyricsnebula.opt.follow_view", "lyricsnebula.opt.follow_view.desc", () -> c().followView, var0x -> c().followView = var0x))
+         var2.add(new Ui.Slider("nebula.opt.distance", 0.4, 2.0, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult))
+            .add(new Ui.Toggle("nebula.opt.follow_view", "nebula.opt.follow_view.desc", () -> c().followView, var0x -> c().followView = var0x))
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.float_height",
+                  "nebula.opt.float_height",
                   -1.0,
                   4.0,
                   0.25,
@@ -262,7 +262,7 @@ final class Pages {
       if (c().lyricsStyle == NebulaConfig.LyricsStyle.SKY) {
          var2.add(
                new Ui.Slider(
-                  "lyricsnebula.opt.distance",
+                  "nebula.opt.distance",
                   30.0,
                   300.0,
                   10.0,
@@ -271,7 +271,7 @@ final class Pages {
                   var0x -> Math.round(var0x) + "m"
                )
             )
-            .add(new Ui.Toggle("lyricsnebula.opt.sky_words", "lyricsnebula.opt.sky_words.desc", () -> c().skyWords, var0x -> c().skyWords = var0x));
+            .add(new Ui.Toggle("nebula.opt.sky_words", "nebula.opt.sky_words.desc", () -> c().skyWords, var0x -> c().skyWords = var0x));
       }
 
       if (c().lyricsStyle == NebulaConfig.LyricsStyle.WORLD_3D) {
@@ -287,10 +287,10 @@ final class Pages {
       }
 
       var0.add(
-         var2.add(new Ui.Slider("lyricsnebula.opt.opacity", 0.2, 1.0, 0.05, () -> c().textOpacity, var0x -> c().textOpacity = (float)var0x, Pages::pct))
+         var2.add(new Ui.Slider("nebula.opt.opacity", 0.2, 1.0, 0.05, () -> c().textOpacity, var0x -> c().textOpacity = (float)var0x, Pages::pct))
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.max_lines",
+                  "nebula.opt.max_lines",
                   1.0,
                   3.0,
                   1.0,
@@ -300,28 +300,28 @@ final class Pages {
                )
             )
       );
-      var0.add(new Ui.Section("lyricsnebula.section.animation"));
+      var0.add(new Ui.Section("nebula.section.animation"));
       var0.add(
          new Ui.Card()
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.enter",
+                  "nebula.opt.enter",
                   null,
-                  new String[]{"lyricsnebula.enter.word", "lyricsnebula.enter.fade", "lyricsnebula.enter.rise", "lyricsnebula.enter.neon"},
+                  new String[]{"nebula.enter.word", "nebula.enter.fade", "nebula.enter.rise", "nebula.enter.neon"},
                   () -> c().enterAnim.ordinal(),
                   var0x -> c().enterAnim = NebulaConfig.EnterAnim.values()[var0x]
                )
             )
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.exit",
+                  "nebula.opt.exit",
                   null,
-                  new String[]{"lyricsnebula.exit.float_up", "lyricsnebula.exit.drift", "lyricsnebula.exit.fade"},
+                  new String[]{"nebula.exit.float_up", "nebula.exit.drift", "nebula.exit.fade"},
                   () -> c().exitAnim.ordinal(),
                   var0x -> c().exitAnim = NebulaConfig.ExitAnim.values()[var0x]
                )
             )
-            .add(new Ui.Slider("lyricsnebula.opt.anim_speed", 0.5, 2.0, 0.05, () -> c().animSpeed, var0x -> c().animSpeed = (float)var0x, Pages::mult))
+            .add(new Ui.Slider("nebula.opt.anim_speed", 0.5, 2.0, 0.05, () -> c().animSpeed, var0x -> c().animSpeed = (float)var0x, Pages::mult))
       );
       var0.add(new Ui.Section("Sync Offset Lirik"));
       var0.add(
@@ -377,24 +377,24 @@ final class Pages {
                )
             )
       );
-      var0.add(new Ui.Section("lyricsnebula.section.advanced"));
+      var0.add(new Ui.Section("nebula.section.advanced"));
       var0.add(
          new Ui.Card()
             .add(
-               new Ui.Toggle("lyricsnebula.opt.underground", "lyricsnebula.opt.underground.desc", () -> c().showUnderground, var0x -> c().showUnderground = var0x)
+               new Ui.Toggle("nebula.opt.underground", "nebula.opt.underground.desc", () -> c().showUnderground, var0x -> c().showUnderground = var0x)
             )
-            .add(new Ui.Toggle("lyricsnebula.opt.music_notes", "lyricsnebula.opt.music_notes.desc", () -> c().musicNotes, var0x -> c().musicNotes = var0x))
+            .add(new Ui.Toggle("nebula.opt.music_notes", "nebula.opt.music_notes.desc", () -> c().musicNotes, var0x -> c().musicNotes = var0x))
       );
    }
 
    private static void style(List<Ui.Widget> var0, NebulaHubScreen var1) {
-      var0.add(new Ui.Section("lyricsnebula.section.font"));
+      var0.add(new Ui.Section("nebula.section.font"));
       List<Fonts.LyricFont> var2 = Fonts.lyricsAll();
       var0.add(
          new Ui.Card()
             .add(
                new Ui.Chips(
-                     "lyricsnebula.section.font",
+                     "nebula.section.font",
                      null,
                      var2.stream().map(Fonts.LyricFont::name).toArray(String[]::new),
                      () -> Math.max(0, indexOf(var2, c().font)),
@@ -411,39 +411,39 @@ final class Pages {
             )
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.text_shadow",
+                  "nebula.opt.text_shadow",
                   null,
-                  new String[]{"lyricsnebula.shadow.off", "lyricsnebula.shadow.soft", "lyricsnebula.shadow.strong"},
+                  new String[]{"nebula.shadow.off", "nebula.shadow.soft", "nebula.shadow.strong"},
                   () -> c().textShadow,
                   var0x -> c().textShadow = var0x
                )
             )
-            .add(new Ui.Toggle("lyricsnebula.opt.all_caps", null, () -> c().allCaps, var0x -> {
+            .add(new Ui.Toggle("nebula.opt.all_caps", null, () -> c().allCaps, var0x -> {
                c().allCaps = var0x;
                clearLyricRenderers();
             }))
       );
-      var0.add(new Ui.Section("lyricsnebula.section.look"));
+      var0.add(new Ui.Section("nebula.section.look"));
       Ui.Card var3 = new Ui.Card()
-         .add(new Ui.Colors("lyricsnebula.opt.colour", "lyricsnebula.opt.colour.desc", () -> c().singleColor, var0x -> c().singleColor = var0x))
-         .add(new Ui.Toggle("lyricsnebula.opt.glow", "lyricsnebula.opt.glow.desc", () -> c().glow, var1x -> {
+         .add(new Ui.Colors("nebula.opt.colour", "nebula.opt.colour.desc", () -> c().singleColor, var0x -> c().singleColor = var0x))
+         .add(new Ui.Toggle("nebula.opt.glow", "nebula.opt.glow.desc", () -> c().glow, var1x -> {
             c().glow = var1x;
             var1.rebuildSoon();
          }));
       if (c().glow) {
          var3.add(
-               new Ui.Slider("lyricsnebula.style.glowstrength", 0.1, 1.5, 0.05, () -> c().glowIntensity, var0x -> c().glowIntensity = (float)var0x, Pages::pct)
+               new Ui.Slider("nebula.style.glowstrength", 0.1, 1.5, 0.05, () -> c().glowIntensity, var0x -> c().glowIntensity = (float)var0x, Pages::pct)
             )
-            .add(new Ui.Colors("lyricsnebula.style.glowcolor", "lyricsnebula.opt.glow_color.desc", () -> c().glowColor, var0x -> c().glowColor = var0x));
+            .add(new Ui.Colors("nebula.style.glowcolor", "nebula.opt.glow_color.desc", () -> c().glowColor, var0x -> c().glowColor = var0x));
       }
 
-      var3.add(new Ui.Toggle("lyricsnebula.opt.beat_glow", "lyricsnebula.opt.beat_glow.desc", () -> c().beatGlow, var0x -> c().beatGlow = var0x));
+      var3.add(new Ui.Toggle("nebula.opt.beat_glow", "nebula.opt.beat_glow.desc", () -> c().beatGlow, var0x -> c().beatGlow = var0x));
       var0.add(var3);
       themeGrid(var0);
    }
 
    private static void themeGrid(List<Ui.Widget> var0) {
-      var0.add(new Ui.Section("lyricsnebula.section.text_color"));
+      var0.add(new Ui.Section("nebula.section.text_color"));
       List<Themes.Theme> var1 = Themes.ALL;
       IntSupplier var2 = () -> {
          for (int var1x = 0; var1x < var1.size(); var1x++) {
@@ -463,7 +463,7 @@ final class Pages {
          new Ui.Card()
             .add(
                new Ui.Chips(
-                     "lyricsnebula.section.text_color",
+                     "nebula.section.text_color",
                      null,
                      var1.stream().map(Themes.Theme::key).toArray(String[]::new),
                      () -> !c().customTheme && c().singleColor == 0 ? var2.getAsInt() : -1,
@@ -479,7 +479,7 @@ final class Pages {
             )
       );
       Ui.Card var4 = new Ui.Card();
-      var4.add(new Ui.Toggle("lyricsnebula.opt.custom_theme", "lyricsnebula.opt.custom_theme.desc", () -> c().customTheme, var0x -> {
+      var4.add(new Ui.Toggle("nebula.opt.custom_theme", "nebula.opt.custom_theme.desc", () -> c().customTheme, var0x -> {
          c().customTheme = var0x;
          if (var0x) {
             Themes.Theme var1x = Themes.byId(c().theme);
@@ -488,9 +488,9 @@ final class Pages {
             c().customB = var1x.b();
          }
       }));
-      var4.add(hueSlider("lyricsnebula.opt.custom_main", () -> c().customMain, var0x -> c().customMain = var0x, 0.12F, 1.0F));
-      var4.add(hueSlider("lyricsnebula.opt.custom_a", () -> c().customA, var0x -> c().customA = var0x, 0.7F, 1.0F));
-      var4.add(hueSlider("lyricsnebula.opt.custom_b", () -> c().customB, var0x -> c().customB = var0x, 0.6F, 1.0F));
+      var4.add(hueSlider("nebula.opt.custom_main", () -> c().customMain, var0x -> c().customMain = var0x, 0.12F, 1.0F));
+      var4.add(hueSlider("nebula.opt.custom_a", () -> c().customA, var0x -> c().customA = var0x, 0.7F, 1.0F));
+      var4.add(hueSlider("nebula.opt.custom_b", () -> c().customB, var0x -> c().customB = var0x, 0.6F, 1.0F));
       var0.add(var4);
    }
 
@@ -618,9 +618,9 @@ final class Pages {
    }
 
    private static void display(List<Ui.Widget> var0, NebulaHubScreen var1) {
-      var0.add(new Ui.Section("lyricsnebula.ui.display.menu"));
+      var0.add(new Ui.Section("nebula.ui.display.menu"));
       Ui.Card var3 = new Ui.Card()
-         .add(new Ui.Toggle("lyricsnebula.opt.lz_corner_badge", "lyricsnebula.opt.lz_corner_badge.desc", () -> c().lzCornerBadge, var1x -> {
+         .add(new Ui.Toggle("nebula.opt.lz_corner_badge", "nebula.opt.lz_corner_badge.desc", () -> c().lzCornerBadge, var1x -> {
             c().lzCornerBadge = var1x;
             ConfigManager.save();
             var1.rebuildSoon();
@@ -628,9 +628,9 @@ final class Pages {
       if (c().lzCornerBadge) {
          var3.add(
             new Ui.Choice(
-               "lyricsnebula.opt.lz_badge_corner",
-               "lyricsnebula.opt.lz_badge_corner.desc",
-               new String[]{"lyricsnebula.corner.top_left", "lyricsnebula.corner.top_right", "lyricsnebula.corner.bottom_left", "lyricsnebula.corner.bottom_right"},
+               "nebula.opt.lz_badge_corner",
+               "nebula.opt.lz_badge_corner.desc",
+               new String[]{"nebula.corner.top_left", "nebula.corner.top_right", "nebula.corner.bottom_left", "nebula.corner.bottom_right"},
                () -> c().lzBadgeCorner != null ? c().lzBadgeCorner.ordinal() : 0,
                var0x -> {
                   NebulaConfig.LzBadgeCorner[] var1x = NebulaConfig.LzBadgeCorner.values();
@@ -643,23 +643,23 @@ final class Pages {
          );
       }
 
-      var3.add(new Ui.Toggle("lyricsnebula.opt.nebula_morph_anim", "lyricsnebula.opt.nebula_morph_anim.desc", () -> c().nebulaHubMorphAnim, var0x -> {
+      var3.add(new Ui.Toggle("nebula.opt.nebula_morph_anim", "nebula.opt.nebula_morph_anim.desc", () -> c().nebulaHubMorphAnim, var0x -> {
             c().nebulaHubMorphAnim = var0x;
             ConfigManager.save();
          }))
          .add(
             new Ui.Toggle(
-               "lyricsnebula.opt.global_vanilla_theme",
-               "lyricsnebula.opt.global_vanilla_theme.desc",
+               "nebula.opt.global_vanilla_theme",
+               "nebula.opt.global_vanilla_theme.desc",
                () -> c().enableGlobalVanillaTheme,
                var0x -> c().enableGlobalVanillaTheme = var0x
             )
          )
          .add(
             new Ui.Choice(
-               "lyricsnebula.opt.code_lyrics_bg",
-               "lyricsnebula.opt.code_lyrics_bg.desc",
-               new String[]{"lyricsnebula.code_lyrics.auto", "lyricsnebula.code_lyrics.always", "lyricsnebula.code_lyrics.off", "lyricsnebula.code_lyrics.ambient"},
+               "nebula.opt.code_lyrics_bg",
+               "nebula.opt.code_lyrics_bg.desc",
+               new String[]{"nebula.code_lyrics.auto", "nebula.code_lyrics.always", "nebula.code_lyrics.off", "nebula.code_lyrics.ambient"},
                () -> c().codeLyricsBg != null ? c().codeLyricsBg.ordinal() : 0,
                var0x -> {
                   NebulaConfig.CodeLyricsBgMode var1x = NebulaConfig.CodeLyricsBgMode.values()[var0x];
@@ -672,66 +672,66 @@ final class Pages {
                }
             )
          )
-         .add(new Ui.Toggle("lyricsnebula.opt.fox_tail_visualizer", "lyricsnebula.opt.fox_tail_visualizer.desc", () -> c().foxTailVisualizer, var0x -> {
+         .add(new Ui.Toggle("nebula.opt.fox_tail_visualizer", "nebula.opt.fox_tail_visualizer.desc", () -> c().foxTailVisualizer, var0x -> {
             c().foxTailVisualizer = var0x;
             ConfigManager.save();
          }))
          .add(
             new Ui.Button(
-               "lyricsnebula.opt.hud_move_2d",
-               "lyricsnebula.opt.hud_move_2d.desc",
-               () -> Ui.tr("lyricsnebula.button.open"),
+               "nebula.opt.hud_move_2d",
+               "nebula.opt.hud_move_2d.desc",
+               () -> Ui.tr("nebula.button.open"),
                "move",
                true,
                () -> class_310.method_1551().method_1507(new HudEditorScreen(var1))
             )
          );
       var0.add(var3);
-      var0.add(new Ui.Section("lyricsnebula.section.top_bar"));
-      String[] var4 = Fonts.UI.stream().map(var0x -> "lyricsnebula.uifont." + var0x.id()).toArray(String[]::new);
+      var0.add(new Ui.Section("nebula.section.top_bar"));
+      String[] var4 = Fonts.UI.stream().map(var0x -> "nebula.uifont." + var0x.id()).toArray(String[]::new);
       var0.add(
          new Ui.Card()
-            .add(new Ui.Toggle("lyricsnebula.opt.top_bar", "lyricsnebula.opt.top_bar.desc", () -> c().showTopBar || c().showTopbarIsland, var0x -> {
+            .add(new Ui.Toggle("nebula.opt.top_bar", "nebula.opt.top_bar.desc", () -> c().showTopBar || c().showTopbarIsland, var0x -> {
                c().showTopBar = var0x;
                c().showTopbarIsland = var0x;
             }))
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.top_bar_shape",
-                  "lyricsnebula.opt.top_bar_shape.desc",
-                  new String[]{"lyricsnebula.topbar.shape.island", "lyricsnebula.topbar.shape.notch"},
+                  "nebula.opt.top_bar_shape",
+                  "nebula.opt.top_bar_shape.desc",
+                  new String[]{"nebula.topbar.shape.island", "nebula.topbar.shape.notch"},
                   () -> c().topBarShape.ordinal(),
                   var0x -> c().topBarShape = NebulaConfig.TopBarShape.values()[var0x]
                )
             )
-            .add(new Ui.Toggle("lyricsnebula.opt.custom_hotbar", "lyricsnebula.opt.custom_hotbar.desc", () -> c().customHotbar, var0x -> c().customHotbar = var0x))
+            .add(new Ui.Toggle("nebula.opt.custom_hotbar", "nebula.opt.custom_hotbar.desc", () -> c().customHotbar, var0x -> c().customHotbar = var0x))
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.top_bar_style",
-                  "lyricsnebula.opt.top_bar_style.desc",
-                  new String[]{"lyricsnebula.topbar.karaoke", "lyricsnebula.topbar.simple"},
+                  "nebula.opt.top_bar_style",
+                  "nebula.opt.top_bar_style.desc",
+                  new String[]{"nebula.topbar.karaoke", "nebula.topbar.simple"},
                   () -> c().topBarStyle.ordinal(),
                   var0x -> c().topBarStyle = NebulaConfig.TopBarStyle.values()[var0x]
                )
             )
-            .add(new Ui.Slider("lyricsnebula.opt.top_bar_scale", 0.6, 1.8, 0.05, () -> c().topBarScale, var0x -> c().topBarScale = (float)var0x, Pages::mult))
-            .add(new Ui.Toggle("lyricsnebula.opt.clock", null, () -> c().clock, var0x -> c().clock = var0x))
-            .add(new Ui.Toggle("lyricsnebula.opt.ping", null, () -> c().ping, var0x -> c().ping = var0x))
-            .add(new Ui.Toggle("lyricsnebula.opt.fps", null, () -> c().fps, var0x -> c().fps = var0x))
+            .add(new Ui.Slider("nebula.opt.top_bar_scale", 0.6, 1.8, 0.05, () -> c().topBarScale, var0x -> c().topBarScale = (float)var0x, Pages::mult))
+            .add(new Ui.Toggle("nebula.opt.clock", null, () -> c().clock, var0x -> c().clock = var0x))
+            .add(new Ui.Toggle("nebula.opt.ping", null, () -> c().ping, var0x -> c().ping = var0x))
+            .add(new Ui.Toggle("nebula.opt.fps", null, () -> c().fps, var0x -> c().fps = var0x))
       );
-      var0.add(new Ui.Section("lyricsnebula.section.behaviour"));
+      var0.add(new Ui.Section("nebula.section.behaviour"));
       var0.add(
          new Ui.Card()
             .add(
                new Ui.Toggle(
-                  "lyricsnebula.opt.only_playing", "lyricsnebula.opt.only_playing.desc", () -> c().showOnlyWhenPlaying, var0x -> c().showOnlyWhenPlaying = var0x
+                  "nebula.opt.only_playing", "nebula.opt.only_playing.desc", () -> c().showOnlyWhenPlaying, var0x -> c().showOnlyWhenPlaying = var0x
                )
             )
             .add(
-               new Ui.Toggle("lyricsnebula.opt.hide_paused", "lyricsnebula.opt.hide_paused.desc", () -> c().hideWhenStopped, var0x -> c().hideWhenStopped = var0x)
+               new Ui.Toggle("nebula.opt.hide_paused", "nebula.opt.hide_paused.desc", () -> c().hideWhenStopped, var0x -> c().hideWhenStopped = var0x)
             )
-            .add(new Ui.Toggle("lyricsnebula.opt.dim_idle", "lyricsnebula.opt.dim_idle.desc", () -> c().dimWhenIdle, var0x -> c().dimWhenIdle = var0x))
-            .add(new Ui.Toggle("lyricsnebula.opt.song_chime", "lyricsnebula.opt.song_chime.desc", () -> c().songChime, var0x -> c().songChime = var0x))
+            .add(new Ui.Toggle("nebula.opt.dim_idle", "nebula.opt.dim_idle.desc", () -> c().dimWhenIdle, var0x -> c().dimWhenIdle = var0x))
+            .add(new Ui.Toggle("nebula.opt.song_chime", "nebula.opt.song_chime.desc", () -> c().songChime, var0x -> c().songChime = var0x))
       );
    }
 
@@ -747,22 +747,22 @@ final class Pages {
 
    private static void source(List<Ui.Widget> var0, NebulaHubScreen var1) {
       MediaManager var2 = MediaManager.get();
-      var0.add(new Ui.Section("lyricsnebula.section.status"));
+      var0.add(new Ui.Section("nebula.section.status"));
       var0.add(new Ui.Card().add(new Ui.Status(() -> Ui.tr(var2.statusKey()), () -> {
          Track var1x = var2.track();
-         return var1x == null ? Ui.tr("lyricsnebula.status.hint") : var1x.title + "  ·  " + var1x.artist;
+         return var1x == null ? Ui.tr("nebula.status.hint") : var1x.title + "  ·  " + var1x.artist;
       }, () -> {
          Track var1x = var2.track();
          return var1x == null ? -9541498 : (var1x.playing ? -11870592 : -11414);
       })));
-      var0.add(new Ui.Section("lyricsnebula.section.connection"));
+      var0.add(new Ui.Section("nebula.section.connection"));
       var0.add(
          new Ui.Card()
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.source",
-                  "lyricsnebula.opt.source.desc",
-                  new String[]{"lyricsnebula.source.spotify", "lyricsnebula.source.youtube", "lyricsnebula.source.ytmusic"},
+                  "nebula.opt.source",
+                  "nebula.opt.source.desc",
+                  new String[]{"nebula.source.spotify", "nebula.source.youtube", "nebula.source.ytmusic"},
                   () -> {
                      return switch (c().source) {
                         case YOUTUBE -> 1;
@@ -776,20 +776,20 @@ final class Pages {
                   }
                )
             )
-            .add(new Ui.Button("lyricsnebula.opt.reconnect", null, () -> Ui.tr("lyricsnebula.button.reconnect"), "refresh", false, var2::reconnect))
+            .add(new Ui.Button("nebula.opt.reconnect", null, () -> Ui.tr("nebula.button.reconnect"), "refresh", false, var2::reconnect))
       );
-      var0.add(new Ui.Info(() -> Ui.tr("lyricsnebula.info.automatic")));
+      var0.add(new Ui.Info(() -> Ui.tr("nebula.info.automatic")));
       SpotifyUi.addDirectSpotifySection(var0, var1, var1::rebuildSoon);
-      var0.add(new Ui.Section("lyricsnebula.section.spotify_exact"));
+      var0.add(new Ui.Section("nebula.section.spotify_exact"));
       Ui.Card var3 = new Ui.Card()
          .add(
             new Ui.Status(
-               () -> Ui.tr("lyricsnebula.spotify.state." + SpotifyWeb.state()),
+               () -> Ui.tr("nebula.spotify.state." + SpotifyWeb.state()),
                () -> {
                   String var0x = SpotifyWeb.error();
                   return "error".equals(SpotifyWeb.state()) && !var0x.isEmpty()
-                     ? Ui.tr("lyricsnebula.spotify.err." + var0x)
-                     : Ui.tr("lyricsnebula.spotify.redirect", "http://127.0.0.1:8789/callback");
+                     ? Ui.tr("nebula.spotify.err." + var0x)
+                     : Ui.tr("nebula.spotify.redirect", "http://127.0.0.1:8789/callback");
                },
                () -> {
                   return switch (SpotifyWeb.state()) {
@@ -803,9 +803,9 @@ final class Pages {
          )
          .add(
             new Ui.Button(
-               "lyricsnebula.opt.spotify_dashboard",
-               "lyricsnebula.opt.spotify_dashboard.desc",
-               () -> Ui.tr("lyricsnebula.button.open"),
+               "nebula.opt.spotify_dashboard",
+               "nebula.opt.spotify_dashboard.desc",
+               () -> Ui.tr("nebula.button.open"),
                "music",
                false,
                () -> class_156.method_668().method_670("https://developer.spotify.com/dashboard")
@@ -813,31 +813,31 @@ final class Pages {
          )
          .add(
             new Ui.Button(
-               "lyricsnebula.opt.spotify_copy_redirect",
-               "lyricsnebula.opt.spotify_copy_redirect.desc",
-               () -> Ui.tr("lyricsnebula.button.copy"),
+               "nebula.opt.spotify_copy_redirect",
+               "nebula.opt.spotify_copy_redirect.desc",
+               () -> Ui.tr("nebula.button.copy"),
                "copy",
                false,
                () -> {
                   class_310.method_1551().field_1774.method_1455("http://127.0.0.1:8789/callback");
-                  note("lyricsnebula.opt.spotify_copied");
+                  note("nebula.opt.spotify_copied");
                }
             )
          )
          .add(
             new Ui.TextField(
-               "lyricsnebula.opt.spotify_client",
-               "lyricsnebula.opt.spotify_client.desc",
-               "lyricsnebula.opt.spotify_client.hint",
+               "nebula.opt.spotify_client",
+               "nebula.opt.spotify_client.desc",
+               "nebula.opt.spotify_client.hint",
                SpotifyWeb::clientId,
                SpotifyWeb::setClientId
             )
          )
          .add(
             new Ui.Button(
-               "lyricsnebula.opt.spotify_login",
+               "nebula.opt.spotify_login",
                null,
-               () -> Ui.tr(SpotifyWeb.connected() ? "lyricsnebula.button.disconnect" : "lyricsnebula.button.connect"),
+               () -> Ui.tr(SpotifyWeb.connected() ? "nebula.button.disconnect" : "nebula.button.connect"),
                "refresh",
                !SpotifyWeb.connected(),
                () -> {
@@ -853,27 +853,27 @@ final class Pages {
          );
       SpotifyUi.addLoginHelpers(var3, var1::rebuildSoon);
       var0.add(var3);
-      var0.add(new Ui.Info(() -> Ui.tr("lyricsnebula.info.spotify_exact")));
-      var0.add(new Ui.Section("lyricsnebula.section.playback"));
+      var0.add(new Ui.Info(() -> Ui.tr("nebula.info.spotify_exact")));
+      var0.add(new Ui.Section("nebula.section.playback"));
       var0.add(
          new Ui.Card()
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.sync_offset", -2000.0, 2000.0, 50.0, () -> c().syncOffsetMs, var0x -> c().syncOffsetMs = (int)Math.round(var0x), Pages::ms
+                  "nebula.opt.sync_offset", -2000.0, 2000.0, 50.0, () -> c().syncOffsetMs, var0x -> c().syncOffsetMs = (int)Math.round(var0x), Pages::ms
                )
             )
             .add(
-               new Ui.Button("lyricsnebula.opt.refetch", "lyricsnebula.opt.refetch.desc", () -> Ui.tr("lyricsnebula.button.retry"), "refresh", false, var2::refetch)
+               new Ui.Button("nebula.opt.refetch", "nebula.opt.refetch.desc", () -> Ui.tr("nebula.button.retry"), "refresh", false, var2::refetch)
             )
       );
-      var0.add(new Ui.Info(() -> Ui.tr("lyricsnebula.info.sync_offset")));
+      var0.add(new Ui.Info(() -> Ui.tr("nebula.info.sync_offset")));
    }
 
    private static void extra(List<Ui.Widget> var0, NebulaHubScreen var1) {
-      var0.add(new Ui.Section("lyricsnebula.section.extra_hud"));
+      var0.add(new Ui.Section("nebula.section.extra_hud"));
       var0.add(
          new Ui.Card()
-            .add(new Ui.Toggle("lyricsnebula.opt.hud_player", "lyricsnebula.opt.hud_player.desc", () -> c().hudPlayer, var1x -> {
+            .add(new Ui.Toggle("nebula.opt.hud_player", "nebula.opt.hud_player.desc", () -> c().hudPlayer, var1x -> {
                c().hudPlayer = var1x;
                var1.rebuildSoon();
             }))
@@ -883,8 +883,8 @@ final class Pages {
             new Ui.Card()
                .add(
                   new Ui.Toggle(
-                     "lyricsnebula.opt.hud_player_lyrics",
-                     "lyricsnebula.opt.hud_player_lyrics.desc",
+                     "nebula.opt.hud_player_lyrics",
+                     "nebula.opt.hud_player_lyrics.desc",
                      () -> c().hudPlayerLyrics,
                      var0x -> c().hudPlayerLyrics = var0x
                   )
@@ -892,31 +892,31 @@ final class Pages {
          );
       }
 
-      var0.add(new Ui.Section("lyricsnebula.section.extra_look"));
+      var0.add(new Ui.Section("nebula.section.extra_look"));
       var0.add(
          new Ui.Card()
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.hud_color",
-                  "lyricsnebula.opt.hud_color.desc",
-                  new String[]{"lyricsnebula.hud_color.font", "lyricsnebula.hud_color.cover"},
+                  "nebula.opt.hud_color",
+                  "nebula.opt.hud_color.desc",
+                  new String[]{"nebula.hud_color.font", "nebula.hud_color.cover"},
                   () -> c().hudColorMode,
                   var0x -> c().hudColorMode = var0x
                )
             )
             .add(
                new Ui.Choice(
-                  "lyricsnebula.opt.hud_style",
-                  "lyricsnebula.opt.hud_style.desc",
-                  new String[]{"lyricsnebula.hud_style.round", "lyricsnebula.hud_style.minecraft"},
+                  "nebula.opt.hud_style",
+                  "nebula.opt.hud_style.desc",
+                  new String[]{"nebula.hud_style.round", "nebula.hud_style.minecraft"},
                   () -> c().hudRound ? 0 : 1,
                   var0x -> c().hudRound = var0x == 0
                )
             )
             .add(
                new Ui.Picker(
-                     "lyricsnebula.opt.extra_hud_frame",
-                     "lyricsnebula.opt.extra_hud_frame.desc",
+                     "nebula.opt.extra_hud_frame",
+                     "nebula.opt.extra_hud_frame.desc",
                      () -> DimensionUiFrames.shortLabel(c().extraHubFrame()),
                      () -> Ui.FB,
                      () -> DimensionUiFrames.accentColor(c().extraHubFrame()),
@@ -936,30 +936,30 @@ final class Pages {
             )
             .add(
                new Ui.Button(
-                  "lyricsnebula.opt.hud_move",
-                  "lyricsnebula.opt.hud_move.desc",
-                  () -> Ui.tr("lyricsnebula.button.open"),
+                  "nebula.opt.hud_move",
+                  "nebula.opt.hud_move.desc",
+                  () -> Ui.tr("nebula.button.open"),
                   "move",
                   true,
                   () -> class_310.method_1551().method_1507(new HudEditorScreen(var1))
                )
             )
-            .add(new Ui.Button("lyricsnebula.opt.hud_reset", null, () -> Ui.tr("lyricsnebula.button.reset"), "refresh", false, () -> {
+            .add(new Ui.Button("nebula.opt.hud_reset", null, () -> Ui.tr("nebula.button.reset"), "refresh", false, () -> {
                ExtraHud.resetPositions();
                ConfigManager.save();
             }))
       );
-      var0.add(new Ui.Info(() -> Ui.tr("lyricsnebula.info.hud_chat")));
-      var0.add(new Ui.Section("lyricsnebula.section.hotbar"));
-      Ui.Card var2 = new Ui.Card().add(new Ui.Toggle("lyricsnebula.opt.custom_hotbar", "lyricsnebula.opt.custom_hotbar.desc", () -> c().customHotbar, var1x -> {
+      var0.add(new Ui.Info(() -> Ui.tr("nebula.info.hud_chat")));
+      var0.add(new Ui.Section("nebula.section.hotbar"));
+      Ui.Card var2 = new Ui.Card().add(new Ui.Toggle("nebula.opt.custom_hotbar", "nebula.opt.custom_hotbar.desc", () -> c().customHotbar, var1x -> {
          c().customHotbar = var1x;
          var1.rebuildSoon();
       }));
       if (c().customHotbar) {
-         var2.add(new Ui.Colors("lyricsnebula.opt.hotbar_color", "lyricsnebula.opt.hotbar_color.desc", () -> c().hotbarColor, var0x -> c().hotbarColor = var0x))
+         var2.add(new Ui.Colors("nebula.opt.hotbar_color", "nebula.opt.hotbar_color.desc", () -> c().hotbarColor, var0x -> c().hotbarColor = var0x))
             .add(
                new Ui.Colors(
-                  "lyricsnebula.opt.hotbar_bar_color", "lyricsnebula.opt.hotbar_bar_color.desc", () -> c().hotbarBarColor, var0x -> c().hotbarBarColor = var0x
+                  "nebula.opt.hotbar_bar_color", "nebula.opt.hotbar_bar_color.desc", () -> c().hotbarBarColor, var0x -> c().hotbarBarColor = var0x
                )
             );
       }
@@ -969,19 +969,19 @@ final class Pages {
 
    private static void saved(List<Ui.Widget> var0, NebulaHubScreen var1) {
       MediaManager var2 = MediaManager.get();
-      var0.add(new Ui.Section("lyricsnebula.section.timing"));
+      var0.add(new Ui.Section("nebula.section.timing"));
       var0.add(
          new Ui.Card()
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.sync_offset", -2000.0, 2000.0, 50.0, () -> c().syncOffsetMs, var0x -> c().syncOffsetMs = (int)Math.round(var0x), Pages::ms
+                  "nebula.opt.sync_offset", -2000.0, 2000.0, 50.0, () -> c().syncOffsetMs, var0x -> c().syncOffsetMs = (int)Math.round(var0x), Pages::ms
                )
             )
             .add(
                new Ui.Button(
-                  "lyricsnebula.opt.clear_song_offsets",
-                  "lyricsnebula.opt.clear_song_offsets.desc",
-                  () -> Ui.tr("lyricsnebula.button.clear_n", c().songOffsets.size()),
+                  "nebula.opt.clear_song_offsets",
+                  "nebula.opt.clear_song_offsets.desc",
+                  () -> Ui.tr("nebula.button.clear_n", c().songOffsets.size()),
                   "trash",
                   false,
                   () -> {
@@ -992,17 +992,17 @@ final class Pages {
                )
             )
             .add(
-               new Ui.Button("lyricsnebula.opt.refetch", "lyricsnebula.opt.refetch.desc", () -> Ui.tr("lyricsnebula.button.retry"), "refresh", false, var2::refetch)
+               new Ui.Button("nebula.opt.refetch", "nebula.opt.refetch.desc", () -> Ui.tr("nebula.button.retry"), "refresh", false, var2::refetch)
             )
-            .add(new Ui.Button("lyricsnebula.opt.reconnect", null, () -> Ui.tr("lyricsnebula.button.reconnect"), "refresh", false, var2::reconnect))
+            .add(new Ui.Button("nebula.opt.reconnect", null, () -> Ui.tr("nebula.button.reconnect"), "refresh", false, var2::reconnect))
       );
-      var0.add(new Ui.Section("lyricsnebula.section.profiles"));
+      var0.add(new Ui.Section("nebula.section.profiles"));
       var0.add(
          new Ui.Card()
             .add(
                new Ui.Button(
-                  "lyricsnebula.opt.save_profile", "lyricsnebula.opt.save_profile.desc", () -> Ui.tr("lyricsnebula.button.save"), "download", true, () -> {
-                     c().profiles.put(freeName("lyricsnebula.profile.name"), ConfigManager.snapshot());
+                  "nebula.opt.save_profile", "nebula.opt.save_profile.desc", () -> Ui.tr("nebula.button.save"), "download", true, () -> {
+                     c().profiles.put(freeName("nebula.profile.name"), ConfigManager.snapshot());
                      ConfigManager.save();
                      var1.rebuildSoon();
                   }
@@ -1010,16 +1010,16 @@ final class Pages {
             )
             .add(
                new Ui.Button(
-                  "lyricsnebula.opt.paste_profile", "lyricsnebula.opt.paste_profile.desc", () -> Ui.tr("lyricsnebula.button.paste"), "paste", false, () -> {
+                  "nebula.opt.paste_profile", "nebula.opt.paste_profile.desc", () -> Ui.tr("nebula.button.paste"), "paste", false, () -> {
                      String var1x = ConfigManager.importCode(class_310.method_1551().field_1774.method_1460());
                      if (var1x == null) {
-                        pasteStatus = Ui.tr("lyricsnebula.profile.paste_bad");
+                        pasteStatus = Ui.tr("nebula.profile.paste_bad");
                         UiSounds.play(UiSounds.TOGGLE_OFF, 0.8F);
                      } else {
-                        String var2x = freeName("lyricsnebula.profile.pasted");
+                        String var2x = freeName("nebula.profile.pasted");
                         c().profiles.put(var2x, var1x);
                         ConfigManager.save();
-                        pasteStatus = Ui.tr("lyricsnebula.profile.paste_ok", var2x);
+                        pasteStatus = Ui.tr("nebula.profile.paste_ok", var2x);
                         UiSounds.play(UiSounds.TOGGLE_ON, 1.1F);
                      }
 
@@ -1034,13 +1034,13 @@ final class Pages {
       }
 
       if (c().profiles.isEmpty()) {
-         var0.add(new Ui.Info(() -> Ui.tr("lyricsnebula.info.no_profiles")));
+         var0.add(new Ui.Info(() -> Ui.tr("nebula.info.no_profiles")));
       } else {
          for (Entry var4 : new ArrayList<>(c().profiles.entrySet())) {
             String[] var5 = new String[]{(String)var4.getKey()};
             String[] var6 = new String[]{(String)var4.getKey()};
             Ui.Card var7 = new Ui.Card();
-            var7.add(new Ui.TextField("lyricsnebula.opt.profile_name", null, "lyricsnebula.profile.name_hint", () -> var6[0], var2x -> {
+            var7.add(new Ui.TextField("nebula.opt.profile_name", null, "nebula.profile.name_hint", () -> var6[0], var2x -> {
                var5[0] = var2x;
                String var3x = var2x.trim();
                if (!var3x.isEmpty() && !var3x.equals(var5[0]) && !c().profiles.containsKey(var3x)) {
@@ -1048,22 +1048,22 @@ final class Pages {
                   var6[0] = var3x;
                }
             }));
-            var7.add(new Ui.Button("lyricsnebula.opt.load_profile", null, () -> Ui.tr("lyricsnebula.button.load"), "check", true, () -> {
+            var7.add(new Ui.Button("nebula.opt.load_profile", null, () -> Ui.tr("nebula.button.load"), "check", true, () -> {
                ConfigManager.applySnapshot(c().profiles.get(var5[0]));
                clearLyricRenderers();
                var1.rebuildSoon();
             }));
             var7.add(
-               new Ui.Button("lyricsnebula.opt.copy_profile", "lyricsnebula.opt.copy_profile.desc", () -> Ui.tr("lyricsnebula.button.copy"), "copy", false, () -> {
+               new Ui.Button("nebula.opt.copy_profile", "nebula.opt.copy_profile.desc", () -> Ui.tr("nebula.button.copy"), "copy", false, () -> {
                   String var2x = c().profiles.get(var5[0]);
                   if (var2x != null) {
                      class_310.method_1551().field_1774.method_1455(ConfigManager.exportCode(var2x));
-                     pasteStatus = Ui.tr("lyricsnebula.profile.copied", var5[0]);
+                     pasteStatus = Ui.tr("nebula.profile.copied", var5[0]);
                      var1.rebuildSoon();
                   }
                })
             );
-            var7.add(new Ui.Button("lyricsnebula.opt.delete_profile", null, () -> Ui.tr("lyricsnebula.button.delete"), "trash", false, () -> {
+            var7.add(new Ui.Button("nebula.opt.delete_profile", null, () -> Ui.tr("nebula.button.delete"), "trash", false, () -> {
                c().profiles.remove(var5[0]);
                ConfigManager.save();
                var1.rebuildSoon();
@@ -1073,10 +1073,10 @@ final class Pages {
          }
       }
 
-      var0.add(new Ui.Section("lyricsnebula.section.reset"));
+      var0.add(new Ui.Section("nebula.section.reset"));
       var0.add(
          new Ui.Card()
-            .add(new Ui.Button("lyricsnebula.opt.reset_all", "lyricsnebula.opt.reset_all.desc", () -> Ui.tr("lyricsnebula.button.reset"), "refresh", false, () -> {
+            .add(new Ui.Button("nebula.opt.reset_all", "nebula.opt.reset_all.desc", () -> Ui.tr("nebula.button.reset"), "refresh", false, () -> {
                ConfigManager.reset();
                WorldLyrics.clear();
                KineticLyrics.clear();
@@ -1084,7 +1084,7 @@ final class Pages {
                StickerPulseLyrics.clear();
                Fonts.clearCaches();
                Ui.syncFont();
-               note("lyricsnebula.opt.reset_all.done");
+               note("nebula.opt.reset_all.done");
                var1.rebuildSoon();
             }))
       );
@@ -1121,7 +1121,7 @@ final class Pages {
    }
 
    private static void presets(List<Ui.Widget> var0, NebulaHubScreen var1) {
-      var0.add(new Ui.Section("lyricsnebula.section.ui_theme"));
+      var0.add(new Ui.Section("nebula.section.ui_theme"));
       Ui.Card var2 = new Ui.Card();
 
       class PresetItem {
@@ -1153,17 +1153,17 @@ final class Pages {
 
       var2.add(
             new Ui.Toggle(
-               "lyricsnebula.opt.global_vanilla_theme",
-               "lyricsnebula.opt.global_vanilla_theme.desc",
+               "nebula.opt.global_vanilla_theme",
+               "nebula.opt.global_vanilla_theme.desc",
                () -> c().enableGlobalVanillaTheme,
                var0x -> c().enableGlobalVanillaTheme = var0x
             )
          )
          .add(
             new Ui.Choice(
-               "lyricsnebula.opt.code_lyrics_bg",
-               "lyricsnebula.opt.code_lyrics_bg.desc",
-               new String[]{"lyricsnebula.code_lyrics.auto", "lyricsnebula.code_lyrics.always", "lyricsnebula.code_lyrics.off", "lyricsnebula.code_lyrics.ambient"},
+               "nebula.opt.code_lyrics_bg",
+               "nebula.opt.code_lyrics_bg.desc",
+               new String[]{"nebula.code_lyrics.auto", "nebula.code_lyrics.always", "nebula.code_lyrics.off", "nebula.code_lyrics.ambient"},
                () -> c().codeLyricsBg != null ? c().codeLyricsBg.ordinal() : 0,
                var0x -> {
                   NebulaConfig.CodeLyricsBgMode var1x = NebulaConfig.CodeLyricsBgMode.values()[var0x];
@@ -1185,7 +1185,7 @@ final class Pages {
          Gfx.text(var0x, "Active UI Theme: " + var10x.displayName, Ui.FB, var1x + 42.0F, var2x + 12.0F, 8.5F, Col.alpha(ThemeRenderer.getTextPrimary(), var9x));
          Gfx.text(var0x, var10x.description, Ui.F, var1x + 42.0F, var2x + 25.0F, 6.2F, Col.alpha(ThemeRenderer.getTextMuted(), var9x));
       }, null));
-      var0.add(new Ui.Section("lyricsnebula.section.re_glass_custom"));
+      var0.add(new Ui.Section("nebula.section.re_glass_custom"));
       var0.add(
          new Ui.Card()
             .add(
@@ -1216,7 +1216,7 @@ final class Pages {
                      int var22 = ThemeRenderer.getReGlassAccentPrimary();
                      Gfx.circle(var0x, var16 + 15.0F, var17 + 15.5F, 5.2F, Col.alpha(0xFF000000 | var13x, var9x));
                      Gfx.circle(var0x, var16 + 22.0F, var17 + 15.5F, 4.2F, Col.alpha(var22, var9x));
-                     Gfx.text(var0x, Ui.tr("lyricsnebula.re_glass.preview_title"), Ui.FB, var16 + 32.0F, var17 + 10.5F, 8.2F, Col.alpha(var20, var9x));
+                     Gfx.text(var0x, Ui.tr("nebula.re_glass.preview_title"), Ui.FB, var16 + 32.0F, var17 + 10.5F, 8.2F, Col.alpha(var20, var9x));
                      String var23 = getReGlassPreviewMeta();
                      Gfx.text(
                         var0x,
@@ -1234,7 +1234,7 @@ final class Pages {
                      ThemeRenderer.drawReGlassPill(var0x, var16 + 12.0F, var24, var26, var25, 8.0F, true, false, var9x);
                      Gfx.textCentered(
                         var0x,
-                        Ui.tr("lyricsnebula.re_glass.preview_active"),
+                        Ui.tr("nebula.re_glass.preview_active"),
                         Ui.FB,
                         var16 + 12.0F + var26 * 0.5F,
                         var24 + 4.4F,
@@ -1244,7 +1244,7 @@ final class Pages {
                      ThemeRenderer.drawReGlassPill(var0x, var16 + 18.0F + var26, var24, var27, var25, 8.0F, false, false, var9x);
                      Gfx.textCentered(
                         var0x,
-                        Ui.tr("lyricsnebula.re_glass.preview_idle"),
+                        Ui.tr("nebula.re_glass.preview_idle"),
                         Ui.FB,
                         var16 + 18.0F + var26 + var27 * 0.5F,
                         var24 + 4.4F,
@@ -1300,7 +1300,7 @@ final class Pages {
                            Gfx.roundOutline(var0x, var20, var21, var13x, var14, ThemeRenderer.radius(7.0F, 2.5F), var22 ? 0.95F : 0.6F, Col.alpha(var28, var9x));
                            Gfx.textCentered(
                               var0x,
-                              Gfx.ellipsize(Ui.tr("lyricsnebula.re_glass.reset"), Ui.FB, 6.6F, Math.max(20.0F, var13x - 8.0F)),
+                              Gfx.ellipsize(Ui.tr("nebula.re_glass.reset"), Ui.FB, 6.6F, Math.max(20.0F, var13x - 8.0F)),
                               Ui.FB,
                               var20 + var13x * 0.5F,
                               var21 + 10.2F,
@@ -1353,7 +1353,7 @@ final class Pages {
          new Ui.Card()
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.re_glass_tint_r",
+                  "nebula.opt.re_glass_tint_r",
                   0.0,
                   255.0,
                   1.0,
@@ -1364,7 +1364,7 @@ final class Pages {
             )
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.re_glass_tint_g",
+                  "nebula.opt.re_glass_tint_g",
                   0.0,
                   255.0,
                   1.0,
@@ -1375,7 +1375,7 @@ final class Pages {
             )
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.re_glass_tint_b",
+                  "nebula.opt.re_glass_tint_b",
                   0.0,
                   255.0,
                   1.0,
@@ -1386,14 +1386,14 @@ final class Pages {
             )
             .add(
                new Ui.TextField(
-                  "lyricsnebula.opt.re_glass_tint_hex",
-                  "lyricsnebula.opt.re_glass_tint_hex.desc",
-                  "lyricsnebula.opt.re_glass_hex.placeholder",
+                  "nebula.opt.re_glass_tint_hex",
+                  "nebula.opt.re_glass_tint_hex.desc",
+                  "nebula.opt.re_glass_hex.placeholder",
                   Pages::getReGlassTintDraft,
                   Pages::setReGlassTintDraft
                )
             )
-            .add(new Ui.Slider("lyricsnebula.opt.re_glass_opacity", 0.1, 0.9, 0.01, () -> c().reGlassAlpha, var0x -> {
+            .add(new Ui.Slider("nebula.opt.re_glass_opacity", 0.1, 0.9, 0.01, () -> c().reGlassAlpha, var0x -> {
                c().uiTheme = UiTheme.RE_GLASS;
                c().reGlassAlpha = Math.max(0.1F, Math.min(0.9F, (float)var0x));
                ThemeRenderer.syncReGlassCache();
@@ -1401,7 +1401,7 @@ final class Pages {
       );
       var0.add(
          new Ui.Card()
-            .add(new Ui.Toggle("lyricsnebula.opt.re_glass_sync_accent", "lyricsnebula.opt.re_glass_sync_accent.desc", () -> c().reGlassSyncAccent, var0x -> {
+            .add(new Ui.Toggle("nebula.opt.re_glass_sync_accent", "nebula.opt.re_glass_sync_accent.desc", () -> c().reGlassSyncAccent, var0x -> {
                c().uiTheme = UiTheme.RE_GLASS;
                c().reGlassSyncAccent = var0x;
                ThemeRenderer.syncReGlassCache();
@@ -1409,7 +1409,7 @@ final class Pages {
             }))
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.re_glass_accent_r",
+                  "nebula.opt.re_glass_accent_r",
                   0.0,
                   255.0,
                   1.0,
@@ -1420,7 +1420,7 @@ final class Pages {
             )
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.re_glass_accent_g",
+                  "nebula.opt.re_glass_accent_g",
                   0.0,
                   255.0,
                   1.0,
@@ -1431,7 +1431,7 @@ final class Pages {
             )
             .add(
                new Ui.Slider(
-                  "lyricsnebula.opt.re_glass_accent_b",
+                  "nebula.opt.re_glass_accent_b",
                   0.0,
                   255.0,
                   1.0,
@@ -1442,20 +1442,20 @@ final class Pages {
             )
             .add(
                new Ui.TextField(
-                  "lyricsnebula.opt.re_glass_accent_hex",
-                  "lyricsnebula.opt.re_glass_accent_hex.desc",
-                  "lyricsnebula.opt.re_glass_hex.placeholder",
+                  "nebula.opt.re_glass_accent_hex",
+                  "nebula.opt.re_glass_accent_hex.desc",
+                  "nebula.opt.re_glass_hex.placeholder",
                   Pages::getReGlassAccentDraft,
                   Pages::setReGlassAccentDraft
                )
             )
-            .add(new Ui.Slider("lyricsnebula.opt.re_glass_border_opacity", 0.1, 1.0, 0.01, () -> c().reGlassAccentAlpha, var0x -> {
+            .add(new Ui.Slider("nebula.opt.re_glass_border_opacity", 0.1, 1.0, 0.01, () -> c().reGlassAccentAlpha, var0x -> {
                c().uiTheme = UiTheme.RE_GLASS;
                c().reGlassAccentAlpha = Math.max(0.1F, Math.min(1.0F, (float)var0x));
                ThemeRenderer.syncReGlassCache();
             }, Pages::formatPct100))
       );
-      var0.add(new Ui.Section("lyricsnebula.section.presets"));
+      var0.add(new Ui.Section("nebula.section.presets"));
       List<PresetItem> var9 = List.of(
          new PresetItem(
             "slate_gold",
@@ -1550,14 +1550,14 @@ final class Pages {
    private static void addWorld3dOptions(Ui.Card var0, NebulaHubScreen var1) {
       var0.add(
             new Ui.Toggle(
-               "lyricsnebula.opt.world3d_follow", "lyricsnebula.opt.world3d_follow.desc", () -> c().world3dFollowCamera, var0x -> c().world3dFollowCamera = var0x
+               "nebula.opt.world3d_follow", "nebula.opt.world3d_follow.desc", () -> c().world3dFollowCamera, var0x -> c().world3dFollowCamera = var0x
             )
          )
          .add(
             new Ui.Choice(
-               "lyricsnebula.opt.world3d_layout",
-               "lyricsnebula.opt.world3d_layout.desc",
-               new String[]{"lyricsnebula.world3d.layout.stacked", "lyricsnebula.world3d.layout.single_line"},
+               "nebula.opt.world3d_layout",
+               "nebula.opt.world3d_layout.desc",
+               new String[]{"nebula.world3d.layout.stacked", "nebula.world3d.layout.single_line"},
                () -> c().world3dLayout.ordinal(),
                var0x -> {
                   c().world3dLayout = NebulaConfig.WorldLyricLayout.values()[var0x];
@@ -1567,14 +1567,14 @@ final class Pages {
          )
          .add(
             new Ui.Choice(
-               "lyricsnebula.opt.world3d_color_mode",
-               "lyricsnebula.opt.world3d_color_mode.desc",
+               "nebula.opt.world3d_color_mode",
+               "nebula.opt.world3d_color_mode.desc",
                new String[]{
-                  "lyricsnebula.world3d.color.theme_sync",
-                  "lyricsnebula.world3d.color.rainbow",
-                  "lyricsnebula.world3d.color.neon_blink",
-                  "lyricsnebula.world3d.color.neon_pulse",
-                  "lyricsnebula.world3d.color.fox_amber"
+                  "nebula.world3d.color.theme_sync",
+                  "nebula.world3d.color.rainbow",
+                  "nebula.world3d.color.neon_blink",
+                  "nebula.world3d.color.neon_pulse",
+                  "nebula.world3d.color.fox_amber"
                },
                () -> c().world3dColorMode.ordinal(),
                var1x -> {
@@ -1586,9 +1586,9 @@ final class Pages {
       if (c().world3dColorMode == NebulaConfig.WorldLyricColorMode.NEON_BLINK || c().world3dColorMode == NebulaConfig.WorldLyricColorMode.NEON_PULSE) {
          var0.add(
             new Ui.Picker(
-               "lyricsnebula.opt.world3d_neon_color",
-               "lyricsnebula.opt.world3d_neon_color.desc",
-               () -> Ui.tr("lyricsnebula.world3d.neon." + c().world3dNeonColor.name().toLowerCase(Locale.ROOT)),
+               "nebula.opt.world3d_neon_color",
+               "nebula.opt.world3d_neon_color.desc",
+               () -> Ui.tr("nebula.world3d.neon." + c().world3dNeonColor.name().toLowerCase(Locale.ROOT)),
                null,
                () -> c().world3dNeonColor.argb,
                () -> cycleNeonColor(-1),
@@ -1599,14 +1599,14 @@ final class Pages {
 
       var0.add(
             new Ui.Toggle(
-               "lyricsnebula.opt.world3d_fox_wisps", "lyricsnebula.opt.world3d_fox_wisps.desc", () -> c().world3dFoxWisps, var0x -> c().world3dFoxWisps = var0x
+               "nebula.opt.world3d_fox_wisps", "nebula.opt.world3d_fox_wisps.desc", () -> c().world3dFoxWisps, var0x -> c().world3dFoxWisps = var0x
             )
          )
          .add(
             new Ui.Choice(
-               "lyricsnebula.opt.world3d_exit_mode",
-               "lyricsnebula.opt.world3d_exit_mode.desc",
-               new String[]{"lyricsnebula.world3d.exit.default_fade", "lyricsnebula.world3d.exit.cascade_fall"},
+               "nebula.opt.world3d_exit_mode",
+               "nebula.opt.world3d_exit_mode.desc",
+               new String[]{"nebula.world3d.exit.default_fade", "nebula.world3d.exit.cascade_fall"},
                () -> c().world3dExitMode.ordinal(),
                var0x -> c().world3dExitMode = NebulaConfig.WorldLyricExitMode.values()[var0x]
             )
@@ -1622,9 +1622,9 @@ final class Pages {
    private static void addKineticOptions(Ui.Card var0, NebulaHubScreen var1) {
       var0.add(
             new Ui.Choice(
-               "lyricsnebula.opt.kinetic_dimension",
-               "lyricsnebula.opt.kinetic_dimension.desc",
-               new String[]{"lyricsnebula.kinetic.dim.2d", "lyricsnebula.kinetic.dim.3d"},
+               "nebula.opt.kinetic_dimension",
+               "nebula.opt.kinetic_dimension.desc",
+               new String[]{"nebula.kinetic.dim.2d", "nebula.kinetic.dim.3d"},
                () -> c().kineticDimension != null ? c().kineticDimension.ordinal() : 0,
                var1x -> {
                   c().kineticDimension = NebulaConfig.KineticDimension.values()[var1x];
@@ -1635,14 +1635,14 @@ final class Pages {
          )
          .add(
             new Ui.Choice(
-               "lyricsnebula.opt.kinetic_color_mode",
-               "lyricsnebula.opt.kinetic_color_mode.desc",
+               "nebula.opt.kinetic_color_mode",
+               "nebula.opt.kinetic_color_mode.desc",
                new String[]{
-                  "lyricsnebula.kinetic.color.pastel",
-                  "lyricsnebula.kinetic.color.rainbow",
-                  "lyricsnebula.kinetic.color.neon_blink",
-                  "lyricsnebula.kinetic.color.neon_pulse",
-                  "lyricsnebula.kinetic.color.terminal"
+                  "nebula.kinetic.color.pastel",
+                  "nebula.kinetic.color.rainbow",
+                  "nebula.kinetic.color.neon_blink",
+                  "nebula.kinetic.color.neon_pulse",
+                  "nebula.kinetic.color.terminal"
                },
                () -> c().kineticColorMode != null ? c().kineticColorMode.ordinal() : 0,
                var1x -> {
@@ -1654,10 +1654,10 @@ final class Pages {
       if (c().kineticColorMode == NebulaConfig.KineticColorMode.NEON_BLINK || c().kineticColorMode == NebulaConfig.KineticColorMode.NEON_PULSE) {
          var0.add(
             new Ui.Picker(
-               "lyricsnebula.opt.kinetic_neon_color",
-               "lyricsnebula.opt.kinetic_neon_color.desc",
+               "nebula.opt.kinetic_neon_color",
+               "nebula.opt.kinetic_neon_color.desc",
                () -> Ui.tr(
-                  "lyricsnebula.world3d.neon."
+                  "nebula.world3d.neon."
                      + (c().kineticNeonColor != null ? c().kineticNeonColor : NebulaConfig.WorldLyricNeonColor.CYAN).name().toLowerCase(Locale.ROOT)
                ),
                null,
@@ -1669,7 +1669,7 @@ final class Pages {
       }
 
       if (c().kineticDimension == NebulaConfig.KineticDimension.MODE_3D) {
-         var0.add(new Ui.Slider("lyricsnebula.opt.distance", 0.5, 2.0, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult));
+         var0.add(new Ui.Slider("nebula.opt.distance", 0.5, 2.0, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult));
       }
 
       addModernLyricsOptions(var0, var1);
@@ -1678,9 +1678,9 @@ final class Pages {
    private static void addCollagePopOptions(Ui.Card var0, NebulaHubScreen var1) {
       var0.add(
          new Ui.Choice(
-            "lyricsnebula.opt.collage_dimension",
-            "lyricsnebula.opt.collage_dimension.desc",
-            new String[]{"lyricsnebula.kinetic.dim.2d", "lyricsnebula.kinetic.dim.3d"},
+            "nebula.opt.collage_dimension",
+            "nebula.opt.collage_dimension.desc",
+            new String[]{"nebula.kinetic.dim.2d", "nebula.kinetic.dim.3d"},
             () -> c().collagePopDimension != null ? c().collagePopDimension.ordinal() : 0,
             var1x -> {
                c().collagePopDimension = NebulaConfig.KineticDimension.values()[var1x];
@@ -1690,7 +1690,7 @@ final class Pages {
          )
       );
       if (c().collagePopDimension == NebulaConfig.KineticDimension.MODE_3D) {
-         var0.add(new Ui.Slider("lyricsnebula.opt.distance", 0.5, 2.0, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult));
+         var0.add(new Ui.Slider("nebula.opt.distance", 0.5, 2.0, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult));
       }
 
       addModernLyricsOptions(var0, var1);
@@ -1699,9 +1699,9 @@ final class Pages {
    private static void addStickerPulseOptions(Ui.Card var0, NebulaHubScreen var1) {
       var0.add(
          new Ui.Choice(
-            "lyricsnebula.opt.sticker_dimension",
-            "lyricsnebula.opt.sticker_dimension.desc",
-            new String[]{"lyricsnebula.kinetic.dim.2d", "lyricsnebula.kinetic.dim.3d"},
+            "nebula.opt.sticker_dimension",
+            "nebula.opt.sticker_dimension.desc",
+            new String[]{"nebula.kinetic.dim.2d", "nebula.kinetic.dim.3d"},
             () -> c().stickerPulseDimension != null ? c().stickerPulseDimension.ordinal() : 0,
             var1x -> {
                c().stickerPulseDimension = NebulaConfig.KineticDimension.values()[var1x];
@@ -1711,7 +1711,7 @@ final class Pages {
          )
       );
       if (c().stickerPulseDimension == NebulaConfig.KineticDimension.MODE_3D) {
-         var0.add(new Ui.Slider("lyricsnebula.opt.distance", 0.5, 2.0, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult));
+         var0.add(new Ui.Slider("nebula.opt.distance", 0.5, 2.0, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult));
       }
 
       addModernLyricsOptions(var0, var1);
@@ -1720,51 +1720,51 @@ final class Pages {
    private static void addSparkleDriftOptions(Ui.Card var0, NebulaHubScreen var1) {
       var0.add(
             new Ui.Toggle(
-               "lyricsnebula.opt.sparkle_theme_accent",
-               "lyricsnebula.opt.sparkle_theme_accent.desc",
+               "nebula.opt.sparkle_theme_accent",
+               "nebula.opt.sparkle_theme_accent.desc",
                () -> c().sparkleDriftThemeAccent,
                var0x -> c().sparkleDriftThemeAccent = var0x
             )
          )
          .add(
             new Ui.Toggle(
-               "lyricsnebula.opt.modern_follow_camera",
-               "lyricsnebula.opt.modern_follow_camera.desc",
+               "nebula.opt.modern_follow_camera",
+               "nebula.opt.modern_follow_camera.desc",
                () -> c().modernFollowCamera,
                var0x -> c().modernFollowCamera = var0x
             )
          )
-         .add(new Ui.Slider("lyricsnebula.opt.distance", 0.6, 1.8, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult))
-         .add(new Ui.Toggle("lyricsnebula.opt.glow", "lyricsnebula.opt.glow.desc", () -> c().glow, var0x -> c().glow = var0x))
-         .add(new Ui.Toggle("lyricsnebula.opt.beat_glow", "lyricsnebula.opt.beat_glow.desc", () -> c().beatGlow, var0x -> c().beatGlow = var0x));
+         .add(new Ui.Slider("nebula.opt.distance", 0.6, 1.8, 0.05, () -> c().lyricsDistance, var0x -> c().lyricsDistance = (float)var0x, Pages::mult))
+         .add(new Ui.Toggle("nebula.opt.glow", "nebula.opt.glow.desc", () -> c().glow, var0x -> c().glow = var0x))
+         .add(new Ui.Toggle("nebula.opt.beat_glow", "nebula.opt.beat_glow.desc", () -> c().beatGlow, var0x -> c().beatGlow = var0x));
    }
 
    private static void addModernLyricsOptions(Ui.Card var0, NebulaHubScreen var1) {
       var0.add(
             new Ui.Toggle(
-               "lyricsnebula.opt.modern_follow_camera",
-               "lyricsnebula.opt.modern_follow_camera.desc",
+               "nebula.opt.modern_follow_camera",
+               "nebula.opt.modern_follow_camera.desc",
                () -> c().modernFollowCamera,
                var0x -> c().modernFollowCamera = var0x
             )
          )
          .add(
             new Ui.Toggle(
-               "lyricsnebula.opt.random_position", "lyricsnebula.opt.random_position.desc", () -> c().randomPosition, var0x -> c().randomPosition = var0x
+               "nebula.opt.random_position", "nebula.opt.random_position.desc", () -> c().randomPosition, var0x -> c().randomPosition = var0x
             )
          )
-         .add(new Ui.Toggle("lyricsnebula.opt.glow", "lyricsnebula.opt.glow.desc", () -> c().glow, var1x -> {
+         .add(new Ui.Toggle("nebula.opt.glow", "nebula.opt.glow.desc", () -> c().glow, var1x -> {
             c().glow = var1x;
             var1.rebuildSoon();
          }));
       if (c().glow) {
          var0.add(
-               new Ui.Slider("lyricsnebula.style.glowstrength", 0.1, 1.5, 0.05, () -> c().glowIntensity, var0x -> c().glowIntensity = (float)var0x, Pages::pct)
+               new Ui.Slider("nebula.style.glowstrength", 0.1, 1.5, 0.05, () -> c().glowIntensity, var0x -> c().glowIntensity = (float)var0x, Pages::pct)
             )
-            .add(new Ui.Colors("lyricsnebula.style.glowcolor", "lyricsnebula.opt.glow_color.desc", () -> c().glowColor, var0x -> c().glowColor = var0x));
+            .add(new Ui.Colors("nebula.style.glowcolor", "nebula.opt.glow_color.desc", () -> c().glowColor, var0x -> c().glowColor = var0x));
       }
 
-      var0.add(new Ui.Toggle("lyricsnebula.opt.beat_glow", "lyricsnebula.opt.beat_glow.desc", () -> c().beatGlow, var0x -> c().beatGlow = var0x));
+      var0.add(new Ui.Toggle("nebula.opt.beat_glow", "nebula.opt.beat_glow.desc", () -> c().beatGlow, var0x -> c().beatGlow = var0x));
    }
 
    private static void clearLyricRenderers() {
@@ -1799,7 +1799,7 @@ final class Pages {
             float var21 = Math.max(40.0F, var19 - (var4x + 2.0F) - 10.0F);
             Gfx.text(
                var3x,
-               Gfx.ellipsize(Ui.tr("lyricsnebula.opt.lyrics_style"), Ui.FB, 8.4F, var21),
+               Gfx.ellipsize(Ui.tr("nebula.opt.lyrics_style"), Ui.FB, 8.4F, var21),
                Ui.FB,
                var4x + 2.0F,
                var5 + 4.5F,
@@ -1809,7 +1809,7 @@ final class Pages {
             if (var1) {
                Gfx.text(
                   var3x,
-                  Gfx.ellipsize(Ui.tr("lyricsnebula.opt.lyrics_style.desc"), Ui.F, 6.8F, var21),
+                  Gfx.ellipsize(Ui.tr("nebula.opt.lyrics_style.desc"), Ui.F, 6.8F, var21),
                   Ui.F,
                   var4x + 2.0F,
                   var5 + 16.0F,

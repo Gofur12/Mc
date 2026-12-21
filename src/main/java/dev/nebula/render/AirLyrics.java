@@ -221,7 +221,7 @@ final class AirLyrics {
 
       try {
          var21 = RenderSystem.getShaderFog();
-         class_758 var22 = ((GameRendererAccessor)var0.field_1773).lyricsnebula$fogRenderer();
+         class_758 var22 = ((GameRendererAccessor)var0.field_1773).nebula$fogRenderer();
          RenderSystem.setShaderFog(var22.method_71109(class_4596.field_60101));
       } catch (Throwable var28) {
          var21 = null;

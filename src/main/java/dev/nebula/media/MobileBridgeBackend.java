@@ -1,6 +1,6 @@
 package dev.nebula.media;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.config.NebulaConfig;
 import com.google.gson.JsonArray;
@@ -37,7 +37,7 @@ public final class MobileBridgeBackend implements MediaBackend {
    private static final int MAX_COVER_BYTES = 4194304;
    private volatile boolean started = false;
    private volatile boolean closed = false;
-   private volatile String status = "lyricsnebula.status.searching";
+   private volatile String status = "nebula.status.searching";
    private volatile String activeSourceApp = "";
    private volatile int httpPort = 8765;
    private volatile long pollIntervalMs = 1000L;
@@ -65,7 +65,7 @@ public final class MobileBridgeBackend implements MediaBackend {
             this.startPoller();
          }
 
-         LyricsNebula.LOG.info("[LyricsNebula] Mobile Bridge ready on 127.0.0.1:{} (Zalith/Android mode)", this.httpPort);
+         Nebula.LOG.info("[Nebula] Mobile Bridge ready on 127.0.0.1:{} (Zalith/Android mode)", this.httpPort);
       }
    }
 
@@ -78,7 +78,7 @@ public final class MobileBridgeBackend implements MediaBackend {
       } catch (Throwable var4) {
       }
 
-      Path var5 = Paths.get("config", "lyricsnebula");
+      Path var5 = Paths.get("config", "nebula");
 
       try {
          Files.createDirectories(var5);
@@ -95,8 +95,8 @@ public final class MobileBridgeBackend implements MediaBackend {
       long var4 = 1000L;
       Path var6 = this.safeConfigDir();
       var2.add(var6.resolve("now_playing.json"));
-      var2.add(Paths.get("/storage/emulated/0/LyricsNebula/now_playing.json"));
-      var2.add(Paths.get("/sdcard/LyricsNebula/now_playing.json"));
+      var2.add(Paths.get("/storage/emulated/0/Nebula/now_playing.json"));
+      var2.add(Paths.get("/sdcard/Nebula/now_playing.json"));
       Path var7 = var6.resolve("mobile_bridge.json");
       String var8 = null;
 
@@ -104,7 +104,7 @@ public final class MobileBridgeBackend implements MediaBackend {
          if (Files.exists(var7)) {
             var8 = Files.readString(var7, StandardCharsets.UTF_8);
          } else {
-            try (InputStream var9 = MobileBridgeBackend.class.getResourceAsStream("/assets/lyricsnebula/mobile_bridge.json")) {
+            try (InputStream var9 = MobileBridgeBackend.class.getResourceAsStream("/assets/nebula/mobile_bridge.json")) {
                if (var9 != null) {
                   var8 = new String(var9.readAllBytes(), StandardCharsets.UTF_8);
 
@@ -116,7 +116,7 @@ public final class MobileBridgeBackend implements MediaBackend {
             }
          }
       } catch (Throwable var19) {
-         LyricsNebula.LOG.debug("[LyricsNebula] Could not read mobile_bridge.json", new Object[]{var19});
+         Nebula.LOG.debug("[Nebula] Could not read mobile_bridge.json", new Object[]{var19});
       }
 
       if (var8 != null && !var8.isBlank()) {
@@ -163,13 +163,13 @@ public final class MobileBridgeBackend implements MediaBackend {
                }
             }
          } catch (Throwable var17) {
-            LyricsNebula.LOG.warn("[LyricsNebula] Invalid mobile_bridge.json: {}", var17.toString());
+            Nebula.LOG.warn("[Nebula] Invalid mobile_bridge.json: {}", var17.toString());
          }
       } else {
          var1.add("http://127.0.0.1:3000/api/bridge/state");
 
          try {
-            String var20 = "{\n  \"_info\": \"LyricsNebula Mobile Bridge for Zalith Launcher / Android\",\n  \"httpPort\": 8765,\n  \"pollIntervalMs\": 1000,\n  \"bridgeUrls\": [\"http://127.0.0.1:3000/api/bridge/state\"]\n}\n";
+            String var20 = "{\n  \"_info\": \"Nebula Mobile Bridge for Zalith Launcher / Android\",\n  \"httpPort\": 8765,\n  \"pollIntervalMs\": 1000,\n  \"bridgeUrls\": [\"http://127.0.0.1:3000/api/bridge/state\"]\n}\n";
             Files.writeString(var7, var20, StandardCharsets.UTF_8);
          } catch (Throwable var14) {
          }
@@ -187,11 +187,11 @@ public final class MobileBridgeBackend implements MediaBackend {
          var1.setReuseAddress(true);
          var1.bind(new InetSocketAddress(InetAddress.getByName("127.0.0.1"), this.httpPort), 8);
          this.serverSocket = var1;
-         this.httpThread = new Thread(this::httpLoop, "LyricsNebula-MobileHTTP");
+         this.httpThread = new Thread(this::httpLoop, "Nebula-MobileHTTP");
          this.httpThread.setDaemon(true);
          this.httpThread.start();
       } catch (Throwable var2) {
-         LyricsNebula.LOG.warn("[LyricsNebula] Mobile HTTP receiver port " + this.httpPort + " unavailable: {}", var2.toString());
+         Nebula.LOG.warn("[Nebula] Mobile HTTP receiver port " + this.httpPort + " unavailable: {}", var2.toString());
       }
    }
 
@@ -288,7 +288,7 @@ public final class MobileBridgeBackend implements MediaBackend {
                   Object var19 = this.pendingCommands.poll();
                   writeResponse(var1, 200, "application/json", "{\"ok\":true,\"command\":" + jsonQuote((String)(var19 == null ? "" : var19)) + "}");
                } else {
-                  writeResponse(var1, 200, "application/json", "{\"ok\":true,\"service\":\"LyricsNebula-MobileBridge\",\"port\":" + this.httpPort + "}");
+                  writeResponse(var1, 200, "application/json", "{\"ok\":true,\"service\":\"Nebula-MobileBridge\",\"port\":" + this.httpPort + "}");
                }
             } else if (!"POST".equals(var8) && !"PUT".equals(var8)) {
                MobileBridgeBackend.TrackPayload var22 = this.bestPayload();
@@ -355,7 +355,7 @@ public final class MobileBridgeBackend implements MediaBackend {
                return;
             }
          }
-      }, "LyricsNebula-MobilePoller");
+      }, "Nebula-MobilePoller");
       this.pollThread.setDaemon(true);
       this.pollThread.start();
    }
@@ -414,7 +414,7 @@ public final class MobileBridgeBackend implements MediaBackend {
       Track var6 = NativeAudioPlayer.get().toModTrack();
       if (var6 != null && !var6.isEmpty()) {
          this.activeSourceApp = var6.sourceApp;
-         this.status = var6.playing ? "lyricsnebula.status.playing" : "lyricsnebula.status.paused";
+         this.status = var6.playing ? "nebula.status.playing" : "nebula.status.paused";
          return var6;
       }
 
@@ -428,11 +428,11 @@ public final class MobileBridgeBackend implements MediaBackend {
             this.activeCoverUrl = var17;
          }
 
-         this.status = var8.playing ? "lyricsnebula.status.playing" : "lyricsnebula.status.paused";
+         this.status = var8.playing ? "nebula.status.playing" : "nebula.status.paused";
          return var8;
       } else {
          if (var7 == null) {
-            this.status = "lyricsnebula.status.searching";
+            this.status = "nebula.status.searching";
             this.activeSourceApp = "";
             return null;
          }
@@ -471,7 +471,7 @@ public final class MobileBridgeBackend implements MediaBackend {
          }
 
          long var16 = var7.updatedAtMs > 0L ? var7.updatedAtMs : var7.receivedAtMs;
-         this.status = var7.playing ? "lyricsnebula.status.playing" : "lyricsnebula.status.paused";
+         this.status = var7.playing ? "nebula.status.playing" : "nebula.status.paused";
          return new Track(var10, var11, var7.album, var7.durationMs, var18, var7.playing, var4, var7.positionMs, var16, System.nanoTime());
       }
    }

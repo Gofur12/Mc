@@ -32,7 +32,7 @@ public abstract class GameRendererMixin {
       ),
       require = 0
    )
-   private void lyricsnebula$chroma(class_9779 deltaTracker, CallbackInfo ci) {
+   private void nebula$chroma(class_9779 deltaTracker, CallbackInfo ci) {
       if (ConfigManager.get().enabled) {
          Chroma.apply(this.field_53066);
          if (Chroma.deferred) {
@@ -44,14 +44,14 @@ public abstract class GameRendererMixin {
    }
 
    @Inject(method = "method_3196", at = @At("RETURN"), require = 0)
-   private void lyricsnebula$captureFov(class_4184 camera, float partialTick, boolean useFovSetting, CallbackInfoReturnable<Float> cir) {
+   private void nebula$captureFov(class_4184 camera, float partialTick, boolean useFovSetting, CallbackInfoReturnable<Float> cir) {
       if (useFovSetting) {
          Proj.fovFromRenderer = cir.getReturnValueF();
       }
    }
 
    @Inject(method = "method_3192", at = @At("HEAD"), require = 0)
-   private void lyricsnebula$frameStart(class_9779 deltaTracker, boolean renderLevel, CallbackInfo ci) {
+   private void nebula$frameStart(class_9779 deltaTracker, boolean renderLevel, CallbackInfo ci) {
       Anim.beginFrame();
    }
 

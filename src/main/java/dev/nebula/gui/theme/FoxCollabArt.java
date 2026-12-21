@@ -191,13 +191,13 @@ public final class FoxCollabArt {
    }
 
    public static float measureCollabBadgeW(String var0) {
-      String var1 = var0 == null ? "LyricsNebula × Ozy" : var0;
+      String var1 = var0 == null ? "Nebula × Ozy" : var0;
       return Gfx.textWidth(var1, Ui.FB, 5.8F) + 21.0F;
    }
 
    public static void drawCollabBadge(class_332 var0, float var1, float var2, float var3, String var4, float var5) {
       if (var0 != null && !(var5 <= 0.02F)) {
-         String var6 = var4 == null ? "LyricsNebula × Ozy" : var4;
+         String var6 = var4 == null ? "Nebula × Ozy" : var4;
          float var7 = measureCollabBadgeW(var6);
          float var8 = Math.min(var3 * 0.5F, 7.5F);
          Gfx.roundGradient(var0, var1, var2, var7, var3, var8, Col.alpha(1947146026, var5), Col.alpha(-2012671714, var5));

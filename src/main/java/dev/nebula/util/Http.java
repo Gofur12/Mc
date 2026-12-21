@@ -17,7 +17,7 @@ import java.util.StringJoiner;
 import java.util.concurrent.TimeoutException;
 
 public final class Http {
-   public static final String USER_AGENT = "LyricsNebula/1.0 (Minecraft mod; https://modrinth.com/mod/lyricsnebula)";
+   public static final String USER_AGENT = "Nebula/1.0 (Minecraft mod; https://modrinth.com/mod/nebula)";
    private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofMillis(4000L)).followRedirects(Redirect.NORMAL).build();
    public static final ThreadLocal<Long> DEADLINE = new ThreadLocal<>();
 
@@ -48,7 +48,7 @@ public final class Http {
       Builder var5 = HttpRequest.newBuilder(URI.create(var0))
          .timeout(Duration.ofMillis(var2))
          .GET()
-         .header("User-Agent", "LyricsNebula/1.0 (Minecraft mod; https://modrinth.com/mod/lyricsnebula)");
+         .header("User-Agent", "Nebula/1.0 (Minecraft mod; https://modrinth.com/mod/nebula)");
       if (var1 != null) {
          var1.forEach(var5::header);
       }
@@ -61,7 +61,7 @@ public final class Http {
       HttpRequest var1 = HttpRequest.newBuilder(URI.create(var0))
          .timeout(Duration.ofMillis(5000L))
          .GET()
-         .header("User-Agent", "LyricsNebula/1.0 (Minecraft mod; https://modrinth.com/mod/lyricsnebula)")
+         .header("User-Agent", "Nebula/1.0 (Minecraft mod; https://modrinth.com/mod/nebula)")
          .build();
       HttpResponse var2 = CLIENT.send(var1, BodyHandlers.ofByteArray());
       return var2.statusCode() == 200 ? (byte[])var2.body() : null;
@@ -72,7 +72,7 @@ public final class Http {
       Builder var5 = HttpRequest.newBuilder(URI.create(var1))
          .timeout(Duration.ofMillis(5000L))
          .method(var0, var4)
-         .header("User-Agent", "LyricsNebula/1.0 (Minecraft mod; https://modrinth.com/mod/lyricsnebula)");
+         .header("User-Agent", "Nebula/1.0 (Minecraft mod; https://modrinth.com/mod/nebula)");
       if (var3 != null) {
          var5.header("Content-Type", "application/x-www-form-urlencoded");
       }

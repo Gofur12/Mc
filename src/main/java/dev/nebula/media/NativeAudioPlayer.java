@@ -1,6 +1,6 @@
 package dev.nebula.media;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
@@ -88,12 +88,12 @@ public final class NativeAudioPlayer {
    private volatile boolean enforceFullDuration = true;
    private static final long MANUAL_SKIP_DEBOUNCE_MS = 400L;
    private static final ExecutorService COVER_EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-NativeCover");
+      Thread var1 = new Thread(var0, "Nebula-NativeCover");
       var1.setDaemon(true);
       return var1;
    });
    private static final ExecutorService SFX_EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-StreamSfx");
+      Thread var1 = new Thread(var0, "Nebula-StreamSfx");
       var1.setDaemon(true);
       return var1;
    });
@@ -721,7 +721,7 @@ public final class NativeAudioPlayer {
                   this.playerThread.interrupt();
                }
 
-               this.playerThread = new Thread(() -> this.runPlayback(var1, var2), "LyricsNebula-NativeAudio");
+               this.playerThread = new Thread(() -> this.runPlayback(var1, var2), "Nebula-NativeAudio");
                this.playerThread.setDaemon(true);
                this.playerThread.start();
             }
@@ -803,7 +803,7 @@ public final class NativeAudioPlayer {
             this.playerThread.interrupt();
          }
 
-         this.playerThread = new Thread(() -> this.runPlayback(var1, var4), "LyricsNebula-NativeAudio");
+         this.playerThread = new Thread(() -> this.runPlayback(var1, var4), "Nebula-NativeAudio");
          this.playerThread.setDaemon(true);
          this.playerThread.start();
       }
@@ -875,7 +875,7 @@ public final class NativeAudioPlayer {
             this.resolvingAudio = false;
          } else {
             if (var1.streamUrl != null && !var1.streamUrl.isBlank() && NativeMusicHub.isStreamUrlExpired(var1.streamUrl)) {
-               LyricsNebula.LOG.info("[LyricsNebula-Music] URL stream '{}' sudah mendekati/melewati expire, hapus cache & cari ID/URL terbaru...", var1.title);
+               Nebula.LOG.info("[Nebula-Music] URL stream '{}' sudah mendekati/melewati expire, hapus cache & cari ID/URL terbaru...", var1.title);
                NativeMusicHub.invalidateFailedStream(var1, var1.streamUrl, var1.activeStreamVideoId);
             }
 
@@ -947,9 +947,9 @@ public final class NativeAudioPlayer {
                   this.audioStarted = false;
                   this.statusMessage = var50;
                   NativeMusicHub.reportPlaybackError(var50);
-                  LyricsNebula.LOG
+                  Nebula.LOG
                      .warn(
-                        "[LyricsNebula-Music] Stream tidak tersedia untuk '{}' (id={}, ytVideoId={}): {}",
+                        "[Nebula-Music] Stream tidak tersedia untuk '{}' (id={}, ytVideoId={}): {}",
                         new Object[]{var1.title, var1.id, var1.ytVideoId, var50}
                      );
                   return;
@@ -975,7 +975,7 @@ public final class NativeAudioPlayer {
 
                         if (var8 != null && !var8.isBlank()) {
                            if (NativeMusicHub.isStreamUrlExpired(var8)) {
-                              LyricsNebula.LOG.warn("[LyricsNebula-Music] URL '{}' kadaluarsa sebelum unduh, mencari ID & URL terbaru...", var1.title);
+                              Nebula.LOG.warn("[Nebula-Music] URL '{}' kadaluarsa sebelum unduh, mencari ID & URL terbaru...", var1.title);
                               boolean var13 = "youtube".equals(var1.activeStreamProvider) || var8.contains("googlevideo.com") || var8.contains("youtube.com");
                               NativeMusicHub.invalidateFailedStream(var1, var8, var1.activeStreamVideoId);
                               String var14 = NativeMusicHub.recoverStreamForPlayback(var1, var2, var13, true, var46);
@@ -991,9 +991,9 @@ public final class NativeAudioPlayer {
 
                               var11 = new NativeAudioPlayer.ExpiredStreamException(var8);
                            } else {
-                              LyricsNebula.LOG
+                              Nebula.LOG
                                  .info(
-                                    "[LyricsNebula-Music] Mengunduh stream '{}' [provider={}] -> {}", new Object[]{var1.title, var1.activeStreamProvider, var8}
+                                    "[Nebula-Music] Mengunduh stream '{}' [provider={}] -> {}", new Object[]{var1.title, var1.activeStreamProvider, var8}
                                  );
 
                               try {
@@ -1005,7 +1005,7 @@ public final class NativeAudioPlayer {
                                  var11 = null;
                               } catch (Throwable var40) {
                                  if (this.isCancelledException(var40, var2)) {
-                                    LyricsNebula.LOG.info("[LyricsNebula-Music] Unduhan stream '{}' dibatalkan karena perpindahan lagu", var1.title);
+                                    Nebula.LOG.info("[Nebula-Music] Unduhan stream '{}' dibatalkan karena perpindahan lagu", var1.title);
                                     return;
                                  }
 
@@ -1017,9 +1017,9 @@ public final class NativeAudioPlayer {
                                  boolean var18 = "youtube".equals(var1.activeStreamProvider)
                                     || var8.contains("googlevideo.com")
                                     || var8.contains("youtube.com");
-                                 LyricsNebula.LOG
+                                 Nebula.LOG
                                     .warn(
-                                       "[LyricsNebula-Music] Stream download gagal untuk '{}' (http={}, wasYt={}, url={}): {}",
+                                       "[Nebula-Music] Stream download gagal untuk '{}' (http={}, wasYt={}, url={}): {}",
                                        new Object[]{var1.title, var56, var18, var8, var40.toString()}
                                     );
                                  if (!var16 && !var17) {
@@ -1087,13 +1087,13 @@ public final class NativeAudioPlayer {
          } catch (Throwable var41) {
             label1199: {
                if (this.isCancelledException(var41, var2)) {
-                  LyricsNebula.LOG.debug("[LyricsNebula-Music] Decode '{}' dihentikan karena skip/stop", new Object[]{var1.title});
+                  Nebula.LOG.debug("[Nebula-Music] Decode '{}' dihentikan karena skip/stop", new Object[]{var1.title});
                   return;
                }
 
                if (var1.localPath == null && this.trackGenerationId.get() == var2 && this.active) {
-                  LyricsNebula.LOG
-                     .warn("[LyricsNebula-Music] Decode/durasi bermasalah untuk '{}' (url={}): {}", new Object[]{var1.title, var1.streamUrl, var41.toString()});
+                  Nebula.LOG
+                     .warn("[Nebula-Music] Decode/durasi bermasalah untuk '{}' (url={}): {}", new Object[]{var1.title, var1.streamUrl, var41.toString()});
                   String var48 = var1.streamUrl == null ? "" : var1.streamUrl;
                   boolean var51 = "youtube".equals(var1.activeStreamProvider) || var48.contains("googlevideo.com") || var48.contains("youtube.com");
                   if (!var48.isBlank()) {
@@ -1130,9 +1130,9 @@ public final class NativeAudioPlayer {
                      && var53.actualMs >= Math.max(55000L, (long)(var53.catalogMs * 0.5))
                      && var5 != null
                      && Files.exists(var5)) {
-                     LyricsNebula.LOG
+                     Nebula.LOG
                         .warn(
-                           "[LyricsNebula-Music] Tidak ada mirror full lain untuk '{}', memutar stream {}ms/{}ms",
+                           "[Nebula-Music] Tidak ada mirror full lain untuk '{}', memutar stream {}ms/{}ms",
                            new Object[]{var1.title, var53.actualMs, var53.catalogMs}
                         );
                      this.enforceFullDuration = false;
@@ -1149,10 +1149,10 @@ public final class NativeAudioPlayer {
          }
       } catch (Throwable var42) {
          if (this.isCancelledException(var42, var2)) {
-            LyricsNebula.LOG.debug("[LyricsNebula-Music] Playback '{}' dibatalkan secara normal", new Object[]{var1.title});
+            Nebula.LOG.debug("[Nebula-Music] Playback '{}' dibatalkan secara normal", new Object[]{var1.title});
          } else if (this.trackGenerationId.get() == var2 && this.active) {
-            LyricsNebula.LOG
-               .warn("[LyricsNebula-Music] Native playback error for '{}' (url={}): {}", new Object[]{var1.title, var1.streamUrl, var42.toString(), var42});
+            Nebula.LOG
+               .warn("[Nebula-Music] Native playback error for '{}' (url={}): {}", new Object[]{var1.title, var1.streamUrl, var42.toString(), var42});
             String var9 = var42.getMessage() != null && !var42.getMessage().isBlank() ? var42.getMessage() : var42.getClass().getSimpleName();
             String var10 = var9.startsWith("Gagal") ? var9 : "Gagal stream (" + var9 + ")";
             this.active = false;
@@ -1368,9 +1368,9 @@ public final class NativeAudioPlayer {
                this.alCumulativeSecOffset = true;
                if (!this.alClockAnomalyLogged) {
                   this.alClockAnomalyLogged = true;
-                  LyricsNebula.LOG
+                  Nebula.LOG
                      .warn(
-                        "[LyricsNebula-Audio] OpenAL driver AL_SEC_OFFSET kumulatif terdeteksi (offset={}ms, queuedTail={}ms); sinkronisasi tetap memakai jam OpenAL murni.",
+                        "[Nebula-Audio] OpenAL driver AL_SEC_OFFSET kumulatif terdeteksi (offset={}ms, queuedTail={}ms); sinkronisasi tetap memakai jam OpenAL murni.",
                         new Object[]{Math.round(var24), Math.round(var21)}
                      );
                }
@@ -2766,7 +2766,7 @@ public final class NativeAudioPlayer {
       if (var1 != null && !var1.isBlank()) {
          if (var1.startsWith("file:")) {
             Path var117 = Path.of(URI.create(var1));
-            Path var118 = Files.createTempFile("lyricsnebula_audio_", ".tmp");
+            Path var118 = Files.createTempFile("nebula_audio_", ".tmp");
 
             try {
                Files.copy(var117, var118, StandardCopyOption.REPLACE_EXISTING);
@@ -2826,7 +2826,7 @@ public final class NativeAudioPlayer {
                      var12 = var11.getResponseCode();
                   } catch (SocketTimeoutException var106) {
                      var11.disconnect();
-                     LyricsNebula.LOG.warn("[LyricsNebula-Music] Timeout saat koneksi stream url={}", new Object[]{var9, var106});
+                     Nebula.LOG.warn("[Nebula-Music] Timeout saat koneksi stream url={}", new Object[]{var9, var106});
                      throw new IOException("Timeout", var106);
                   }
 
@@ -2844,7 +2844,7 @@ public final class NativeAudioPlayer {
 
                   if (var12 >= 400) {
                      var11.disconnect();
-                     LyricsNebula.LOG.warn("[LyricsNebula-Music] HTTP {} saat mengunduh audio url={}", new Object[]{var12, var9});
+                     Nebula.LOG.warn("[Nebula-Music] HTTP {} saat mengunduh audio url={}", new Object[]{var12, var9});
                      throw new NativeAudioPlayer.StreamHttpException(var12, var9);
                   }
 
@@ -2873,7 +2873,7 @@ public final class NativeAudioPlayer {
                      return this.downloadHlsToTempFile(var9, var120, var2, var4, var8);
                   }
 
-                  Path var18 = Files.createTempFile("lyricsnebula_audio_", ".tmp");
+                  Path var18 = Files.createTempFile("nebula_audio_", ".tmp");
                   byte[] var19 = new byte[32];
                   int var20 = 0;
                   long var21 = 0L;
@@ -2895,9 +2895,9 @@ public final class NativeAudioPlayer {
                            if (var27 != 0) {
                               if (!var23) {
                                  var23 = true;
-                                 LyricsNebula.LOG
+                                 Nebula.LOG
                                     .info(
-                                       "[LyricsNebula-Music] Stream terbuka (HTTP {}, expected={}B), menerima byte audio dari {}",
+                                       "[Nebula-Music] Stream terbuka (HTTP {}, expected={}B), menerima byte audio dari {}",
                                        new Object[]{var12, var13, var9}
                                     );
                               }
@@ -2950,9 +2950,9 @@ public final class NativeAudioPlayer {
                               throw new IOException("Unduhan dibatalkan");
                            }
 
-                           LyricsNebula.LOG
+                           Nebula.LOG
                               .warn(
-                                 "[LyricsNebula-Music] Stream terputus di {}/{} bytes, mencoba Range resume ke-{} untuk {}",
+                                 "[Nebula-Music] Stream terputus di {}/{} bytes, mencoba Range resume ke-{} untuk {}",
                                  new Object[]{var21, var13, var122 + 1, var9}
                               );
                            HttpURLConnection var126 = (HttpURLConnection)new URL(var9).openConnection();
@@ -3024,7 +3024,7 @@ public final class NativeAudioPlayer {
                      } catch (Throwable var97) {
                      }
 
-                     LyricsNebula.LOG.warn("[LyricsNebula-Music] Read Timeout saat mengunduh audio url={}", new Object[]{var9, var115});
+                     Nebula.LOG.warn("[Nebula-Music] Read Timeout saat mengunduh audio url={}", new Object[]{var9, var115});
                      throw new IOException("Timeout", var115);
                   } catch (Throwable var116) {
                      try {
@@ -3133,7 +3133,7 @@ public final class NativeAudioPlayer {
             throw new IOException("Playlist HLS tidak memiliki segmen audio");
          }
 
-         Path var63 = Files.createTempFile("lyricsnebula_hls_", ".tmp");
+         Path var63 = Files.createTempFile("nebula_hls_", ".tmp");
          byte[] var64 = new byte[32];
          int var65 = 0;
          long var66 = 0L;
@@ -3233,7 +3233,7 @@ public final class NativeAudioPlayer {
 
             var67.flush();
             String var72 = var11 ? "m4a" : detectFormat(((NativeAudioPlayer.HlsSegment)var57.get(0)).url, Arrays.copyOf(var64, var65));
-            LyricsNebula.LOG.info("[LyricsNebula-Music] Selesai unduh HLS ({} segmen, {} bytes, fmt={})", new Object[]{var57.size(), var66, var72});
+            Nebula.LOG.info("[Nebula-Music] Selesai unduh HLS ({} segmen, {} bytes, fmt={})", new Object[]{var57.size(), var66, var72});
             return new NativeAudioPlayer.StreamFile(var63, var72);
          } catch (Throwable var56) {
             try {
@@ -3923,13 +3923,13 @@ public final class NativeAudioPlayer {
                }
 
                var6 = var7;
-               LyricsNebula.LOG
+               Nebula.LOG
                   .info(
-                     "[LyricsNebula-SFX] Memuat suara custom '{}' ({} Hz, {} ch, {} ms)",
+                     "[Nebula-SFX] Memuat suara custom '{}' ({} Hz, {} ch, {} ms)",
                      new Object[]{var7, var5.sampleRate(), var5.channels(), var5.durationMs()}
                   );
             } catch (Throwable var78) {
-               LyricsNebula.LOG.warn("[LyricsNebula-SFX] Gagal decode suara notifikasi '{}' ({}), fallback ke Default Chime", new Object[]{var7, var78.toString()});
+               Nebula.LOG.warn("[Nebula-SFX] Gagal decode suara notifikasi '{}' ({}), fallback ke Default Chime", new Object[]{var7, var78.toString()});
                var5 = null;
             }
          }
@@ -3958,7 +3958,7 @@ public final class NativeAudioPlayer {
                      this.sfxSource = AL10.alGenSources();
                      int var17 = AL10.alGetError();
                      if (var17 != 0 || this.sfxSource == 0) {
-                        LyricsNebula.LOG.warn("[LyricsNebula-SFX] Gagal alGenSources untuk SFX (err={})", var17);
+                        Nebula.LOG.warn("[Nebula-SFX] Gagal alGenSources untuk SFX (err={})", var17);
                         return;
                      }
                   } else {
@@ -3976,23 +3976,23 @@ public final class NativeAudioPlayer {
 
                   var8 = this.sfxSource;
                } else {
-                  LyricsNebula.LOG.warn("[LyricsNebula-SFX] OpenAL context belum aktif di thread SFX; mencoba membuat context sementara");
+                  Nebula.LOG.warn("[Nebula-SFX] OpenAL context belum aktif di thread SFX; mencoba membuat context sementara");
                   var10 = ALC10.alcOpenDevice((ByteBuffer)null);
                   if (var10 == 0L) {
-                     LyricsNebula.LOG.warn("[LyricsNebula-SFX] Gagal membuka OpenAL device sementara untuk SFX");
+                     Nebula.LOG.warn("[Nebula-SFX] Gagal membuka OpenAL device sementara untuk SFX");
                      return;
                   }
 
                   var12 = ALC10.alcCreateContext(var10, (IntBuffer)null);
                   if (var12 == 0L || !ALC10.alcMakeContextCurrent(var12)) {
-                     LyricsNebula.LOG.warn("[LyricsNebula-SFX] Gagal mengikat OpenAL context sementara (ctx={})", var12);
+                     Nebula.LOG.warn("[Nebula-SFX] Gagal mengikat OpenAL context sementara (ctx={})", var12);
                      return;
                   }
 
                   var9 = true;
                   var8 = AL10.alGenSources();
                   if (AL10.alGetError() != 0 || var8 == 0) {
-                     LyricsNebula.LOG.warn("[LyricsNebula-SFX] Gagal membuat source SFX pada context sementara");
+                     Nebula.LOG.warn("[Nebula-SFX] Gagal membuat source SFX pada context sementara");
                      return;
                   }
                }
@@ -4004,7 +4004,7 @@ public final class NativeAudioPlayer {
                AL10.alSourcef(var8, 4106, var81);
                var79 = AL10.alGenBuffers();
                if (var79 == 0) {
-                  LyricsNebula.LOG.warn("[LyricsNebula-SFX] Gagal alGenBuffers untuk SFX");
+                  Nebula.LOG.warn("[Nebula-SFX] Gagal alGenBuffers untuk SFX");
                } else {
                   int var82 = var5.channels() == 1 ? 4353 : 4355;
                   var14 = MemoryUtil.memAlloc(var5.pcm16Le().length);
@@ -4013,18 +4013,18 @@ public final class NativeAudioPlayer {
                   AL10.alBufferData(var79, var82, var14, var5.sampleRate());
                   int var19 = AL10.alGetError();
                   if (var19 != 0) {
-                     LyricsNebula.LOG.warn("[LyricsNebula-SFX] OpenAL alBufferData error={} untuk '{}'", new Object[]{var19, var6});
+                     Nebula.LOG.warn("[Nebula-SFX] OpenAL alBufferData error={} untuk '{}'", new Object[]{var19, var6});
                   } else {
                      AL10.alSourceQueueBuffers(var8, var79);
                      AL10.alSourcePlay(var8);
                      int var20 = AL10.alGetError();
                      if (var20 != 0) {
-                        LyricsNebula.LOG.warn("[LyricsNebula-SFX] OpenAL alSourcePlay error={} untuk '{}'", new Object[]{var20, var6});
+                        Nebula.LOG.warn("[Nebula-SFX] OpenAL alSourcePlay error={} untuk '{}'", new Object[]{var20, var6});
                      } else {
                         long var21 = var5.durationMs();
-                        LyricsNebula.LOG
+                        Nebula.LOG
                            .info(
-                              "[LyricsNebula-SFX] Memutar SFX OpenAL [{}] ({} Hz, {} ch, {} ms, gain={})",
+                              "[Nebula-SFX] Memutar SFX OpenAL [{}] ({} Hz, {} ch, {} ms, gain={})",
                               new Object[]{var6, var5.sampleRate(), var5.channels(), var21, String.format(Locale.ROOT, "%.2f", var81)}
                            );
                         long var23 = Math.min(8500L, Math.max(300L, var21 + 250L));
@@ -4037,7 +4037,7 @@ public final class NativeAudioPlayer {
                   }
                }
             } catch (Throwable var76) {
-               LyricsNebula.LOG.warn("[LyricsNebula-SFX] Error playback OpenAL untuk '{}': {}", new Object[]{var6, var76.toString()});
+               Nebula.LOG.warn("[Nebula-SFX] Error playback OpenAL untuk '{}': {}", new Object[]{var6, var76.toString()});
             } finally {
                if (var14 != null) {
                   MemoryUtil.memFree(var14);

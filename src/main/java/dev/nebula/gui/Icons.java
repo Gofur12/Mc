@@ -1,6 +1,6 @@
 package dev.nebula.gui;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.gui.theme.ThemeRenderer;
 import dev.nebula.render.Gfx;
 import dev.nebula.util.Col;
@@ -17,7 +17,7 @@ public final class Icons {
    }
 
    private static class_2960 tex(String var0) {
-      return CACHE.computeIfAbsent(var0, var0x -> LyricsNebula.id("textures/gui/icons/" + var0x + ".png"));
+      return CACHE.computeIfAbsent(var0, var0x -> Nebula.id("textures/gui/icons/" + var0x + ".png"));
    }
 
    public static void draw(class_332 var0, String var1, float var2, float var3, float var4, int var5) {

@@ -1,6 +1,6 @@
 package dev.nebula.config;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.gui.theme.ThemeRenderer;
 import dev.nebula.gui.theme.UiTheme;
 import com.google.gson.Gson;
@@ -43,7 +43,7 @@ public final class ConfigManager {
    }
 
    public static Path dir() {
-      Path var0 = FabricLoader.getInstance().getConfigDir().resolve("lyricsnebula");
+      Path var0 = FabricLoader.getInstance().getConfigDir().resolve("nebula");
 
       try {
          Files.createDirectories(var0);
@@ -381,7 +381,7 @@ public final class ConfigManager {
                config = var2;
             }
          } catch (Exception var6) {
-            LyricsNebula.LOG.warn("Could not read config, using defaults", var6);
+            Nebula.LOG.warn("Could not read config, using defaults", var6);
          }
       }
 
@@ -490,7 +490,7 @@ public final class ConfigManager {
          save();
          ThemeRenderer.syncReGlassCache();
       } catch (Exception var4) {
-         LyricsNebula.LOG.warn("Could not apply profile", var4);
+         Nebula.LOG.warn("Could not apply profile", var4);
       }
    }
 

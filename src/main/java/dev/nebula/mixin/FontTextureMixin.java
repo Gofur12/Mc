@@ -16,10 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(class_380.class)
 public abstract class FontTextureMixin extends class_1044 {
    @Inject(method = "<init>", at = @At("TAIL"), require = 0)
-   private void lyricsnebula$smooth(Supplier<String> name, class_8538 types, boolean colored, CallbackInfo ci) {
+   private void nebula$smooth(Supplier<String> name, class_8538 types, boolean colored, CallbackInfo ci) {
       try {
          String n = name.get();
-         if (n != null && n.startsWith("lyricsnebula:") && !n.contains("badge")) {
+         if (n != null && n.startsWith("nebula:") && !n.contains("badge")) {
             this.field_63613 = RenderSystem.getSamplerCache().method_75297(FilterMode.LINEAR);
             class_1011 blank = new class_1011(colored ? class_1012.field_4997 : class_1012.field_4998, 256, 256, true);
 

@@ -1,6 +1,6 @@
 package dev.nebula.render;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.config.NebulaConfig;
 import dev.nebula.mixin.PostChainAccessor;
@@ -80,7 +80,7 @@ public final class Chroma {
             WorldLyrics.renderGhost(new class_4587(), buffers);
             buffers.method_22993();
          } catch (Throwable t) {
-            LyricsNebula.LOG.debug("ghost lyrics draw failed", t);
+            Nebula.LOG.debug("ghost lyrics draw failed", t);
          } finally {
             mv.popMatrix();
             if (oldFog != null) {
@@ -109,7 +109,7 @@ public final class Chroma {
             WorldLyrics.renderWorld(new class_4587(), buffers);
             buffers.method_22993();
          } catch (Throwable t) {
-            LyricsNebula.LOG.debug("late lyrics draw failed", t);
+            Nebula.LOG.debug("late lyrics draw failed", t);
          } finally {
             mv.popMatrix();
             if (oldFog != null) {
@@ -155,7 +155,7 @@ public final class Chroma {
 
       if (!(strength <= 0.0F) && !failed && haveMatrices && mc.field_1687 != null && mc.field_1724 != null) {
          try {
-            class_279 chain = mc.method_62887().method_62941(LyricsNebula.id("chroma"), class_9960.field_53902);
+            class_279 chain = mc.method_62887().method_62941(Nebula.id("chroma"), class_9960.field_53902);
             if (chain == null) {
                return;
             }
@@ -172,7 +172,7 @@ public final class Chroma {
             chain.method_1258(mc.method_1522(), pool);
          } catch (Throwable t) {
             failed = true;
-            LyricsNebula.LOG.warn("Chroma effect could not run, turning it off for this session", t);
+            Nebula.LOG.warn("Chroma effect could not run, turning it off for this session", t);
          }
       }
    }
@@ -180,10 +180,10 @@ public final class Chroma {
    private static void hook(class_279 chain) {
       hooked = chain;
 
-      for (class_283 pass : ((PostChainAccessor)chain).lyricsnebula$passes()) {
-         Map<String, GpuBuffer> map = ((PostPassAccessor)pass).lyricsnebula$uniforms();
+      for (class_283 pass : ((PostChainAccessor)chain).nebula$passes()) {
+         Map<String, GpuBuffer> map = ((PostPassAccessor)pass).nebula$uniforms();
          if (map.containsKey("ChromaConfig")) {
-            ubo = RenderSystem.getDevice().createBuffer(() -> "LyricsNebula Chroma", 136, 256L);
+            ubo = RenderSystem.getDevice().createBuffer(() -> "Nebula Chroma", 136, 256L);
             GpuBuffer old = map.put("ChromaConfig", ubo);
             if (old != null && old != ubo) {
                old.close();

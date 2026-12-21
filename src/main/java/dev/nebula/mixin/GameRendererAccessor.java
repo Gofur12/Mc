@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(class_757.class)
 public interface GameRendererAccessor {
    @Accessor("field_60793")
-   class_758 lyricsnebula$fogRenderer();
+   class_758 nebula$fogRenderer();
 }

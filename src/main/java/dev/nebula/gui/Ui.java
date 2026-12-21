@@ -1,6 +1,6 @@
 package dev.nebula.gui;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.gui.theme.ThemeRenderer;
 import dev.nebula.render.Gfx;
@@ -807,9 +807,9 @@ public final class Ui {
       @Override
       public void render(class_332 var1, float var2, float var3, double var4, double var6, float var8) {
          this.drawHover(var1, var2, var3, var4, var6, var8);
-         String var9 = this.listening ? Ui.tr("lyricsnebula.menu.press_key") : this.mapping.method_16007().getString();
+         String var9 = this.listening ? Ui.tr("nebula.menu.press_key") : this.mapping.method_16007().getString();
          if (this.mapping.method_1415() && !this.listening) {
-            var9 = Ui.tr("lyricsnebula.menu.unbound");
+            var9 = Ui.tr("nebula.menu.unbound");
          }
 
          float var11 = Math.max(26.0F, Gfx.textWidth(var9, Ui.FB, 7.6F) + 14.0F);
@@ -852,7 +852,7 @@ public final class Ui {
          if (this.listening) {
             Gfx.text(
                var1,
-               Ui.tr("lyricsnebula.menu.esc_unbind"),
+               Ui.tr("nebula.menu.esc_unbind"),
                Ui.F,
                var2 + this.x + 10.0F,
                var3 + this.y + this.h - 7.0F,
@@ -863,9 +863,9 @@ public final class Ui {
       }
 
       private float keyBoxX(float var1) {
-         String var2 = this.listening ? Ui.tr("lyricsnebula.menu.press_key") : this.mapping.method_16007().getString();
+         String var2 = this.listening ? Ui.tr("nebula.menu.press_key") : this.mapping.method_16007().getString();
          if (this.mapping.method_1415() && !this.listening) {
-            var2 = Ui.tr("lyricsnebula.menu.unbound");
+            var2 = Ui.tr("nebula.menu.unbound");
          }
 
          float var4 = Math.max(26.0F, Gfx.textWidth(var2, Ui.FB, 7.6F) + 14.0F);

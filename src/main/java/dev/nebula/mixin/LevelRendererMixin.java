@@ -36,7 +36,7 @@ public abstract class LevelRendererMixin {
    private class_11658 field_61737;
 
    @Inject(method = "method_22710", at = @At("HEAD"), require = 0)
-   private void lyricsnebula$matrices(
+   private void nebula$matrices(
       class_9922 var1,
       class_9779 var2,
       boolean var3,
@@ -60,7 +60,7 @@ public abstract class LevelRendererMixin {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/class_4618;method_23285()V", shift = Shift.AFTER, ordinal = 0),
       require = 0
    )
-   private void lyricsnebula$afterEntities(CallbackInfo var1) {
+   private void nebula$afterEntities(CallbackInfo var1) {
       class_310 var2 = class_310.method_1551();
       if (var2 != null && var2.field_1687 != null && var2.field_1724 != null) {
          class_4587 var3 = new class_4587();

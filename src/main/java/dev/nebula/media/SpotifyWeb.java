@@ -1,6 +1,6 @@
 package dev.nebula.media;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.util.Http;
 import com.google.gson.JsonArray;
@@ -49,7 +49,7 @@ public final class SpotifyWeb {
    private static final String SCOPES = "user-read-playback-state user-read-currently-playing user-modify-playback-state user-library-read playlist-read-private user-read-recently-played";
    private static final HttpClient JSON_CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofMillis(4000L)).followRedirects(Redirect.NORMAL).build();
    private static final ExecutorService EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-SpotifyAction");
+      Thread var1 = new Thread(var0, "Nebula-SpotifyAction");
       var1.setDaemon(true);
       return var1;
    });
@@ -283,7 +283,7 @@ public final class SpotifyWeb {
                state = "on";
             }
          } catch (Throwable var1) {
-            LyricsNebula.LOG.warn("[LyricsNebula] Could not read spotify.json: {}", var1.toString());
+            Nebula.LOG.warn("[Nebula] Could not read spotify.json: {}", var1.toString());
          }
       }
    }
@@ -291,12 +291,12 @@ public final class SpotifyWeb {
    private static synchronized void save() {
       try {
          JsonObject var0 = new JsonObject();
-         var0.addProperty("_info", "Spotify login of LyricsNebula (used for direct playback, search & sync). Delete this file to log out.");
+         var0.addProperty("_info", "Spotify login of Nebula (used for direct playback, search & sync). Delete this file to log out.");
          var0.addProperty("clientId", clientId);
          var0.addProperty("refreshToken", refresh);
          Files.writeString(file(), var0.toString());
       } catch (Throwable var1) {
-         LyricsNebula.LOG.warn("[LyricsNebula] Could not save spotify.json: {}", var1.toString());
+         Nebula.LOG.warn("[Nebula] Could not save spotify.json: {}", var1.toString());
       }
    }
 
@@ -314,7 +314,7 @@ public final class SpotifyWeb {
          state = "waiting";
          error = "";
          uiMessage = "Menunggu login Spotify di browser...";
-         Thread var0 = new Thread(SpotifyWeb::loginFlow, "LyricsNebula Spotify login");
+         Thread var0 = new Thread(SpotifyWeb::loginFlow, "Nebula Spotify login");
          var0.setDaemon(true);
          var0.start();
       }
@@ -389,7 +389,7 @@ public final class SpotifyWeb {
                         var10,
                         200,
                         var9 == null
-                           ? "LyricsNebula is connected to Spotify! Return to Zalith Launcher / Minecraft."
+                           ? "Nebula is connected to Spotify! Return to Zalith Launcher / Minecraft."
                            : "Spotify login was cancelled (" + var9 + ")."
                      );
                   }
@@ -420,7 +420,7 @@ public final class SpotifyWeb {
          }
       } catch (Throwable var27) {
          if (!"on".equals(state)) {
-            LyricsNebula.LOG.warn("[LyricsNebula] Spotify login failed: {}", var27.toString());
+            Nebula.LOG.warn("[Nebula] Spotify login failed: {}", var27.toString());
             state = "error";
             error = "login";
             uiMessage = "Login Spotify gagal: " + var27.getMessage();
@@ -496,7 +496,7 @@ public final class SpotifyWeb {
       fails = 0;
       nextPoll = 0L;
       uiMessage = "Spotify terhubung!";
-      LyricsNebula.LOG.info("[LyricsNebula] Connected to Spotify.");
+      Nebula.LOG.info("[Nebula] Connected to Spotify.");
    }
 
    private static synchronized void takeTokens(String var0) {
@@ -562,7 +562,7 @@ public final class SpotifyWeb {
                   return;
                }
             }
-         }, "LyricsNebula Spotify position");
+         }, "Nebula Spotify position");
          var0.setDaemon(true);
          var0.start();
       }
@@ -1539,7 +1539,7 @@ public final class SpotifyWeb {
       Builder var5 = HttpRequest.newBuilder(URI.create(var1))
          .timeout(Duration.ofMillis(5000L))
          .method(var0, var4)
-         .header("User-Agent", "LyricsNebula/1.0 (Minecraft mod; https://modrinth.com/mod/lyricsnebula)")
+         .header("User-Agent", "Nebula/1.0 (Minecraft mod; https://modrinth.com/mod/nebula)")
          .header("Authorization", "Bearer " + var2);
       if (var3 != null) {
          var5.header("Content-Type", "application/json");
@@ -1623,7 +1623,7 @@ public final class SpotifyWeb {
    }
 
    private static void reply(Socket var0, int var1, String var2) throws Exception {
-      String var3 = "<!doctype html><meta charset=utf-8><title>LyricsNebula</title><body style=\"background:#0b1120;color:#e2e8f0;font:16px sans-serif;display:grid;place-items:center;height:90vh;text-align:center;padding:20px\"><p>"
+      String var3 = "<!doctype html><meta charset=utf-8><title>Nebula</title><body style=\"background:#0b1120;color:#e2e8f0;font:16px sans-serif;display:grid;place-items:center;height:90vh;text-align:center;padding:20px\"><p>"
          + var2
          + "</p>";
       byte[] var4 = var3.getBytes(StandardCharsets.UTF_8);

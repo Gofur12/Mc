@@ -1,6 +1,6 @@
 package dev.nebula.gui;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import net.minecraft.class_1109;
 import net.minecraft.class_310;
@@ -33,7 +33,7 @@ public final class UiSounds {
    }
 
    private static class_3414 event(String name) {
-      return class_3414.method_47908(LyricsNebula.id(name));
+      return class_3414.method_47908(Nebula.id(name));
    }
 
    public static void play(class_3414 e, float pitch) {

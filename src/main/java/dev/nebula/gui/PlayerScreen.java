@@ -1,7 +1,7 @@
 package dev.nebula.gui;
 
 import dev.nebula.Keys;
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.gui.theme.FoxCollabArt;
 import dev.nebula.gui.theme.ThemeRenderer;
@@ -151,7 +151,7 @@ public class PlayerScreen extends class_437 {
    }
 
    public PlayerScreen(class_437 var1, boolean var2, int var3) {
-      super(class_2561.method_43471("lyricsnebula.player.title"));
+      super(class_2561.method_43471("nebula.player.title"));
       this.parent = var1;
       this.blur = var2;
       this.panelTab = Math.max(0, Math.min(4, var3));
@@ -172,13 +172,13 @@ public class PlayerScreen extends class_437 {
 
    public void method_25426() {
       UiSounds.play(UiSounds.OPEN, 0.9F);
-      this.cachedHintStr = Ui.tr("lyricsnebula.player.hint");
-      this.cachedNothingTitle = Ui.tr("lyricsnebula.hero.nothing_title");
-      this.cachedNothingSub = Ui.tr("lyricsnebula.hero.nothing_sub");
-      this.cachedVolNone = Ui.tr("lyricsnebula.player.volume_none");
-      this.cachedLyricsIdle = Ui.tr("lyricsnebula.hero.preview_idle");
-      this.cachedLyricsSearch = Ui.tr("lyricsnebula.lyrics.searching");
-      this.cachedLyricsNotFound = Ui.tr("lyricsnebula.lyrics.not_found");
+      this.cachedHintStr = Ui.tr("nebula.player.hint");
+      this.cachedNothingTitle = Ui.tr("nebula.hero.nothing_title");
+      this.cachedNothingSub = Ui.tr("nebula.hero.nothing_sub");
+      this.cachedVolNone = Ui.tr("nebula.player.volume_none");
+      this.cachedLyricsIdle = Ui.tr("nebula.hero.preview_idle");
+      this.cachedLyricsSearch = Ui.tr("nebula.lyrics.searching");
+      this.cachedLyricsNotFound = Ui.tr("nebula.lyrics.not_found");
    }
 
    public boolean method_25421() {
@@ -434,7 +434,7 @@ public class PlayerScreen extends class_437 {
 
             Gfx.image(
                var1,
-               LyricsNebula.id(var33 ? "textures/gui/logos/spotify.png" : (var34 ? "textures/gui/logos/ytmusic.png" : "textures/gui/logos/youtube.png")),
+               Nebula.id(var33 ? "textures/gui/logos/spotify.png" : (var34 ? "textures/gui/logos/ytmusic.png" : "textures/gui/logos/youtube.png")),
                128,
                128,
                var20 - 4.0F,

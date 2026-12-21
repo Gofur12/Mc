@@ -22,7 +22,7 @@ public abstract class PackRepositoryMixin {
    private Set<class_3285> field_14227;
 
    @Inject(method = "<init>", at = @At("RETURN"), require = 0)
-   private void lyricsnebula$addFonts(class_3285[] given, CallbackInfo ci) {
+   private void nebula$addFonts(class_3285[] given, CallbackInfo ci) {
       boolean client = false;
 
       for (class_3285 s : this.field_14227) {

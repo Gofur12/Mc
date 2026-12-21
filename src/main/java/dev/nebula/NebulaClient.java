@@ -30,6 +30,6 @@ public class NebulaClient implements ClientModInitializer {
       ClientTickEvents.END_CLIENT_TICK.register(Keys::tick);
       ClientLifecycleEvents.CLIENT_STARTED.register((ClientStarted)var0 -> MediaManager.get().start());
       ClientLifecycleEvents.CLIENT_STOPPING.register((ClientStopping)var0 -> MediaManager.get().stop());
-      LyricsNebula.LOG.info("LyricsNebula {} ready", "v1.6");
+      Nebula.LOG.info("Nebula {} ready", "v1.6");
    }
 }

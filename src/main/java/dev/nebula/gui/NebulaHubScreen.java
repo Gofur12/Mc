@@ -609,7 +609,7 @@ public class NebulaHubScreen extends class_437 {
 
    private String[] getModeLabels() {
       if (this.cachedModeLabels == null) {
-         this.cachedModeLabels = new String[]{Ui.tr("lyricsnebula.ui.menu.normal"), Ui.tr("lyricsnebula.ui.menu.world")};
+         this.cachedModeLabels = new String[]{Ui.tr("nebula.ui.menu.normal"), Ui.tr("nebula.ui.menu.world")};
       }
 
       return this.cachedModeLabels;
@@ -846,7 +846,7 @@ public class NebulaHubScreen extends class_437 {
 
       String title() {
          if (this.cachedTitle == null) {
-            this.cachedTitle = Ui.tr("lyricsnebula.tab." + this.id);
+            this.cachedTitle = Ui.tr("nebula.tab." + this.id);
          }
 
          return this.cachedTitle;
@@ -854,7 +854,7 @@ public class NebulaHubScreen extends class_437 {
 
       String subtitle() {
          if (this.cachedSubtitle == null) {
-            this.cachedSubtitle = Ui.tr("lyricsnebula.tab." + this.id + ".desc");
+            this.cachedSubtitle = Ui.tr("nebula.tab." + this.id + ".desc");
          }
 
          return this.cachedSubtitle;

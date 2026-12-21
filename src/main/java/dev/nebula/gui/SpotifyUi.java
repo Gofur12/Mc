@@ -29,7 +29,7 @@ public final class SpotifyUi {
    public static void addLoginHelpers(Ui.Card var0, Runnable var1) {
       var0.add(
          new Ui.Button(
-            "lyricsnebula.opt.spotify_paste_id", "lyricsnebula.opt.spotify_paste_id.desc", () -> Ui.tr("lyricsnebula.button.paste"), "paste", false, () -> {
+            "nebula.opt.spotify_paste_id", "nebula.opt.spotify_paste_id.desc", () -> Ui.tr("nebula.button.paste"), "paste", false, () -> {
                String var1x = class_310.method_1551().field_1774.method_1460();
                if (var1x != null && !var1x.trim().isEmpty()) {
                   SpotifyWeb.setClientId(var1x.trim());
@@ -46,7 +46,7 @@ public final class SpotifyUi {
       );
       var0.add(
          new Ui.Button(
-            "lyricsnebula.opt.spotify_copy_auth", "lyricsnebula.opt.spotify_copy_auth.desc", () -> Ui.tr("lyricsnebula.button.copy"), "copy", false, () -> {
+            "nebula.opt.spotify_copy_auth", "nebula.opt.spotify_copy_auth.desc", () -> Ui.tr("nebula.button.copy"), "copy", false, () -> {
                String var1x = SpotifyWeb.lastAuthUrl();
                if (var1x != null && !var1x.isEmpty()) {
                   class_310.method_1551().field_1774.method_1455(var1x);
@@ -64,7 +64,7 @@ public final class SpotifyUi {
       );
       var0.add(
          new Ui.Button(
-            "lyricsnebula.opt.spotify_paste_cb", "lyricsnebula.opt.spotify_paste_cb.desc", () -> Ui.tr("lyricsnebula.button.paste"), "check", false, () -> {
+            "nebula.opt.spotify_paste_cb", "nebula.opt.spotify_paste_cb.desc", () -> Ui.tr("nebula.button.paste"), "check", false, () -> {
                String var1x = class_310.method_1551().field_1774.method_1460();
                SpotifyWeb.completeFromCallbackUrl(var1x, var1);
             }
@@ -73,13 +73,13 @@ public final class SpotifyUi {
    }
 
    public static void addDirectSpotifySection(List<Ui.Widget> var0, class_437 var1, Runnable var2) {
-      var0.add(new Ui.Section("lyricsnebula.section.native_player"));
+      var0.add(new Ui.Section("nebula.section.native_player"));
       Ui.Card var3 = new Ui.Card();
       var3.add(
          new Ui.Button(
-            "lyricsnebula.opt.open_native_spotify",
-            "lyricsnebula.opt.open_native_spotify.desc",
-            () -> Ui.tr("lyricsnebula.button.open_player"),
+            "nebula.opt.open_native_spotify",
+            "nebula.opt.open_native_spotify.desc",
+            () -> Ui.tr("nebula.button.open_player"),
             "music",
             true,
             () -> PlayerScreen.openTab(var1, 1)
@@ -87,9 +87,9 @@ public final class SpotifyUi {
       );
       var3.add(
          new Ui.Button(
-            "lyricsnebula.opt.open_native_ytm",
-            "lyricsnebula.opt.open_native_ytm.desc",
-            () -> Ui.tr("lyricsnebula.button.open_player"),
+            "nebula.opt.open_native_ytm",
+            "nebula.opt.open_native_ytm.desc",
+            () -> Ui.tr("nebula.button.open_player"),
             "play",
             true,
             () -> PlayerScreen.openTab(var1, 2)
@@ -97,16 +97,16 @@ public final class SpotifyUi {
       );
       var3.add(
          new Ui.Button(
-            "lyricsnebula.opt.open_native_local",
-            "lyricsnebula.opt.open_native_local.desc",
-            () -> Ui.tr("lyricsnebula.button.open_player"),
+            "nebula.opt.open_native_local",
+            "nebula.opt.open_native_local.desc",
+            () -> Ui.tr("nebula.button.open_player"),
             "saved",
             false,
             () -> PlayerScreen.openTab(var1, 3)
          )
       );
       if (NativeAudioPlayer.get().isActive()) {
-         var3.add(new Ui.Button("lyricsnebula.opt.stop_native", "lyricsnebula.opt.stop_native.desc", () -> "Stop", "close", false, () -> {
+         var3.add(new Ui.Button("nebula.opt.stop_native", "nebula.opt.stop_native.desc", () -> "Stop", "close", false, () -> {
             NativeAudioPlayer.get().stop();
             if (var2 != null) {
                var2.run();
@@ -121,11 +121,11 @@ public final class SpotifyUi {
                NativeAudioPlayer.NativeTrack var0x = NativeAudioPlayer.get().activeTrack();
                return NativeAudioPlayer.get().isActive() && var0x != null
                   ? "Sedang memutar native di Minecraft [" + var0x.platform + "]: " + var0x.title + " - " + var0x.artist
-                  : Ui.tr("lyricsnebula.info.native_player");
+                  : Ui.tr("nebula.info.native_player");
             }
          )
       );
-      var0.add(new Ui.Section("lyricsnebula.section.spotify_direct"));
+      var0.add(new Ui.Section("nebula.section.spotify_direct"));
       Ui.Card var4 = new Ui.Card();
       var4.add(
          new Ui.Custom(
@@ -136,14 +136,14 @@ public final class SpotifyUi {
       );
       var4.add(
          new Ui.TextField(
-            "lyricsnebula.opt.spotify_search",
-            "lyricsnebula.opt.spotify_search.desc",
-            "lyricsnebula.opt.spotify_search.hint",
+            "nebula.opt.spotify_search",
+            "nebula.opt.spotify_search.desc",
+            "nebula.opt.spotify_search.hint",
             SpotifyWeb::lastQuery,
             SpotifyWeb::setLastQuery
          )
       );
-      var4.add(new Ui.Button("lyricsnebula.opt.spotify_search_go", null, () -> Ui.tr("lyricsnebula.button.search"), "music", true, () -> {
+      var4.add(new Ui.Button("nebula.opt.spotify_search_go", null, () -> Ui.tr("nebula.button.search"), "music", true, () -> {
          page = 0;
          if (SpotifyWeb.connected()) {
             SpotifyWeb.search(SpotifyWeb.lastQuery(), var2);
@@ -154,7 +154,7 @@ public final class SpotifyUi {
       }));
       var4.add(
          new Ui.Button(
-            "lyricsnebula.opt.spotify_paste_search", "lyricsnebula.opt.spotify_paste_search.desc", () -> Ui.tr("lyricsnebula.button.paste"), "paste", false, () -> {
+            "nebula.opt.spotify_paste_search", "nebula.opt.spotify_paste_search.desc", () -> Ui.tr("nebula.button.paste"), "paste", false, () -> {
                String var3x = class_310.method_1551().field_1774.method_1460();
                String var2x = var3x == null ? "" : var3x.trim();
                if (!var2x.isEmpty()) {
@@ -178,8 +178,8 @@ public final class SpotifyUi {
       );
       var4.add(
          new Ui.Chips(
-            "lyricsnebula.opt.genre_filter",
-            "lyricsnebula.opt.genre_filter.desc",
+            "nebula.opt.genre_filter",
+            "nebula.opt.genre_filter.desc",
             TitleCleaner.GENRE_FILTER_CHIPS,
             () -> selectedGenreIdx,
             var1x -> onGenreChipSelected(var1x, var2)
@@ -187,8 +187,8 @@ public final class SpotifyUi {
       );
       var4.add(
          new Ui.Picker(
-            "lyricsnebula.opt.genre_assign",
-            "lyricsnebula.opt.genre_assign.desc",
+            "nebula.opt.genre_assign",
+            "nebula.opt.genre_assign.desc",
             SpotifyUi::currentTrackGenreDisplay,
             () -> Ui.FB,
             SpotifyUi::currentTrackGenreColor,
@@ -223,13 +223,13 @@ public final class SpotifyUi {
                }
 
                if (!SpotifyWeb.connected()) {
-                  return Ui.tr("lyricsnebula.info.spotify_direct_need_login");
+                  return Ui.tr("nebula.info.spotify_direct_need_login");
                }
 
                String var1x = SpotifyWeb.activeDeviceName();
                return var1x != null && !var1x.isEmpty()
                   ? "Spotify terhubung (" + var1x + "). Ketuk lagu/playlist untuk memutar."
-                  : Ui.tr("lyricsnebula.info.spotify_direct_ready");
+                  : Ui.tr("nebula.info.spotify_direct_ready");
             }
          )
       );

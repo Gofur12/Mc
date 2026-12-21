@@ -67,7 +67,7 @@ public final class CodeLyricsBackground {
    private static String cachedTrackArtist = null;
    private static String cachedFuncName = "ambientNightSession";
    private static String cachedFileName = "midnight_glow.nebula.ts";
-   private static String cachedPlayingComment = "// Playing: Midnight Glow - LyricsNebula | LRCLIB Sync";
+   private static String cachedPlayingComment = "// Playing: Midnight Glow - Nebula | LRCLIB Sync";
    private static CodeLyricsBackground.CodeLine[] cachedLines = new CodeLyricsBackground.CodeLine[0];
    private static int cachedLyricLineCount = 0;
    private static boolean cachedIdleMode = false;
@@ -387,7 +387,7 @@ public final class CodeLyricsBackground {
          var9 += drawSeg(var0, "AudioEngine", CODE_FONT, var9, var8, var6, Col.alpha(-1720197, var7 * 0.88F));
          var9 += drawSeg(var0, " } ", CODE_FONT, var9, var8, var6, Col.alpha(-5524801, var7 * 0.82F));
          var9 += drawSeg(var0, "from", CODE_FONT, var9, var8, var6, Col.alpha(-41843, var7 * 0.88F));
-         var9 += drawSeg(var0, " \"@lyricsnebula/core\"", CODE_FONT, var9, var8, var6, Col.alpha(-6765703, var7 * 0.86F));
+         var9 += drawSeg(var0, " \"@nebula/core\"", CODE_FONT, var9, var8, var6, Col.alpha(-6765703, var7 * 0.86F));
          drawSeg(var0, ";", CODE_FONT, var9, var8, var6, Col.alpha(-5524801, var7 * 0.82F));
          float var14 = var3 + var5;
          Gfx.text(var0, "02", CODE_FONT, var1 + 6.0F, var14 + 1.0F, 6.8F, Col.alpha(-11378827, var7 * 0.65F));
@@ -683,7 +683,7 @@ public final class CodeLyricsBackground {
          cachedIdleMode = var7;
          lastActiveIdx = -1;
          String var8 = var5.isEmpty() ? "Midnight Glow" : var5;
-         String var9 = var6.isEmpty() ? "LyricsNebula" : var6;
+         String var9 = var6.isEmpty() ? "Nebula" : var6;
          cachedFileName = toFileSlug(var8) + ".nebula.ts";
          cachedPlayingComment = "// Playing: " + var8 + " - " + var9 + " | LRCLIB Sync";
          if (var7) {

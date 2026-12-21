@@ -1,6 +1,6 @@
 package dev.nebula.gui;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.config.NebulaConfig;
 import dev.nebula.media.MediaManager;
@@ -25,9 +25,9 @@ import net.minecraft.class_332;
 
 public final class CoverArt {
    private static final int MAX_CACHED_TEXTURES = 8;
-   private static final class_2960 DEFAULT_ID = LyricsNebula.id("dynamic/cover");
+   private static final class_2960 DEFAULT_ID = Nebula.id("dynamic/cover");
    private static final ExecutorService COVER_EXEC = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-CoverDecode");
+      Thread var1 = new Thread(var0, "Nebula-CoverDecode");
       var1.setDaemon(true);
       return var1;
    });
@@ -155,8 +155,8 @@ public final class CoverArt {
       try {
          int var4 = var1[0];
          int var5 = SLOT_GEN.incrementAndGet();
-         class_2960 var6 = LyricsNebula.id("dynamic/cover_" + var5);
-         class_2960 var7 = LyricsNebula.id("dynamic/cover_round_" + var5);
+         class_2960 var6 = Nebula.id("dynamic/cover_" + var5);
+         class_2960 var7 = Nebula.id("dynamic/cover_round_" + var5);
          class_1011 var8 = new class_1011(var4, var4, false);
 
          for (int var9 = 0; var9 < var4; var9++) {
@@ -166,7 +166,7 @@ public final class CoverArt {
          }
 
          class_1060 var19 = class_310.method_1551().method_1531();
-         var19.method_4616(var6, new class_1043(() -> "lyricsnebula cover " + var5, var8));
+         var19.method_4616(var6, new class_1043(() -> "nebula cover " + var5, var8));
          int var18 = Math.min(var4, 96);
          class_1011 var10 = new class_1011(var18, var18, false);
          float var11 = var18 / 2.0F;
@@ -180,7 +180,7 @@ public final class CoverArt {
             }
          }
 
-         var19.method_4616(var7, new class_1043(() -> "lyricsnebula cover round " + var5, var10));
+         var19.method_4616(var7, new class_1043(() -> "nebula cover round " + var5, var10));
          int var17 = vividOf(var1);
          int[] var20 = extractAdaptivePalette(var1);
          CoverArt.CachedEntry var21 = new CoverArt.CachedEntry(var6, var7, var4, var4, var18, var17, var20[0], var20[1], var20[2]);
@@ -196,7 +196,7 @@ public final class CoverArt {
 
          return var21;
       } catch (Throwable var16) {
-         LyricsNebula.LOG.debug("Cover art failed", var16);
+         Nebula.LOG.debug("Cover art failed", var16);
          return null;
       }
    }

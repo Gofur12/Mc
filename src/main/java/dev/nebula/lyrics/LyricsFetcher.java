@@ -28,7 +28,7 @@ public final class LyricsFetcher {
    private static final Pattern OFFSET_TAG = Pattern.compile("(?i)\\[offset\\s*:\\s*([+-]?\\d+)\\]");
    private static final long MAX_DURATION_DIFF_MS = 3000L;
    private static final ExecutorService POOL = Executors.newFixedThreadPool(6, var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-Search");
+      Thread var1 = new Thread(var0, "Nebula-Search");
       var1.setDaemon(true);
       return var1;
    });
@@ -182,7 +182,7 @@ public final class LyricsFetcher {
 
          Http.Response var24 = Http.get(
             "https://music-api.gdstudio.xyz/api.php?types=lyric&source=netease&id=" + var0,
-            Map.of("User-Agent", "LyricsNebula/1.0 (Minecraft mod; https://modrinth.com/mod/lyricsnebula)")
+            Map.of("User-Agent", "Nebula/1.0 (Minecraft mod; https://modrinth.com/mod/nebula)")
          );
          if (var24.code() == 429 || var24.code() >= 500) {
             gdstudioBreakerUntilMs = System.currentTimeMillis() + 300000L;

@@ -1,6 +1,6 @@
 package dev.nebula.media;
 
-import dev.nebula.LyricsNebula;
+import dev.nebula.Nebula;
 import dev.nebula.config.ConfigManager;
 import dev.nebula.config.NebulaConfig;
 import dev.nebula.lyrics.Lyrics;
@@ -26,19 +26,19 @@ public final class MediaManager {
    private final ConcurrentLinkedQueue<Runnable> commands = new ConcurrentLinkedQueue<>();
    private final ConcurrentLinkedQueue<MediaManager.Event> events = new ConcurrentLinkedQueue<>();
    private final ExecutorService lyricsPool = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-Lyrics");
+      Thread var1 = new Thread(var0, "Nebula-Lyrics");
       var1.setDaemon(true);
       return var1;
    });
    private final ExecutorService rematchPool = Executors.newSingleThreadExecutor(var0 -> {
-      Thread var1 = new Thread(var0, "LyricsNebula-LyricsRematch");
+      Thread var1 = new Thread(var0, "Nebula-LyricsRematch");
       var1.setDaemon(true);
       return var1;
    });
    private volatile Track track;
    private volatile Lyrics lyrics;
    private volatile MediaManager.LyricsState lyricsState = MediaManager.LyricsState.NONE;
-   private volatile String statusKey = "lyricsnebula.status.searching";
+   private volatile String statusKey = "nebula.status.searching";
    private volatile boolean running;
    private volatile long songSeq;
    private volatile long actualMatchedSeq = -1L;
@@ -82,7 +82,7 @@ public final class MediaManager {
    public void start() {
       if (!this.running) {
          this.running = true;
-         this.thread = new Thread(this::loop, "LyricsNebula-Media");
+         this.thread = new Thread(this::loop, "Nebula-Media");
          this.thread.setDaemon(true);
          this.thread.start();
       }
@@ -430,7 +430,7 @@ public final class MediaManager {
                try {
                   var5.run();
                } catch (Throwable var10) {
-                  LyricsNebula.LOG.debug("media command failed", new Object[]{var10});
+                  Nebula.LOG.debug("media command failed", new Object[]{var10});
                }
             }
 
@@ -449,7 +449,7 @@ public final class MediaManager {
 
             this.tick();
          } catch (Throwable var11) {
-            LyricsNebula.LOG.debug("media poll failed", new Object[]{var11});
+            Nebula.LOG.debug("media poll failed", new Object[]{var11});
          }
 
          long var12 = 50L;
@@ -582,9 +582,9 @@ public final class MediaManager {
                      boolean var20 = var1.source == NebulaConfig.Source.SPOTIFY && SpotifyWeb.positionFor(var2) >= 0L;
                      boolean var12 = var19 && this.stable >= 1 || var9 && this.stable >= 2 && !var20;
                      if (var12 && var17 > (this.forceSync ? 120 : 250)) {
-                        LyricsNebula.LOG
+                        Nebula.LOG
                            .debug(
-                              "[LyricsNebula sync] re-sync {} ms (ours {} -> windows {}), fresh={}, seek={}, stable={}",
+                              "[Nebula sync] re-sync {} ms (ours {} -> windows {}), fresh={}, seek={}, stable={}",
                               new Object[]{var13, var15, var2.positionMs, var9, var19, this.stable}
                            );
                         var2 = Track.at(var2, var2.positionMs);
@@ -616,7 +616,7 @@ public final class MediaManager {
                      long var41 = var18[var40 / 2];
                      boolean var30 = Math.abs(var25) > 1500L;
                      if (var30 || var40 >= 3 && Math.abs(var41) > 90L) {
-                        LyricsNebula.LOG.debug("[LyricsNebula sync] spotify re-sync {} ms", new Object[]{var30 ? var25 : var41});
+                        Nebula.LOG.debug("[Nebula sync] spotify re-sync {} ms", new Object[]{var30 ? var25 : var41});
                         var2 = Track.at(var2, var2.positionNow() + (var30 ? var25 : var41));
                         this.apiN = 0;
                      }
@@ -896,7 +896,7 @@ public final class MediaManager {
                      }
                   } catch (InterruptedException var18) {
                   } catch (Throwable var19) {
-                     LyricsNebula.LOG.debug("actual-duration lyrics rematch failed", new Object[]{var19});
+                     Nebula.LOG.debug("actual-duration lyrics rematch failed", new Object[]{var19});
                   }
                }
             );

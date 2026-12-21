@@ -9,5 +9,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(class_283.class)
 public interface PostPassAccessor {
    @Accessor("field_60123")
-   Map<String, GpuBuffer> lyricsnebula$uniforms();
+   Map<String, GpuBuffer> nebula$uniforms();
 }
