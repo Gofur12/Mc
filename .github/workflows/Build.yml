@@ -1,4 +1,4 @@
-name: Build Nebula
+name: Build Nebula Music Hub
 
 permissions:
   contents: write
@@ -47,13 +47,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          JAR=$(find build/libs -maxdepth 1 -name 'Nebula-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -n1)
+          JAR=$(find build/libs -maxdepth 1 -name 'NebulaMusicHub-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -n1)
           test -n "$JAR"
-          cp "$JAR" build/libs/Nebula.jar
+          cp "$JAR" build/libs/NebulaMusicHub.jar
           gh release delete nebula-lyrics-hub --yes --cleanup-tag || true
           gh release create nebula-lyrics-hub build/libs/Nebula.jar \
             --title "Nebula Client" \
-            --notes "Rolling build of Nebula Client for Minecraft 1.21.11."
+            --notes "Rolling build of the isolated Nebula Music Hub for Minecraft 1.21.11."
 
       - name: Upload log kalau gagal
         if: failure()

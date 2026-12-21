@@ -35,6 +35,23 @@ jobs:
       - name: Verify isolated source compiles
         run: |
           if [ -x ./gradlew ]; then ./gradlew build --stacktrace; else gradle build --stacktrace; fi
+      - name: Verify built jar namespace
+        run: |
+          JAR=$(find build/libs -maxdepth 1 -name 'NebulaMusicHub-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -n1)
+          test -n "$JAR"
+          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "nebulamusic"'
+          jar tf "$JAR" | grep -q '^dev/nebulamusic/'
+          if jar tf "$JAR" | grep -Eq '^(dev/nebula/|assets/nebula/)'; then
+            echo 'Old Nebula namespace leaked into the Music Hub jar.'
+            exit 1
+          fi
+      - name: Upload isolated Music Hub jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: NebulaMusicHub
+          path: build/libs/NebulaMusicHub-*.jar
+          if-no-files-found: error
+
       - name: Commit namespace migration
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
