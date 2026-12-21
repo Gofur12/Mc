@@ -12,7 +12,7 @@ public abstract class ZymuServerListMixin {
    @Inject(method = "method_20131", at = @At("TAIL"), require = 0)
    private void lyricszymu$filterServerEntries(CallbackInfo var1) {
       if (ZymuMenuRenderer.isThreePaneActive()) {
-         ZymuMenuRenderer.filterServerEntries((class_4267)this);
+         ZymuMenuRenderer.filterServerEntries((class_4267)(Object)this);
       }
    }
 }
